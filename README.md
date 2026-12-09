@@ -2,6 +2,12 @@
 
 An **offline, interactive guide** to Hooke Farm’s wilding features — built from the WW24 info boards — plus a “Living Dorset Field Guide” you can extend over time.
 
+[![The Explore page: a hand-painted map of Hooke Farm with a numbered pin for each wilding feature](screenshots/explore.jpg)](https://hooke.farm/)
+
+| A wilding feature | The Dorset field guide | The farm gallery |
+|---|---|---|
+| ![The Toad Pond feature page, with photographs, its story and seasonal notes](screenshots/feature-toad-pond.jpg) | ![The field guide open at the emperor dragonfly, with a species index above](screenshots/field-guide.jpg) | ![The gallery, a grid of photographs of meadows, insects and the farm](screenshots/gallery.jpg) |
+
 ## Live site and deployment
 
 The public site is **[hooke.farm](https://hooke.farm/)**. `www.hooke.farm` permanently redirects to that address (HTTP 308). The original [Vercel address](https://hooke-farm.vercel.app/) also remains available.
