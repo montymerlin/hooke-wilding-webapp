@@ -26,6 +26,8 @@
   line-height: 1;
 }
 .guide-mast h1 { font-size: clamp(3.5rem, 6.7vw, 6.4rem); }
+.guide-mast { align-items: end; }
+.guide-mast .guide-lede { max-width: 52ch; margin-top: .9rem; color: var(--guide-muted); font-size: clamp(1rem, 1.3vw, 1.18rem); line-height: 1.5; text-wrap: pretty; }
 .guide-tools { gap: .5rem; }
 .guide-search { display: block; position: relative; min-width: 0; }
 .guide-search::before, .guide-search::after {
