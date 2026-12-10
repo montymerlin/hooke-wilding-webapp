@@ -15,7 +15,7 @@ The public site is **[hooke.farm](https://hooke.farm/)**. `www.hooke.farm` perma
 - **Source:** [montymerlin/hooke-wilding-webapp](https://github.com/montymerlin/hooke-wilding-webapp), production branch `main`.
 - **Hosting:** Vercel project `hooke-farm`, in the Merlin team (`merlin-c518`). [Project dashboard](https://vercel.com/merlin-c518/hooke-farm) · [Domain settings](https://vercel.com/merlin-c518/hooke-farm/settings/domains).
 - **Deployment:** Vercel imports the GitHub repository. Pushing to `main` automatically deploys production; a local commit alone does not publish. Other branches can be used for preview deployments before merging to `main`.
-- **Build settings:** application preset **Other**, root directory `./`, no build or install command and no output-directory override. This is a static site; no runtime secrets are required.
+- **Build settings:** application preset **Other**, root directory `./`, no build or install command and no output-directory override. The pages are static. The guestbook adds serverless functions in `api/`, which Vercel installs from `package.json` and builds automatically; they need the environment variables listed under [Guestbook](#guestbook).
 - **Domain:** registered through Vercel on 22 November 2026, with auto-renew enabled at purchase. Vercel manages DNS and HTTPS certificates. Manage registration and renewal in the Merlin team's Domains area.
 
 After a push, check that the dashboard's Production Deployment is Ready and its Source commit matches the intended GitHub commit, then check the affected page at `https://hooke.farm/`. The GitHub Pages address is a legacy deployment, not the canonical public address. Use exact filename casing for assets: Vercel paths are case-sensitive even when the local filesystem is not.
@@ -41,6 +41,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - A featured film and two editorial selections lead into a searchable archive. Films and articles share a newest-first publication order, with locally stored cover photographs.
   - YouTube videos play in a modal; blog links open in a new tab.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
+- **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
 
 The five public pages share a continuous flowering meadow footer photographed at Hooke. The planting rises once as it comes into view, with a comma butterfly and bumblebee in front. Visitors come from Hooke Farm photographs in `assets/hookewildingmisc/`, `assets/features/wildflower-meadow/` and `assets/features/toad-pond/`. The cutout details are served locally from `assets/wildlife/` and `assets/arrival/`. Tapping a visitor or activating it with the keyboard reveals its name. Reduced motion keeps the animals still.
@@ -92,6 +93,33 @@ Feature fields used by the UI include:
   - Includes `habitats`, `groups`, `seasons`, and `species[]`
 - **Images**: `assets/field-guide/`
   - The UI falls back to `assets/field-guide/placeholder.svg` if an image fails to load.
+
+## Guestbook
+
+Visitors post from `guestbook.html`. A post is saved as pending, and an email goes to the moderators with the note, its photos and a **Review and approve** button. That button opens a page (`/api/guestbook-review`) where they approve or decline it; once a note is live, the same link lets them take it down. Opening the link changes nothing by itself, so email link scanners can't approve posts.
+
+- **Functions:** `api/guestbook.js` (list approved notes; accept a new one) and `api/guestbook-review.js` (the approval page). Shared code is in `api/_lib/`. Vercel builds these automatically from `package.json`; the rest of the site stays static.
+- **Storage:** a public Vercel Blob store. Each post is `guestbook/entries/<id>.json`; the public list is `guestbook/approved.json`; photos are under `guestbook/photos/` with random file names. Declining or taking down a note deletes its photos and message.
+- **Privacy:** only a first name, where they're from, the note, an optional farm spot and season, and the photos are public. An optional email address stays private and is used as the reply-to on the moderator email. Browsers re-encode photos (max 1600 px) before upload, and the server strips any remaining EXIF/GPS data.
+- **Spam:** a hidden honeypot field, a minimum time on the form, a limit on links, and approval before anything is shown.
+- **Sample notes:** `data/guestbook-demo.js` holds made-up notes that appear on preview deployments and local runs, never on `hooke.farm`.
+
+### Setting it up on Vercel
+
+1. In the Vercel project, open **Storage → Create → Blob**, choose **public** access, and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
+2. Create a [Resend](https://resend.com) account and an API key. Until a domain is verified, Resend only sends to the email address the account was created with, so sign up with the address that should receive the first notifications.
+3. Add these environment variables (Production and Preview), then redeploy:
+   - `RESEND_API_KEY`: the Resend key.
+   - `GUESTBOOK_NOTIFY_EMAIL`: who approves notes. Separate several addresses with commas.
+   - `GUESTBOOK_SECRET`: a long random string that signs the approval links (for example the output of `openssl rand -base64 32`). Changing it invalidates older links.
+   - `GUESTBOOK_FROM_EMAIL` (optional): the sender, such as `Hooke Farm Guestbook <guestbook@hooke.farm>`. Leave it unset to use Resend's test sender, which only works before a domain is verified.
+4. To email anyone other than the Resend account owner, add `hooke.farm` as a domain in Resend and copy the DNS records it lists into the Vercel domain's DNS settings, then set `GUESTBOOK_FROM_EMAIL`.
+
+Until these are set, the page still loads but sending a note shows "The guestbook isn't open for new notes yet."
+
+### Trying it locally
+
+`npm install`, then `npm run guestbook:dev` and open `http://localhost:8000/guestbook.html`. Nothing leaves your machine: notes and photos are stored in `.guestbook-dev/`, and the approval email is saved to `.guestbook-dev/emails/` with its review link printed in the terminal.
 
 ## Admin mode (local-only curation)
 
