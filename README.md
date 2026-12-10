@@ -1,10 +1,10 @@
 # Hooke Wilding Webapp (Hooke Farm Wilding Portal)
 
-An **offline, interactive guide** to Hooke Farm’s wilding features — built from the WW24 info boards — plus a “Living Dorset Field Guide” you can extend over time.
+An **offline, interactive guide** to Hooke Farm’s wilding features — built from the WW24 info boards — plus a field guide to the plants and animals that share the farm and its surrounding countryside.
 
 [![The Explore page: a hand-painted map of Hooke Farm with a numbered pin for each wilding feature](screenshots/explore.jpg)](https://hooke.farm/)
 
-| A wilding feature | The Dorset field guide | The farm gallery |
+| A wilding feature | The field guide | The farm gallery |
 |---|---|---|
 | ![The Toad Pond feature page, with photographs, its story and seasonal notes](screenshots/feature-toad-pond.jpg) | ![The field guide open at the emperor dragonfly, with a species index above](screenshots/field-guide.jpg) | ![The gallery, a grid of photographs of meadows, insects and the farm](screenshots/gallery.jpg) |
 
@@ -33,10 +33,12 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - Opening or reloading Explore directly plays a full-window meadow entrance. Internal navigation, feature links and reduced motion open straight on the map. “Replay meadow entrance” and `?entrance=replay` also work with reduced motion, showing a still meadow that visitors can dismiss.
   - Feature readers support enlargement, the original board and transcript, seasonal notes and photos. Link directly to a feature with `?feature=the-bat-egg`. Browser Back returns to Explore.
   - The Bat Egg, Standing Stones, Our Sweet Track and Public Bridleway have “Look closer” photo studies with dated comparisons. Each feature’s captions, date sources and pairings live in its own study file under `data/`. The first three Standing Stones photos come from the original farm board.
-- **Living Dorset Field Guide**: `field-guide.html` + `field-guide.js`
-  - Browse a curated starter dataset of habitats/species.
-  - Filter by group/habitat/season and search.
-  - The selected species shares a spread with its photograph, identification notes, seasonality, credits and sources. “Look closer” opens annotated views of that photograph. Each detail in the species dataset specifies a label, note and crop as percentages of the original image.
+- **Field guide**: `field-guide.html` + `field-guide.js`
+  - Opens on “Around now” (species at their best this month), then group and place tiles. A “Further afield in Dorset” collection keeps the county's heath, down and coast specialists apart from Hooke's own species.
+  - Group, place, month and search views show a species grid. Links such as `?group=birds`, `?place=pools`, `?month=now`, `?q=owl` and `?species=robin` can be shared, and Back works between them.
+  - Each species page leads with real photographs (farm photos first, then Wikimedia Commons), followed by a Heard a Bird painting for birds. It shows ID notes, where to look at Hooke with links to the Explore map, a month-by-month strip, “Easily confused with” comparisons, a song clip for birds, and sources and credits. “Recorded at Hooke” marks species with farm evidence.
+  - “Look closer” opens annotated views of a photograph. Each detail specifies a label, note and crop as percentages of the original image.
+  - Feature sheets on the Explore map list the species to look for at that feature.
 - **Discover (videos + blogs)**: `content.html` + `content.js`
   - A featured film and two editorial selections lead into a searchable archive. Films and articles share a newest-first publication order, with locally stored cover photographs.
   - YouTube videos play in a modal; blog links open in a new tab.
@@ -85,13 +87,15 @@ Feature fields used by the UI include:
 - **`pages[0].image`** (string path)
 - **`text`** (string): extracted text shown in the “original extracted text” section
 
-### Living Dorset Field Guide
+### Field guide
 
-- **Dataset**: `data/dorset-field-guide.js`
-  - Defines `window.__DORSET_GUIDE__`
-  - Includes `habitats`, `groups`, `seasons`, and `species[]`
-- **Images**: `assets/field-guide/`
-  - The UI falls back to `assets/field-guide/placeholder.svg` if an image fails to load.
+- **Dataset**: `data/field-guide/`
+  - `core.js` defines `window.__FIELD_GUIDE__` with `groups`, `places` (each linked to wilding features) and an empty `species[]`, and documents every species field.
+  - `birds.js`, `mammals.js`, `amphibians-reptiles.js`, `insects.js`, `plants.js`, `fungi.js` and `further-afield.js` add species. Months use `"all"`, `"3-10"`, `"10-3"` or `"3-4,7-8"`.
+  - `photos.js` (generated) holds the Wikimedia Commons photographs and their credits.
+  - `birdsong.js` (generated) holds the Heard a Bird paintings, song clips and facts.
+  - `by-feature.js` (generated) lists species per wilding feature for the Explore map.
+- **Images and sounds**: `assets/field-guide/` — `hooke/` (farm photos), `photos/` (Commons), `paintings/` and `sounds/` (Heard a Bird). The UI falls back to `assets/field-guide/placeholder.svg` if an image fails to load.
 
 ## Admin mode (local-only curation)
 
@@ -104,19 +108,15 @@ The Explore page includes an **Admin mode** for local editing and curation (titl
 
 ## Tools
 
-### Fetching cover images for the field guide (Wikimedia Commons)
+### Field guide photos, paintings and links
 
-Script: `tools/fetch_commons_covers.py`
-
-- Searches Wikimedia Commons for each species term
-- Filters to open licenses (CC BY / CC BY-SA / CC0 / Public domain)
-- Downloads a resized thumbnail into `assets/field-guide/`
-- Prints JSON attribution metadata you can paste into `data/dorset-field-guide.js`
-
-Usage:
+- `tools/fetch_field_guide_photos.py` downloads the Commons photos listed in `tools/field_guide_photos.json`, saves resized copies to `assets/field-guide/photos/` and writes `data/field-guide/photos.js` with each author and licence. Choose photos by hand: open-licensed, of the right species, ideally wild and in Britain.
+- `tools/import_heard_a_bird.py /path/to/heard-a-bird` copies bird paintings, song clips and facts from a Heard a Bird checkout and writes `data/field-guide/birdsong.js`.
+- `node tools/build_field_guide_links.js` rebuilds `data/field-guide/by-feature.js` after species, features or photos change.
 
 ```bash
-python3 tools/fetch_commons_covers.py
+python3 tools/fetch_field_guide_photos.py
+node tools/build_field_guide_links.js
 ```
 
 If your environment has SSL certificate issues, the script supports an insecure mode:
