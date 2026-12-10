@@ -96,7 +96,7 @@ Feature fields used by the UI include:
 
 ## Guestbook
 
-Visitors post from `guestbook.html`. A post is saved as pending, and an email goes to the moderators with the note, its photos and a **Review and approve** button. That button opens a page (`/api/guestbook-review`) where they approve or decline it; once a note is live, the same link lets them take it down. Opening the link changes nothing by itself, so email link scanners can't approve posts.
+The page opens on the approved notes; a **Leave a note** button opens the form (link straight to it with `guestbook.html#leave-a-note`, e.g. from a QR code on the farm). A post is saved as pending, and an email goes to the moderators with the note, its photos and a **Review and approve** button. That button opens a page (`/api/guestbook-review`) where they approve or decline it; once a note is live, the same link lets them take it down. Opening the link changes nothing by itself, so email link scanners can't approve posts.
 
 - **Functions:** `api/guestbook.js` (list approved notes; accept a new one) and `api/guestbook-review.js` (the approval page). Shared code is in `api/_lib/`. Vercel builds these automatically from `package.json`; the rest of the site stays static.
 - **Storage:** a public Vercel Blob store. Each post is `guestbook/entries/<id>.json`; the public list is `guestbook/approved.json`; photos are under `guestbook/photos/` with random file names. Declining or taking down a note deletes its photos and message.

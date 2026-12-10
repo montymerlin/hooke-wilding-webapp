@@ -8,7 +8,7 @@
     <link rel="icon" type="image/webp" href="./assets/sunflower.webp" />
     <link rel="apple-touch-icon" href="./assets/sunflower.webp" />
     <link rel="stylesheet" href="./styles.css?v=garden-gift" />
-    <link rel="stylesheet" href="./guestbook.css?v=guestbook-1" />
+    <link rel="stylesheet" href="./guestbook.css?v=guestbook-2" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
@@ -36,76 +36,19 @@
     <main id="page-content" class="guestbook-page">
       <header class="guestbook-heading">
         <div class="wild-heading"><h1>Guest<i>book</i></h1><div class="wild-perch" data-wildlife="ladybird"></div></div>
-        <p>Notes, thanks and photographs from people who have spent time at Hooke.</p>
+        <div class="guestbook-heading__aside">
+          <p>Notes, thanks and photographs from people who have spent time at Hooke.</p>
+          <button class="btn gb-open" type="button" id="gbOpen" aria-haspopup="dialog">Leave a note</button>
+        </div>
       </header>
 
       <p class="guestbook-sample" id="gbSample" hidden>Preview only: these are made-up sample notes to show the layout. They don't appear on hooke.farm.</p>
 
-      <section class="guestbook-leave" aria-labelledby="leaveTitle">
-        <div class="guestbook-leave__intro">
-          <h2 id="leaveTitle">Leave a <i>note</i></h2>
-          <p>Been to the farm? We'd love to hear about it. Share a thank you, a moment you remember, or something you spotted, and add a few photographs if you like.</p>
-          <ul class="guestbook-promises">
-            <li>Every note is read by the family before it goes up.</li>
-            <li>Only your first name and where you're from are shown.</li>
-            <li>Location data is removed from your photos.</li>
-            <li>Want something taken down? <a href="mailto:julia@juliahailes.com?subject=Guestbook">Just ask</a>.</li>
-          </ul>
-        </div>
-
-        <form class="guestbook-form" id="gbForm" novalidate>
-          <div class="gb-row">
-            <label class="field"><span class="field__label">Your first name <b aria-hidden="true">*</b></span><input class="input" name="name" maxlength="60" autocomplete="given-name" required /></label>
-            <label class="field"><span class="field__label">Where you're from</span><input class="input" name="from" maxlength="60" placeholder="e.g. Bridport" /></label>
-          </div>
-          <label class="field"><span class="field__label">Your note</span><textarea class="input" name="message" rows="5" maxlength="1500" placeholder="What will you remember about your visit?"></textarea></label>
-
-          <div class="gb-photos">
-            <span class="field__label">Photographs (up to 4)</span>
-            <label class="gb-drop" id="gbDrop">
-              <input type="file" id="gbFiles" accept="image/*" multiple />
-              <span><b>Add photos</b> or drop them here</span>
-            </label>
-            <ul class="gb-previews" id="gbPreviews" aria-live="polite"></ul>
-            <label class="gb-check" id="gbConsentRow" hidden>
-              <input type="checkbox" name="photoConsent" value="yes" />
-              <span>These are my photos, and anyone recognisable in them is happy for them to be shared. I've asked a parent before including any children.</span>
-            </label>
-          </div>
-
-          <div class="gb-row gb-row--three">
-            <label class="field"><span class="field__label">A favourite spot</span>
-              <select class="input" name="spot" id="gbSpot"><option value="">Choose (optional)</option></select>
-            </label>
-            <label class="field"><span class="field__label">When you visited</span>
-              <select class="input" name="season"><option value="">Season</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select>
-            </label>
-            <label class="field"><span class="field__label"><span class="sr-only">Year</span>&nbsp;</span>
-              <select class="input" name="year" id="gbYear"></select>
-            </label>
-          </div>
-
-          <label class="field"><span class="field__label">Your email (optional, never shown)</span><input class="input" type="email" name="email" maxlength="120" autocomplete="email" placeholder="So we can write back, if you'd like" /></label>
-
-          <label class="gb-trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
-
-          <div class="gb-submit">
-            <button class="btn gb-send" type="submit" id="gbSend">Send your note</button>
-            <p class="gb-status" id="gbStatus" role="status"></p>
-          </div>
-        </form>
-
-        <div class="guestbook-thanks" id="gbThanks" hidden tabindex="-1">
-          <h2>Thank <i>you</i></h2>
-          <p>Your note is on its way to the family. It will appear here once they've had a chance to read it.</p>
-          <button class="btn" type="button" id="gbAnother">Leave another note</button>
-        </div>
-      </section>
-
       <section class="guestbook-wall" aria-labelledby="wallTitle">
-        <h2 id="wallTitle">From our <i>visitors</i></h2>
+        <h2 id="wallTitle" class="sr-only">Notes from visitors</h2>
         <div class="gb-wall" id="gbWall" aria-busy="true"></div>
         <p class="gb-empty" id="gbEmpty" hidden>No notes yet. Be the first to leave one.</p>
+        <p class="gb-more"><button class="btn gb-open" type="button" data-open-compose>Leave a note</button></p>
       </section>
     </main>
 
@@ -122,14 +65,76 @@
       </div>
     </footer>
 
+    <dialog class="gb-compose" id="gbCompose" aria-labelledby="leaveTitle">
+      <button class="gb-compose__close" type="button" id="gbClose" aria-label="Close">Close <span aria-hidden="true">×</span></button>
+      <div class="guestbook-leave__intro">
+        <h2 id="leaveTitle">Leave a <i>note</i></h2>
+        <p>Been to the farm? We'd love to hear about it. Share a thank you, a moment you remember, or something you spotted, and add a few photographs if you like.</p>
+        <ul class="guestbook-promises">
+          <li>Every note is read by the family before it goes up.</li>
+          <li>Only your first name and where you're from are shown.</li>
+          <li>Location data is removed from your photos.</li>
+          <li>Want something taken down? <a href="mailto:julia@juliahailes.com?subject=Guestbook">Just ask</a>.</li>
+        </ul>
+      </div>
+
+      <form class="guestbook-form" id="gbForm" novalidate>
+        <div class="gb-row">
+          <label class="field"><span class="field__label">Your first name <b aria-hidden="true">*</b></span><input class="input" name="name" maxlength="60" autocomplete="given-name" required /></label>
+          <label class="field"><span class="field__label">Where you're from</span><input class="input" name="from" maxlength="60" placeholder="e.g. Bridport" /></label>
+        </div>
+        <label class="field"><span class="field__label">Your note</span><textarea class="input" name="message" rows="5" maxlength="1500" placeholder="What will you remember about your visit?"></textarea></label>
+
+        <div class="gb-photos">
+          <span class="field__label">Photographs (up to 4)</span>
+          <label class="gb-drop" id="gbDrop">
+            <input type="file" id="gbFiles" accept="image/*" multiple />
+            <span><b>Add photos</b> or drop them here</span>
+          </label>
+          <ul class="gb-previews" id="gbPreviews" aria-live="polite"></ul>
+          <label class="gb-check" id="gbConsentRow" hidden>
+            <input type="checkbox" name="photoConsent" value="yes" />
+            <span>These are my photos, and anyone recognisable in them is happy for them to be shared. I've asked a parent before including any children.</span>
+          </label>
+        </div>
+
+        <div class="gb-row gb-row--three">
+          <label class="field"><span class="field__label">A favourite spot</span>
+            <select class="input" name="spot" id="gbSpot"><option value="">Choose (optional)</option></select>
+          </label>
+          <label class="field"><span class="field__label">When you visited</span>
+            <select class="input" name="season"><option value="">Season</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select>
+          </label>
+          <label class="field"><span class="field__label"><span class="sr-only">Year</span>&nbsp;</span>
+            <select class="input" name="year" id="gbYear"></select>
+          </label>
+        </div>
+
+        <label class="field"><span class="field__label">Your email (optional, never shown)</span><input class="input" type="email" name="email" maxlength="120" autocomplete="email" placeholder="So we can write back, if you'd like" /></label>
+
+        <label class="gb-trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+
+        <div class="gb-submit">
+          <button class="btn gb-send" type="submit" id="gbSend">Send your note</button>
+          <p class="gb-status" id="gbStatus" role="status"></p>
+        </div>
+      </form>
+
+      <div class="guestbook-thanks" id="gbThanks" hidden tabindex="-1">
+        <h2>Thank <i>you</i></h2>
+        <p>Your note is on its way to the family. It will appear here once they've had a chance to read it.</p>
+        <button class="btn" type="button" id="gbAnother">Leave another note</button>
+      </div>
+    </dialog>
+
     <dialog class="gb-viewer" id="gbViewer" aria-label="Photograph">
       <button class="gb-viewer__close" type="button" id="gbViewerClose" aria-label="Close photograph">Close <span aria-hidden="true">×</span></button>
       <img id="gbViewerImg" alt="" />
       <p id="gbViewerCap"></p>
     </dialog>
 
-    <script src="./data/guestbook-demo.js?v=guestbook-1"></script>
-    <script src="./guestbook.js?v=guestbook-1"></script>
+    <script src="./data/guestbook-demo.js?v=guestbook-2"></script>
+    <script src="./guestbook.js?v=guestbook-2"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>

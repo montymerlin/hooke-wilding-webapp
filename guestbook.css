@@ -9,9 +9,21 @@
 
 .guestbook-sample { margin: 18px 0 0; padding: 10px 14px; border: 1px dashed #b9a97f; border-radius: 6px; background: #fbf3df; font-size: 13px; color: #6b5527; }
 
-/* ---- Leave a note ---------------------------------------------------------- */
-.guestbook-leave { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); padding: clamp(28px, 4vw, 52px) 0; border-bottom: 1px solid var(--border); }
-.guestbook-leave h2, .guestbook-wall h2, .guestbook-thanks h2 { margin: 0 0 14px; font: 400 clamp(34px, 3.4vw, 48px)/1.05 var(--display); letter-spacing: -.02em; }
+/* ---- Leave a note (opens as a dialog) ------------------------------------- */
+.guestbook-heading__aside { display: grid; justify-items: end; gap: 14px; }
+.gb-open { min-height: 46px; padding-inline: 22px; background: var(--accent2); border-color: var(--accent2); color: #fff; font-size: 15px; }
+.gb-open:hover { background: #3a5238; border-color: #3a5238; }
+.gb-more { margin: 10px 0 0; text-align: center; }
+.gb-compose { width: min(1120px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px -20px #10271d66; overflow: auto; overscroll-behavior: contain; }
+.gb-compose::backdrop { background: #15271fb3; }
+.gb-compose[open] { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); padding: 64px clamp(24px, 3.4vw, 44px) clamp(24px, 3.4vw, 44px); }
+.gb-compose__close { position: absolute; top: 14px; right: 14px; z-index: 1; min-height: 40px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--paper2); font-size: 13px; cursor: pointer; }
+.gb-compose__close span { margin-left: 6px; font-size: 18px; line-height: 1; vertical-align: -1px; }
+.gb-compose__close:hover { background: var(--sage); }
+.gb-compose .guestbook-thanks { grid-column: 2; }
+.guestbook-leave__intro { padding-top: 8px; }
+.guestbook-leave h2, .gb-compose h2, .guestbook-thanks h2 { margin: 0 0 14px; font: 400 clamp(34px, 3.4vw, 48px)/1.05 var(--display); letter-spacing: -.02em; }
+.gb-compose h2 i { color: var(--accent2); }
 .guestbook-leave__intro p { margin: 0 0 22px; font-size: 17px; line-height: 1.6; max-width: 46ch; }
 .guestbook-promises { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
 .guestbook-promises li { position: relative; padding-left: 26px; }
@@ -52,7 +64,7 @@
 .guestbook-thanks:focus { outline: none; }
 
 /* ---- The wall of notes ----------------------------------------------------- */
-.guestbook-wall { padding-top: clamp(28px, 4vw, 52px); }
+.guestbook-wall { padding-top: clamp(24px, 3vw, 40px); }
 .gb-wall { columns: 3 300px; column-gap: 22px; }
 .gb-note { break-inside: avoid; margin: 0 0 22px; padding: 14px 14px 18px; background: var(--paper2); border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 1px 0 #17342308, 0 10px 24px -14px #17342340; transform: rotate(calc(var(--tilt, 0) * .35deg)); transition: transform .2s, box-shadow .2s; }
 .gb-note:hover { transform: none; box-shadow: var(--shadow); }
@@ -83,11 +95,17 @@
 .gb-viewer p { margin: 0; font-size: 13px; color: #d3dccf; }
 
 @media (max-width: 900px) {
-  .guestbook-leave { grid-template-columns: 1fr; }
+  .gb-compose[open] { grid-template-columns: 1fr; }
+  .gb-compose .guestbook-thanks { grid-column: auto; }
+  .guestbook-leave__intro p { margin-bottom: 14px; }
 }
 @media (max-width: 600px) {
   .guestbook-heading { display: block; padding: 26px 0 20px; }
   .guestbook-heading p { text-align: left; margin-top: 10px; font-size: 14px; }
+  .guestbook-heading__aside { justify-items: start; }
+  .gb-compose { width: 100%; max-height: none; height: 100dvh; margin: 0; border-radius: 0; }
+  .gb-compose[open] { padding: 64px 16px 24px; }
+  .gb-compose .guestbook-form { padding: 16px; box-shadow: none; }
   .gb-row, .gb-row--three { grid-template-columns: 1fr 1fr; }
   .gb-row > .field:first-child:nth-last-child(2) { grid-column: 1 / -1; }
   .gb-row--three > .field:first-child { grid-column: 1 / -1; }

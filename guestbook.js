@@ -199,6 +199,27 @@
     }
   });
 
+  // ---- Opening and closing the form ------------------------------------------
+  const compose = $("gbCompose");
+  function openCompose() {
+    if (compose.open) return;
+    compose.showModal();
+    document.body.classList.add("is-modal-open");
+    if (!form.hidden) form.elements.name.focus();
+    if (window.location.hash !== "#leave-a-note") history.replaceState(null, "", "#leave-a-note");
+  }
+  compose.addEventListener("close", () => {
+    document.body.classList.remove("is-modal-open");
+    if (window.location.hash === "#leave-a-note") history.replaceState(null, "", window.location.pathname + window.location.search);
+    if (!$("gbThanks").hidden) { $("gbThanks").hidden = true; form.hidden = false; }
+  });
+  compose.addEventListener("click", (e) => { if (e.target === compose) compose.close(); });
+  $("gbClose").addEventListener("click", () => compose.close());
+  document.querySelectorAll("#gbOpen, [data-open-compose]").forEach((b) => b.addEventListener("click", openCompose));
+  // Links and QR codes can open the form directly: guestbook.html#leave-a-note
+  if (window.location.hash === "#leave-a-note") openCompose();
+  window.addEventListener("hashchange", () => { if (window.location.hash === "#leave-a-note") openCompose(); });
+
   $("gbAnother").addEventListener("click", () => {
     $("gbThanks").hidden = true;
     form.hidden = false;
