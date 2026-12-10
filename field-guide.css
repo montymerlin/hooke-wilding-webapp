@@ -278,3 +278,4 @@ html:has(.guide-lens[open]) { overflow: hidden; }
   .guide-strip { grid-auto-columns: 140px; }
   .guide-tile__art { height: 120px; }
 }
+.guide-tile__art img:nth-child(2):last-child { grid-row: 1 / 3; }

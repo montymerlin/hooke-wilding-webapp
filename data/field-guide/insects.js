@@ -115,7 +115,7 @@ window.__FIELD_GUIDE__.species.push(...[
    "Autumn": "Late season adults",
    "Winter": "Larval stage in water"
   },
-  "notes": "Britain's biggest dragonfly. Males patrol the same stretch of open water for hours. The photo shows the empty larval skin left on a stem when the adult emerges.",
+  "notes": "Britain's biggest dragonfly. Males patrol the same stretch of open water for hours. When the adult emerges it leaves its empty larval skin clinging to a stem.",
   "identification": {
    "label": "Adult markings",
    "text": "Look for a green thorax and a dark stripe along the abdomen. The abdomen is blue in males and usually green in females."
@@ -134,6 +134,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "photos": [
    {
     "src": "assets/field-guide/emperor-dragonfly.jpg",
+    "label": "Larval skin",
     "caption": "Shed larval skin · side and upper views",
     "alt": "Two views of the emperor dragonfly’s golden-brown shed larval skin.",
     "artist": "Didier Descouens",

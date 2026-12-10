@@ -189,9 +189,18 @@
         make("span", { className: "guide-tile__blurb", text: blurb })));
   }
 
-  const pickImages = (items) => items.filter((item) => item.photos[0]?.kind === "photo").map(coverOf);
+  // Prefer species not already shown on another tile, so each tile looks different.
+  const usedOnTiles = new Set();
+  const pickImages = (items) => {
+    const withPhotos = items.filter((item) => item.photos[0]?.kind === "photo");
+    const fresh = withPhotos.filter((item) => !usedOnTiles.has(item.id));
+    const chosen = [...fresh, ...withPhotos.filter((item) => usedOnTiles.has(item.id))].slice(0, 3);
+    chosen.forEach((item) => usedOnTiles.add(item.id));
+    return chosen.map(coverOf);
+  };
 
   function renderHome() {
+    usedOnTiles.clear();
     get("fgNowTitle").textContent = "Around now · " + MONTHS[thisMonth - 1];
     const now = local.filter((item) => item.bestSet.has(thisMonth) && item.bestSet.size < 12);
     get("fgNowNote").textContent = now.length

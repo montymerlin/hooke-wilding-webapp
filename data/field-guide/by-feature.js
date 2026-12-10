@@ -4,84 +4,89 @@ window.__FIELD_GUIDE_BY_FEATURE__ = {
   {
    "id": "blackbird",
    "name": "Blackbird",
-   "image": "assets/field-guide/paintings/blackbird.webp"
+   "image": "assets/field-guide/photos/blackbird-1.webp"
   },
   {
    "id": "blackcap",
    "name": "Blackcap",
-   "image": "assets/field-guide/paintings/blackcap.webp"
+   "image": "assets/field-guide/photos/blackcap-1.webp"
   },
   {
    "id": "dunnock",
    "name": "Dunnock",
-   "image": "assets/field-guide/paintings/dunnock.webp"
+   "image": "assets/field-guide/photos/dunnock-1.webp"
   },
   {
    "id": "hedgehog",
    "name": "Hedgehog",
-   "image": ""
+   "image": "assets/field-guide/photos/hedgehog-1.webp"
   },
   {
    "id": "long-tailed-tit",
    "name": "Long-tailed tit",
-   "image": "assets/field-guide/paintings/long-tailed-tit.webp"
+   "image": "assets/field-guide/photos/long-tailed-tit-1.webp"
   },
   {
    "id": "robin",
    "name": "Robin",
-   "image": "assets/field-guide/paintings/robin.webp"
+   "image": "assets/field-guide/photos/robin-1.webp"
   },
   {
    "id": "turkeytail",
    "name": "Turkeytail",
-   "image": ""
+   "image": "assets/field-guide/photos/turkeytail-1.webp"
   },
   {
    "id": "wren",
    "name": "Wren",
-   "image": "assets/field-guide/paintings/wren.webp"
+   "image": "assets/field-guide/photos/wren-1.webp"
   }
  ],
  "wild-veg-garden": [
   {
    "id": "seven-spot-ladybird",
    "name": "7-spot ladybird",
-   "image": ""
+   "image": "assets/field-guide/hooke/seven-spot-ladybird-1.webp"
   },
   {
    "id": "buff-tailed-bumblebee",
    "name": "Buff-tailed bumblebee",
-   "image": ""
+   "image": "assets/field-guide/photos/buff-tailed-bumblebee-1.webp"
+  },
+  {
+   "id": "comma",
+   "name": "Comma",
+   "image": "assets/field-guide/hooke/comma-1.webp"
   },
   {
    "id": "common-nettle",
    "name": "Common nettle",
-   "image": ""
+   "image": "assets/field-guide/photos/common-nettle-1.webp"
   },
   {
    "id": "elephant-hawk-moth",
    "name": "Elephant hawk-moth",
-   "image": ""
+   "image": "assets/field-guide/photos/elephant-hawk-moth-1.webp"
   },
   {
    "id": "marmalade-hoverfly",
    "name": "Marmalade hoverfly",
-   "image": ""
+   "image": "assets/field-guide/photos/marmalade-hoverfly-1.webp"
   },
   {
    "id": "peacock-butterfly",
    "name": "Peacock",
-   "image": ""
+   "image": "assets/field-guide/hooke/peacock-butterfly-1.webp"
   },
   {
    "id": "robin",
    "name": "Robin",
-   "image": "assets/field-guide/paintings/robin.webp"
+   "image": "assets/field-guide/photos/robin-1.webp"
   },
   {
    "id": "slow-worm",
    "name": "Slow worm",
-   "image": ""
+   "image": "assets/field-guide/photos/slow-worm-1.webp"
   }
  ],
  "wildflower-meadow": [
@@ -93,12 +98,12 @@ window.__FIELD_GUIDE_BY_FEATURE__ = {
   {
    "id": "common-knapweed",
    "name": "Common knapweed",
-   "image": ""
+   "image": "assets/field-guide/photos/common-knapweed-1.webp"
   },
   {
    "id": "corky-fruited-water-dropwort",
    "name": "Corky-fruited water-dropwort",
-   "image": ""
+   "image": "assets/field-guide/photos/corky-fruited-water-dropwort-1.webp"
   },
   {
    "id": "european-mole",
@@ -108,169 +113,184 @@ window.__FIELD_GUIDE_BY_FEATURE__ = {
   {
    "id": "goldfinch",
    "name": "Goldfinch",
-   "image": "assets/field-guide/paintings/goldfinch.webp"
+   "image": "assets/field-guide/photos/goldfinch-1.webp"
   },
   {
    "id": "green-woodpecker",
    "name": "Green woodpecker",
-   "image": "assets/field-guide/paintings/green-woodpecker.webp"
+   "image": "assets/field-guide/photos/green-woodpecker-1.webp"
   },
   {
    "id": "linnet",
    "name": "Linnet",
-   "image": ""
+   "image": "assets/field-guide/photos/linnet-1.webp"
   },
   {
    "id": "meadow-brown",
    "name": "Meadow brown",
-   "image": ""
+   "image": "assets/field-guide/hooke/meadow-brown-1.webp"
   },
   {
    "id": "pyramidal-orchid",
    "name": "Pyramidal orchid",
    "image": "assets/field-guide/pyramidal-orchid.jpg"
+  },
+  {
+   "id": "six-spot-burnet",
+   "name": "Six-spot burnet",
+   "image": "assets/field-guide/hooke/six-spot-burnet-1.webp"
+  },
+  {
+   "id": "small-tortoiseshell",
+   "name": "Small tortoiseshell",
+   "image": "assets/field-guide/hooke/small-tortoiseshell-1.webp"
   }
  ],
  "orchard": [
   {
    "id": "blackbird",
    "name": "Blackbird",
-   "image": "assets/field-guide/paintings/blackbird.webp"
+   "image": "assets/field-guide/photos/blackbird-1.webp"
   },
   {
    "id": "blue-tit",
    "name": "Blue tit",
-   "image": "assets/field-guide/paintings/blue-tit.webp"
+   "image": "assets/field-guide/photos/blue-tit-1.webp"
   },
   {
    "id": "buff-tailed-bumblebee",
    "name": "Buff-tailed bumblebee",
-   "image": ""
+   "image": "assets/field-guide/photos/buff-tailed-bumblebee-1.webp"
   },
   {
    "id": "bullfinch",
    "name": "Bullfinch",
-   "image": "assets/field-guide/paintings/bullfinch.webp"
+   "image": "assets/field-guide/photos/bullfinch-1.webp"
+  },
+  {
+   "id": "comma",
+   "name": "Comma",
+   "image": "assets/field-guide/hooke/comma-1.webp"
   },
   {
    "id": "fieldfare",
    "name": "Fieldfare",
-   "image": "assets/field-guide/paintings/fieldfare.webp"
+   "image": "assets/field-guide/photos/fieldfare-1.webp"
   },
   {
    "id": "great-tit",
    "name": "Great tit",
-   "image": "assets/field-guide/paintings/great-tit.webp"
+   "image": "assets/field-guide/photos/great-tit-1.webp"
   },
   {
    "id": "honey-bee",
    "name": "Honey bee",
-   "image": ""
+   "image": "assets/field-guide/hooke/honey-bee-1.webp"
   },
   {
    "id": "redwing",
    "name": "Redwing",
-   "image": "assets/field-guide/paintings/redwing.webp"
+   "image": "assets/field-guide/photos/redwing-1.webp"
   },
   {
    "id": "song-thrush",
    "name": "Song thrush",
-   "image": "assets/field-guide/paintings/song-thrush.webp"
+   "image": "assets/field-guide/photos/song-thrush-1.webp"
   }
  ],
  "fallen-tree": [
   {
    "id": "great-spotted-woodpecker",
    "name": "Great spotted woodpecker",
-   "image": "assets/field-guide/paintings/great-spotted-woodpecker.webp"
+   "image": "assets/field-guide/photos/great-spotted-woodpecker-1.webp"
   },
   {
    "id": "turkeytail",
    "name": "Turkeytail",
-   "image": ""
+   "image": "assets/field-guide/photos/turkeytail-1.webp"
   },
   {
    "id": "wren",
    "name": "Wren",
-   "image": "assets/field-guide/paintings/wren.webp"
+   "image": "assets/field-guide/photos/wren-1.webp"
   }
  ],
  "hen-henge": [
   {
    "id": "brown-rat",
    "name": "Brown rat",
-   "image": ""
+   "image": "assets/field-guide/photos/brown-rat-1.webp"
   },
   {
    "id": "house-sparrow",
    "name": "House sparrow",
-   "image": "assets/field-guide/paintings/house-sparrow.webp"
+   "image": "assets/field-guide/photos/house-sparrow-1.webp"
   }
  ],
  "wild-bees-birds": [
   {
    "id": "honey-bee",
    "name": "Honey bee",
-   "image": ""
+   "image": "assets/field-guide/hooke/honey-bee-1.webp"
   },
   {
    "id": "starling",
    "name": "Starling",
-   "image": "assets/field-guide/paintings/starling.webp"
+   "image": "assets/field-guide/photos/starling-1.webp"
   },
   {
    "id": "swift",
    "name": "Swift",
-   "image": ""
+   "image": "assets/field-guide/photos/swift-1.webp"
   }
  ],
  "monkey-puzzle": [
   {
    "id": "coal-tit",
    "name": "Coal tit",
-   "image": "assets/field-guide/paintings/coal-tit.webp"
+   "image": "assets/field-guide/photos/coal-tit-1.webp"
   },
   {
    "id": "goldcrest",
    "name": "Goldcrest",
-   "image": "assets/field-guide/paintings/goldcrest.webp"
+   "image": "assets/field-guide/photos/goldcrest-1.webp"
   }
  ],
  "our-sweet-track": [
   {
    "id": "alder",
    "name": "Alder",
-   "image": ""
+   "image": "assets/field-guide/photos/alder-1.webp"
   },
   {
    "id": "cuckooflower",
    "name": "Cuckooflower",
-   "image": ""
+   "image": "assets/field-guide/photos/cuckooflower-1.webp"
   },
   {
    "id": "pedunculate-oak",
    "name": "English oak",
-   "image": ""
+   "image": "assets/field-guide/photos/pedunculate-oak-1.webp"
   },
   {
    "id": "jay",
    "name": "Jay",
-   "image": "assets/field-guide/paintings/jay.webp"
+   "image": "assets/field-guide/photos/jay-1.webp"
   },
   {
    "id": "meadowsweet",
    "name": "Meadowsweet",
-   "image": ""
+   "image": "assets/field-guide/photos/meadowsweet-1.webp"
   },
   {
    "id": "nuthatch",
    "name": "Nuthatch",
-   "image": "assets/field-guide/paintings/nuthatch.webp"
+   "image": "assets/field-guide/photos/nuthatch-1.webp"
   },
   {
    "id": "orange-tip",
    "name": "Orange-tip",
-   "image": ""
+   "image": "assets/field-guide/photos/orange-tip-1.webp"
   },
   {
    "id": "ragged-robin",
@@ -280,19 +300,19 @@ window.__FIELD_GUIDE_BY_FEATURE__ = {
   {
    "id": "siskin",
    "name": "Siskin",
-   "image": "assets/field-guide/paintings/siskin.webp"
+   "image": "assets/field-guide/photos/siskin-1.webp"
   },
   {
    "id": "treecreeper",
    "name": "Treecreeper",
-   "image": "assets/field-guide/paintings/treecreeper.webp"
+   "image": "assets/field-guide/photos/treecreeper-1.webp"
   }
  ],
  "public-bridleway": [
   {
    "id": "buzzard",
    "name": "Buzzard",
-   "image": "assets/field-guide/paintings/buzzard.webp"
+   "image": "assets/field-guide/photos/buzzard-1.webp"
   }
  ],
  "old-mill-pond": [
@@ -304,36 +324,36 @@ window.__FIELD_GUIDE_BY_FEATURE__ = {
   {
    "id": "grass-snake",
    "name": "Grass snake",
-   "image": ""
+   "image": "assets/field-guide/photos/grass-snake-1.webp"
   },
   {
    "id": "mallard",
    "name": "Mallard",
-   "image": "assets/field-guide/paintings/mallard.webp"
+   "image": "assets/field-guide/photos/mallard-1.webp"
   },
   {
    "id": "meadowsweet",
    "name": "Meadowsweet",
-   "image": ""
+   "image": "assets/field-guide/photos/meadowsweet-1.webp"
   },
   {
    "id": "pipistrelle",
    "name": "Pipistrelle bats",
-   "image": "assets/field-guide/pipistrelle.jpg"
+   "image": "assets/field-guide/photos/pipistrelle-1.webp"
   }
  ],
  "barn-owl-box": [
   {
    "id": "barn-owl",
    "name": "Barn owl",
-   "image": "assets/field-guide/paintings/barn-owl.webp"
+   "image": "assets/field-guide/photos/barn-owl-1.webp"
   }
  ],
  "rats": [
   {
    "id": "brown-rat",
    "name": "Brown rat",
-   "image": ""
+   "image": "assets/field-guide/photos/brown-rat-1.webp"
   }
  ],
  "the-bat-egg": [
@@ -345,19 +365,19 @@ window.__FIELD_GUIDE_BY_FEATURE__ = {
   {
    "id": "pipistrelle",
    "name": "Pipistrelle bats",
-   "image": "assets/field-guide/pipistrelle.jpg"
+   "image": "assets/field-guide/photos/pipistrelle-1.webp"
   }
  ],
  "toad-pond": [
   {
    "id": "common-frog",
    "name": "Common frog",
-   "image": ""
+   "image": "assets/field-guide/photos/common-frog-1.webp"
   },
   {
    "id": "common-toad",
    "name": "Common toad",
-   "image": ""
+   "image": "assets/field-guide/hooke/common-toad-1.webp"
   },
   {
    "id": "emperor-dragonfly",
@@ -367,82 +387,82 @@ window.__FIELD_GUIDE_BY_FEATURE__ = {
   {
    "id": "grass-snake",
    "name": "Grass snake",
-   "image": ""
+   "image": "assets/field-guide/photos/grass-snake-1.webp"
   },
   {
    "id": "large-red-damselfly",
    "name": "Large red damselfly",
-   "image": ""
+   "image": "assets/field-guide/photos/large-red-damselfly-1.webp"
   },
   {
    "id": "smooth-newt",
    "name": "Smooth newt",
-   "image": ""
+   "image": "assets/field-guide/photos/smooth-newt-1.webp"
   }
  ],
  "hibernaculum": [
   {
    "id": "common-frog",
    "name": "Common frog",
-   "image": ""
+   "image": "assets/field-guide/photos/common-frog-1.webp"
   },
   {
    "id": "common-toad",
    "name": "Common toad",
-   "image": ""
+   "image": "assets/field-guide/hooke/common-toad-1.webp"
   },
   {
    "id": "slow-worm",
    "name": "Slow worm",
-   "image": ""
+   "image": "assets/field-guide/photos/slow-worm-1.webp"
   },
   {
    "id": "smooth-newt",
    "name": "Smooth newt",
-   "image": ""
+   "image": "assets/field-guide/photos/smooth-newt-1.webp"
   }
  ],
  "green-roof": [
   {
    "id": "seven-spot-ladybird",
    "name": "7-spot ladybird",
-   "image": ""
+   "image": "assets/field-guide/hooke/seven-spot-ladybird-1.webp"
   },
   {
    "id": "buff-tailed-bumblebee",
    "name": "Buff-tailed bumblebee",
-   "image": ""
+   "image": "assets/field-guide/photos/buff-tailed-bumblebee-1.webp"
   },
   {
    "id": "marmalade-hoverfly",
    "name": "Marmalade hoverfly",
-   "image": ""
+   "image": "assets/field-guide/photos/marmalade-hoverfly-1.webp"
   }
  ],
  "insect-homes": [
   {
    "id": "meadow-brown",
    "name": "Meadow brown",
-   "image": ""
+   "image": "assets/field-guide/hooke/meadow-brown-1.webp"
   },
   {
    "id": "peacock-butterfly",
    "name": "Peacock",
-   "image": ""
+   "image": "assets/field-guide/hooke/peacock-butterfly-1.webp"
   }
  ],
  "standing-stones": [
   {
    "id": "common-orange-lichen",
    "name": "Common orange lichen",
-   "image": ""
+   "image": "assets/field-guide/photos/common-orange-lichen-1.webp"
   }
  ],
  "tree-lith": [
   {
    "id": "common-orange-lichen",
    "name": "Common orange lichen",
-   "image": ""
+   "image": "assets/field-guide/photos/common-orange-lichen-1.webp"
   }
  ]
 };
