@@ -11,7 +11,7 @@
     <link rel="icon" type="image/webp" href="./assets/sunflower.webp" />
     <link rel="apple-touch-icon" href="./assets/sunflower.webp" />
     <link rel="stylesheet" href="./styles.css?v=garden-gift" />
-    <link rel="stylesheet" href="./field-guide.css?v=revamp-1" />
+    <link rel="stylesheet" href="./field-guide.css?v=revamp-2" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
@@ -55,10 +55,11 @@
         <section class="guide-now" aria-labelledby="fgNowTitle">
           <div class="guide-section-head">
             <h2 id="fgNowTitle">Around now</h2>
+            <button class="guide-strip-toggle" id="fgNowToggle" type="button" aria-controls="fgNowStrip" aria-pressed="false" hidden>Pause</button>
             <a class="guide-text-link" id="fgNowAll" href="./field-guide.html?month=now">See all</a>
           </div>
           <p class="guide-section-note" id="fgNowNote"></p>
-          <div class="guide-strip" id="fgNowStrip"></div>
+          <div class="guide-strip" id="fgNowStrip" aria-label="Species around now"></div>
         </section>
         <section aria-labelledby="fgGroupsTitle">
           <div class="guide-section-head">
@@ -195,7 +196,7 @@
     <script src="./data/field-guide/further-afield.js?v=revamp-1"></script>
     <script src="./data/field-guide/birdsong.js?v=revamp-1"></script>
     <script src="./data/field-guide/photos.js?v=revamp-1"></script>
-    <script src="./field-guide.js?v=revamp-1"></script>
+    <script src="./field-guide.js?v=revamp-2"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>

@@ -199,6 +199,83 @@
     return chosen.map(coverOf);
   };
 
+  // "Around now" drifts slowly sideways. It stops while someone hovers, touches,
+  // scrolls or tabs into it, when it is off screen, when the visitor prefers
+  // reduced motion, or when they press Pause.
+  const nowDrift = (() => {
+    const strip = get("fgNowStrip");
+    const toggle = get("fgNowToggle");
+    const speed = 18; // pixels per second
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let position = 0;
+    let last = 0;
+    let frame = 0;
+    let visible = false;
+    let hovering = false;
+    let focused = false;
+    let pausedByUser = false;
+    let restUntil = 0;
+
+    const loopWidth = () => {
+      const echo = strip.querySelector(".is-echo");
+      return echo ? echo.offsetLeft - strip.firstElementChild.offsetLeft : 0;
+    };
+    const canLoop = () => {
+      const originals = strip.querySelectorAll(".guide-card:not(.is-echo)");
+      if (originals.length < 3) return false;
+      const lastCard = originals[originals.length - 1];
+      return lastCard.offsetLeft + lastCard.offsetWidth - originals[0].offsetLeft > strip.clientWidth + 40;
+    };
+    const running = () => !reduced.matches && !pausedByUser && visible && !hovering && !focused
+      && !document.hidden && !get("fgHome").hidden && canLoop();
+
+    function tick(time) {
+      frame = 0;
+      if (!running()) { last = 0; return; }
+      if (time < restUntil) { last = time; frame = requestAnimationFrame(tick); return; }
+      const step = last ? Math.min(time - last, 100) / 1000 : 0;
+      last = time;
+      position += speed * step;
+      const width = loopWidth();
+      if (width && position >= width) position -= width;
+      strip.scrollLeft = position;
+      frame = requestAnimationFrame(tick);
+    }
+    function update() {
+      const motion = !reduced.matches && canLoop();
+      toggle.hidden = !motion;
+      strip.classList.toggle("is-drifting", motion);
+      strip.querySelectorAll(".is-echo").forEach((echo) => { echo.hidden = !motion; });
+      if (running() && !frame) frame = requestAnimationFrame(tick);
+    }
+
+    strip.addEventListener("scroll", () => {
+      if (Math.abs(strip.scrollLeft - position) > 2) {
+        position = strip.scrollLeft;
+        restUntil = performance.now() + 4000;
+      }
+    }, { passive: true });
+    strip.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovering = true; update(); } });
+    strip.addEventListener("pointerleave", () => { hovering = false; update(); });
+    strip.addEventListener("pointerdown", () => { restUntil = performance.now() + 4000; });
+    strip.addEventListener("focusin", () => { focused = true; update(); });
+    strip.addEventListener("focusout", () => { focused = false; update(); });
+    toggle.addEventListener("click", () => {
+      pausedByUser = !pausedByUser;
+      toggle.textContent = pausedByUser ? "Play" : "Pause";
+      toggle.setAttribute("aria-pressed", String(pausedByUser));
+      update();
+    });
+    document.addEventListener("visibilitychange", update);
+    reduced.addEventListener?.("change", update);
+    window.addEventListener("resize", update);
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; update(); }).observe(strip);
+
+    return {
+      reset() { position = 0; strip.scrollLeft = 0; requestAnimationFrame(update); },
+    };
+  })();
+
   function renderHome() {
     usedOnTiles.clear();
     get("fgNowTitle").textContent = "Around now · " + MONTHS[thisMonth - 1];
@@ -206,8 +283,18 @@
     get("fgNowNote").textContent = now.length
       ? "Species at their most noticeable this month, from winter visitors to early flowers."
       : "A quiet month. Browse by group or place below.";
-    get("fgNowStrip").replaceChildren(...now.map((item) => card(item, { month: thisMonth, monthIsNow: true })));
+    const nowCards = now.map((item) => card(item, { month: thisMonth, monthIsNow: true }));
+    // A second, hidden copy lets the strip loop without a jump back to the start.
+    const echoes = now.map((item) => {
+      const echo = card(item, { month: thisMonth, monthIsNow: true });
+      echo.setAttribute("aria-hidden", "true");
+      echo.tabIndex = -1;
+      echo.classList.add("is-echo");
+      return echo;
+    });
+    get("fgNowStrip").replaceChildren(...nowCards, ...echoes);
     get("fgNowAll").hidden = !now.length;
+    nowDrift.reset();
 
     const tiles = data.groups.map((group) => {
       const items = local.filter((item) => item.group === group.id);
