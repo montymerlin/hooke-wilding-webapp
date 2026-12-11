@@ -11,7 +11,7 @@
     <link rel="icon" type="image/webp" href="./assets/sunflower.webp" />
     <link rel="apple-touch-icon" href="./assets/sunflower.webp" />
     <link rel="stylesheet" href="./styles.css?v=garden-gift" />
-    <link rel="stylesheet" href="./field-guide.css?v=lede-1" />
+    <link rel="stylesheet" href="./field-guide.css?v=revamp-2" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
@@ -38,36 +38,58 @@
     <main id="page-content" class="dorset-guide">
       <div class="guide-mast">
         <div class="guide-intro">
-          <h1>Field guide</h1>
+          <h1><a href="./field-guide.html" id="fgHomeLink">Field guide</a></h1>
           <p class="guide-lede">A guide to the plants and animals that share Hooke Farm and its surrounding countryside. Find out how to recognise each one, where it lives and when to look.</p>
         </div>
-        <div class="guide-tools" id="fgTools">
+        <form class="guide-tools" id="fgTools" role="search">
           <label class="guide-search">
             <span class="guide-sr">Search species</span>
-            <input id="fgSearch" type="search" placeholder="Search species…" />
+            <input id="fgSearch" type="search" placeholder="Search species…" autocomplete="off" />
           </label>
-          <button class="guide-control" id="fgFilterToggle" type="button" aria-expanded="false" aria-controls="fgFilters">Filters</button>
+        </form>
+      </div>
+
+      <nav class="guide-crumbs" id="fgCrumbs" aria-label="Field guide sections" hidden></nav>
+
+      <div id="fgHome" hidden>
+        <section class="guide-now" aria-labelledby="fgNowTitle">
+          <div class="guide-section-head">
+            <h2 id="fgNowTitle">Around now</h2>
+            <button class="guide-strip-toggle" id="fgNowToggle" type="button" aria-controls="fgNowStrip" aria-pressed="false" hidden>Pause</button>
+            <a class="guide-text-link" id="fgNowAll" href="./field-guide.html?month=now">See all</a>
+          </div>
+          <p class="guide-section-note" id="fgNowNote"></p>
+          <div class="guide-strip" id="fgNowStrip" aria-label="Species around now"></div>
+        </section>
+        <section aria-labelledby="fgGroupsTitle">
+          <div class="guide-section-head">
+            <h2 id="fgGroupsTitle">Browse by group</h2>
+            <div class="wild-perch" data-wildlife="ladybird"></div>
+          </div>
+          <div class="guide-tiles" id="fgGroupTiles"></div>
+        </section>
+        <section aria-labelledby="fgPlacesTitle">
+          <div class="guide-section-head"><h2 id="fgPlacesTitle">Browse by place at Hooke</h2></div>
+          <div class="guide-tiles guide-tiles--places" id="fgPlaceTiles"></div>
+        </section>
+      </div>
+
+      <section id="fgList" hidden aria-labelledby="fgListTitle">
+        <div class="guide-list-head">
+          <p class="guide-category" id="fgListKicker"></p>
+          <h2 id="fgListTitle"></h2>
+          <p class="guide-section-note" id="fgListNote"></p>
         </div>
-      </div>
-      <div class="guide-filters" id="fgFilters" hidden>
-        <div class="guide-filter-groups" id="fgFilterGroups"></div>
-      </div>
-      <div class="guide-index-head">
-        <h2>Species index</h2>
-        <div class="wild-perch" data-wildlife="ladybird"></div>
-        <span class="guide-count" id="fgCount" role="status"></span>
-        <button class="guide-text-action" id="fgClear" type="button" hidden>Clear filters</button>
-      </div>
-      <div class="guide-browser" id="fgBrowser">
-        <button class="guide-arrow" id="fgPrevious" type="button" aria-label="Previous species">←</button>
-        <div class="guide-choices" id="fgChoices" role="group" aria-label="Choose a species"></div>
-        <button class="guide-arrow" id="fgNext" type="button" aria-label="Next species">→</button>
-      </div>
-      <div class="guide-empty" id="fgEmpty" hidden>
-        <h2 id="fgEmptyTitle">No matching species</h2>
-        <p id="fgEmptyText">Try another search or clear the filters to see the full index.</p>
-        <button id="fgReset" type="button" class="guide-control">Show all species</button>
-      </div>
+        <div class="guide-chips" id="fgChips" role="group" aria-label="Narrow the list"></div>
+        <p class="guide-count" id="fgCount" role="status"></p>
+        <div class="guide-grid" id="fgGrid"></div>
+        <div class="guide-empty" id="fgEmpty" hidden>
+          <h2>No matching species</h2>
+          <p>Try another search, or browse by group or place.</p>
+          <a class="guide-control" href="./field-guide.html">Back to the field guide</a>
+        </div>
+      </section>
+
       <article class="guide-record" id="fgRecord" aria-labelledby="fgName" hidden>
         <figure class="guide-plate">
           <div class="guide-photo-wrap">
@@ -75,29 +97,58 @@
             <button id="fgInspect" class="guide-inspect" type="button" aria-haspopup="dialog" hidden><span aria-hidden="true">⊕</span> Look closer</button>
           </div>
           <figcaption><span id="fgPhotoLabel"></span><span id="fgCredit"></span></figcaption>
+          <div class="guide-thumbs" id="fgThumbs" role="group" aria-label="Choose a picture"></div>
         </figure>
         <div class="guide-heading">
           <div id="fgGroup" class="guide-category"></div>
           <h2 id="fgName"></h2>
           <p class="guide-latin" id="fgLatin"></p>
+          <p class="guide-badge" id="fgRecorded" hidden></p>
         </div>
         <div class="guide-observations">
           <p class="guide-notes" id="fgNotes"></p>
+          <div class="guide-sound" id="fgSound" hidden>
+            <button type="button" class="guide-control guide-play" id="fgPlay" aria-pressed="false"><span aria-hidden="true">▶</span> <span id="fgPlayLabel">Play its song</span></button>
+            <small id="fgSoundCredit"></small>
+            <audio id="fgAudio" preload="none"></audio>
+          </div>
           <dl class="guide-facts">
             <div class="guide-markings" id="fgIdentification" hidden><dt></dt><dd></dd></div>
-            <div><dt>Habitat</dt><dd id="fgHabitat"></dd></div>
+            <div><dt id="fgWhereLabel">Where at Hooke</dt><dd id="fgWhere"></dd></div>
             <div><dt>Watch for</dt><dd id="fgTraits"></dd></div>
           </dl>
           <section class="guide-season" aria-labelledby="fgSeasonTitle">
-            <h3 id="fgSeasonTitle">Seasonal notes</h3>
+            <h3 id="fgSeasonTitle">When to look</h3>
+            <ol class="guide-months" id="fgMonths" aria-describedby="fgMonthsKey"></ol>
+            <p class="guide-months-key" id="fgMonthsKey"><span class="is-present"></span> Around <span class="is-best"></span> Best time to look</p>
             <dl id="fgSeasonNotes"></dl>
           </section>
+          <section class="guide-confused" id="fgConfusedWrap" aria-labelledby="fgConfusedTitle" hidden>
+            <h3 id="fgConfusedTitle">Easily confused with</h3>
+            <ul id="fgConfused"></ul>
+          </section>
+          <p class="guide-fact" id="fgFact" hidden></p>
           <details class="guide-sources">
-            <summary>Conservation &amp; sources</summary>
+            <summary>Sources &amp; credits</summary>
             <div id="fgReferences"></div>
           </details>
+          <nav class="guide-pager" aria-label="Species in this list">
+            <a id="fgPrevious" class="guide-arrow" aria-label="Previous species">←</a>
+            <a id="fgBack" class="guide-text-link"></a>
+            <a id="fgNext" class="guide-arrow" aria-label="Next species">→</a>
+          </nav>
         </div>
       </article>
+
+      <aside class="guide-sightings" aria-labelledby="fgSightingsTitle">
+        <h2 id="fgSightingsTitle">Spotted something?</h2>
+        <p>If you see a plant or animal at Hooke that isn't in the guide, or one of these somewhere surprising, we'd love to hear about it. A photo helps.</p>
+        <p class="guide-sightings__links">
+          <a class="guide-control" id="fgSightingEmail" href="mailto:julia@juliahailes.com?subject=Field%20guide%20sighting">Tell the farm</a>
+          <a class="guide-text-link" href="https://www.inaturalist.org/observations/upload" target="_blank" rel="noopener noreferrer">Or record it on iNaturalist <span aria-hidden="true">↗</span></a>
+        </p>
+      </aside>
+
       <dialog class="guide-lens" id="fgLens" aria-labelledby="fgLensName">
         <header class="lens-header">
           <div><span class="guide-category">Look closer</span><h2 id="fgLensName"></h2></div>
@@ -120,7 +171,7 @@
         <p class="lens-credit" id="fgLensCredit"></p>
       </dialog>
       <span class="guide-sr" id="fgAnnounce" aria-live="polite"></span>
-      <noscript><p>Enable JavaScript to browse the offline species catalogue.</p></noscript>
+      <noscript><p>Enable JavaScript to browse the species catalogue.</p></noscript>
     </main>
 
     <footer class="farm-footer" id="meadow-verge">
@@ -135,8 +186,17 @@
       </div>
     </footer>
 
-    <script src="./data/dorset-field-guide.js?v=farm-accounts"></script>
-    <script src="./field-guide.js?v=farm-accounts"></script>
+    <script src="./data/field-guide/core.js?v=revamp-1"></script>
+    <script src="./data/field-guide/birds.js?v=revamp-1"></script>
+    <script src="./data/field-guide/mammals.js?v=revamp-1"></script>
+    <script src="./data/field-guide/amphibians-reptiles.js?v=revamp-1"></script>
+    <script src="./data/field-guide/insects.js?v=revamp-1"></script>
+    <script src="./data/field-guide/plants.js?v=revamp-1"></script>
+    <script src="./data/field-guide/fungi.js?v=revamp-1"></script>
+    <script src="./data/field-guide/further-afield.js?v=revamp-1"></script>
+    <script src="./data/field-guide/birdsong.js?v=revamp-1"></script>
+    <script src="./data/field-guide/photos.js?v=revamp-1"></script>
+    <script src="./field-guide.js?v=revamp-2"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>

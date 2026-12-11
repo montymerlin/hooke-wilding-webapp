@@ -1,109 +1,433 @@
 (() => {
   const get = (id) => document.getElementById(id);
-  const text = (tag, value) => {
+  const make = (tag, props = {}, ...children) => {
     const element = document.createElement(tag);
-    element.textContent = value;
+    for (const [key, value] of Object.entries(props)) {
+      if (value == null || value === false) continue;
+      if (key === "className") element.className = value;
+      else if (key === "text") element.textContent = value;
+      else if (key in element && typeof value !== "string") element[key] = value;
+      else element.setAttribute(key, value);
+    }
+    element.append(...children.filter((child) => child != null && child !== false));
     return element;
   };
   const placeholder = "./assets/field-guide/placeholder.svg";
-  const data = window.__DORSET_GUIDE__;
-  const empty = get("fgEmpty");
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const data = window.__FIELD_GUIDE__;
   if (!data?.species?.length) {
-    get("fgTools").hidden = true;
-    get("fgBrowser").hidden = true;
-    get("fgEmptyTitle").textContent = "Species catalogue unavailable";
-    get("fgEmptyText").textContent = "Check that the guide’s data folder is alongside this page.";
-    get("fgReset").hidden = true;
-    empty.hidden = false;
+    get("fgList").hidden = false;
+    get("fgEmpty").hidden = false;
+    get("fgListTitle").textContent = "Species catalogue unavailable";
     return;
   }
 
-  const habitats = new Map((data.habitats || []).map((item) => [item.id, item.name]));
-  const seasons = data.seasons || ["Spring", "Summer", "Autumn", "Winter"];
-  const search = get("fgSearch");
-  const choices = get("fgChoices");
-  const clear = get("fgClear");
-  const filterToggle = get("fgFilterToggle");
-  const filters = { groups: new Set(), habitats: new Set(), seasons: new Set() };
-  const species = [...data.species].sort((a, b) => a.commonName.localeCompare(b.commonName, "en"));
-  const opening = species.find((item) => item.id === "emperor-dragonfly") || species[0];
-  // Start the strip with the featured plate, keeping the rest of the index alphabetical.
-  const index = [opening, ...species.filter((item) => item !== opening)];
-  const requestedSpecies = new URLSearchParams(location.search).get("species");
-  let selected = species.find(item => item.id === requestedSpecies) || opening;
-  let results = [];
-  let speciesButtons = [];
-  const habitatNames = (item) => (item.habitats || []).map((id) => habitats.get(id) || id);
+  // ---------- Data ----------
+  const birdsong = window.__FIELD_GUIDE_BIRDSONG__ || {};
+  const extraPhotos = window.__FIELD_GUIDE_PHOTOS__ || {};
+  const groups = new Map(data.groups.map((group) => [group.id, group]));
+  const places = new Map(data.places.map((place) => [place.id, place]));
+  const featureNames = {
+    "dead-hedge": "Dead Hedge", "fallen-tree": "Fallen Tree", "giant-chair": "Giant Chair", "hen-henge": "Hen Henge",
+    "green-roof": "Green roof", "barn-owl-box": "Barn Owl Box", "monkey-puzzle": "Monkey Puzzle", "tree-lith": "Tree Lith",
+    "toad-pond": "Toad Pond", "old-mill-pond": "Old Mill Pond", "orchard": "Orchard", "public-bridleway": "Public Bridleway",
+    "wild-veg-garden": "Wild Veg Garden", "wildflower-meadow": "Wildflower Meadow", "insect-homes": "Insect Homes",
+    "rats": "Rats", "standing-stones": "Standing Stones", "wild-bees-birds": "Wild Bees & Birds", "our-sweet-track": "Our Sweet Track",
+    "the-bat-egg": "The Bat Egg", "hibernaculum": "Hibernaculum",
+  };
 
-  function addFilters(key, legend, entries) {
-    const fieldset = document.createElement("fieldset");
-    fieldset.append(text("legend", legend));
-    for (const [value, label] of entries) {
-      const wrapper = document.createElement("label");
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.value = value;
-      input.addEventListener("change", () => {
-        if (input.checked) filters[key].add(value);
-        else filters[key].delete(value);
-        renderIndex();
-      });
-      wrapper.append(input, text("span", label));
-      fieldset.append(wrapper);
+  function parseMonths(value) {
+    if (Array.isArray(value)) return new Set(value);
+    if (!value || value === "all") return new Set(value === "all" ? MONTHS.map((_, i) => i + 1) : []);
+    const months = new Set();
+    for (const part of String(value).split(",")) {
+      const [start, end = start] = part.split("-").map(Number);
+      for (let m = start, guard = 0; guard < 12; guard++) {
+        months.add(m);
+        if (m === end) break;
+        m = m % 12 + 1;
+      }
     }
-    get("fgFilterGroups").append(fieldset);
+    return months;
   }
 
-  function matches(item, query) {
-    if (filters.groups.size && !filters.groups.has(item.group)) return false;
-    if (filters.habitats.size && !item.habitats?.some((id) => filters.habitats.has(id))) return false;
-    if (filters.seasons.size && ![...filters.seasons].some((season) => item.seasonality?.[season]?.trim())) return false;
-    if (!query) return true;
-    return [item.commonName, item.scientificName, item.group, ...habitatNames(item), item.notes, item.identification?.text,
-      ...(item.watchFor || []), ...Object.values(item.seasonality || {})].join(" ").toLowerCase().includes(query);
+  const species = data.species.map((item) => {
+    const song = birdsong[item.id] || {};
+    const own = item.photos || [];
+    const extra = extraPhotos[item.id] || [];
+    // Farm photos lead; then Commons photos. A few legacy covers (such as a shed larval skin) sit after them.
+    const photos = (item.leadWithExtraPhotos ? [...extra, ...own] : [...own, ...extra]).map((photo) => ({ kind: "photo", ...photo }));
+    if (song.painting) photos.push({ kind: "painting", ...song.painting });
+    const months = parseMonths(item.months);
+    const best = item.best ? parseMonths(item.best) : months;
+    return { ...item, photos, sound: song.sound, fact: song.fact, monthSet: months, bestSet: best };
+  }).sort((a, b) => a.commonName.localeCompare(b.commonName, "en"));
+  const byId = new Map(species.map((item) => [item.id, item]));
+  const local = species.filter((item) => item.range !== "further");
+  const further = species.filter((item) => item.range === "further");
+  const thisMonth = new Date().getMonth() + 1;
+
+  const coverOf = (item) => item.photos[0]?.src || placeholder;
+  const searchText = new Map(species.map((item) => [item.id, [
+    item.commonName, item.scientificName, groups.get(item.group)?.name, item.notes, item.identification?.text,
+    ...(item.watchFor || []), ...(item.places || []).map((id) => places.get(id)?.name),
+  ].join(" ").toLowerCase()]));
+
+  // ---------- Routing ----------
+  function readState() {
+    const params = new URLSearchParams(location.search);
+    const month = params.get("month");
+    return {
+      species: params.get("species"),
+      group: params.get("group"),
+      place: params.get("place"),
+      month: month === "now" ? thisMonth : Number(month) || null,
+      range: params.get("range"),
+      q: params.get("q") || "",
+    };
   }
+  let state = readState();
+
+  function urlFor(next) {
+    const params = new URLSearchParams();
+    for (const key of ["group", "place", "range", "month", "q", "species"]) {
+      if (next[key]) params.set(key, next[key] === thisMonth && key === "month" && next.monthIsNow ? "now" : next[key]);
+    }
+    const query = params.toString();
+    return "./field-guide.html" + (query ? "?" + query : "");
+  }
+
+  function go(next, { replace = false, focus = true } = {}) {
+    const url = urlFor(next);
+    history[replace ? "replaceState" : "pushState"]({ fieldGuide: true }, "", url);
+    state = readState();
+    render();
+    if (focus) {
+      const target = state.species ? get("fgName") : state.group || state.place || state.month || state.range || state.q ? get("fgListTitle") : null;
+      if (target) {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
+      window.scrollTo({ top: state.species || target ? Math.max(0, get("fgCrumbs").offsetTop - 90) : 0, behavior: "auto" });
+    }
+  }
+
+  // Follow internal guide links without reloading the page.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.endsWith("/field-guide.html")) return;
+    event.preventDefault();
+    history.pushState({ fieldGuide: true }, "", url.pathname.split("/").pop() + url.search);
+    state = readState();
+    render();
+    const target = state.species ? get("fgName") : get("fgListTitle");
+    if (!get("fgHome").hidden) window.scrollTo({ top: 0 });
+    else {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      window.scrollTo({ top: Math.max(0, get("fgCrumbs").offsetTop - 90) });
+    }
+  });
+  window.addEventListener("popstate", () => {
+    state = readState();
+    render();
+  });
+
+  const link = (params, ...children) => make("a", { href: urlFor(params) }, ...children);
+
+  // ---------- Lists ----------
+  function listFor(current) {
+    let items = current.range === "further" ? further : current.q ? species : local;
+    if (current.group) items = items.filter((item) => item.group === current.group);
+    if (current.place) items = items.filter((item) => item.places?.includes(current.place));
+    if (current.month) items = items.filter((item) => item.bestSet.has(current.month));
+    if (current.q) {
+      const words = current.q.toLowerCase().split(/\s+/).filter(Boolean);
+      items = items.filter((item) => words.every((word) => searchText.get(item.id).includes(word)));
+    }
+    return items;
+  }
+
+  function listContext(current) {
+    const parts = [];
+    if (current.range === "further") parts.push("Further afield in Dorset");
+    if (current.group) parts.push(groups.get(current.group)?.name);
+    if (current.place) parts.push(places.get(current.place)?.name);
+    if (current.month) parts.push("Best in " + MONTHS[current.month - 1]);
+    if (current.q) parts.push("“" + current.q + "”");
+    return parts.filter(Boolean);
+  }
+
+  function card(item, context) {
+    const image = make("img", { src: coverOf(item), alt: "", loading: "lazy", decoding: "async" });
+    image.onerror = () => { image.onerror = null; image.src = placeholder; };
+    const tags = [];
+    if (item.recorded) tags.push(make("span", { className: "guide-tag guide-tag--recorded", text: "Recorded at Hooke" }));
+    if (item.range === "further") tags.push(make("span", { className: "guide-tag", text: "Further afield" }));
+    if (item.sound) tags.push(make("span", { className: "guide-tag", text: "Song" }));
+    return make("a", { className: "guide-card", href: urlFor({ ...context, species: item.id }) },
+      make("span", { className: "guide-card__image" }, image),
+      make("span", { className: "guide-card__name", text: item.commonName }),
+      make("span", { className: "guide-card__latin", text: item.scientificName }),
+      tags.length ? make("span", { className: "guide-card__tags" }, ...tags) : null,
+    );
+  }
+
+  function tile(href, title, blurb, count, images) {
+    const art = make("span", { className: "guide-tile__art" });
+    for (const src of images.slice(0, 3)) {
+      const image = make("img", { src, alt: "", loading: "lazy", decoding: "async" });
+      image.onerror = () => image.remove();
+      art.append(image);
+    }
+    return make("a", { className: "guide-tile", href }, art,
+      make("span", { className: "guide-tile__text" },
+        make("span", { className: "guide-tile__title", text: title }),
+        make("span", { className: "guide-tile__count", text: count + " species" }),
+        make("span", { className: "guide-tile__blurb", text: blurb })));
+  }
+
+  // Prefer species not already shown on another tile, so each tile looks different.
+  const usedOnTiles = new Set();
+  const pickImages = (items) => {
+    const withPhotos = items.filter((item) => item.photos[0]?.kind === "photo");
+    const fresh = withPhotos.filter((item) => !usedOnTiles.has(item.id));
+    const chosen = [...fresh, ...withPhotos.filter((item) => usedOnTiles.has(item.id))].slice(0, 3);
+    chosen.forEach((item) => usedOnTiles.add(item.id));
+    return chosen.map(coverOf);
+  };
+
+  // "Around now" drifts slowly sideways. It stops while someone hovers, touches,
+  // scrolls or tabs into it, when it is off screen, when the visitor prefers
+  // reduced motion, or when they press Pause.
+  const nowDrift = (() => {
+    const strip = get("fgNowStrip");
+    const toggle = get("fgNowToggle");
+    const speed = 18; // pixels per second
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let position = 0;
+    let last = 0;
+    let frame = 0;
+    let visible = false;
+    let hovering = false;
+    let focused = false;
+    let pausedByUser = false;
+    let restUntil = 0;
+
+    const loopWidth = () => {
+      const echo = strip.querySelector(".is-echo");
+      return echo ? echo.offsetLeft - strip.firstElementChild.offsetLeft : 0;
+    };
+    const canLoop = () => {
+      const originals = strip.querySelectorAll(".guide-card:not(.is-echo)");
+      if (originals.length < 3) return false;
+      const lastCard = originals[originals.length - 1];
+      return lastCard.offsetLeft + lastCard.offsetWidth - originals[0].offsetLeft > strip.clientWidth + 40;
+    };
+    const running = () => !reduced.matches && !pausedByUser && visible && !hovering && !focused
+      && !document.hidden && !get("fgHome").hidden && canLoop();
+
+    function tick(time) {
+      frame = 0;
+      if (!running()) { last = 0; return; }
+      if (time < restUntil) { last = time; frame = requestAnimationFrame(tick); return; }
+      const step = last ? Math.min(time - last, 100) / 1000 : 0;
+      last = time;
+      position += speed * step;
+      const width = loopWidth();
+      if (width && position >= width) position -= width;
+      strip.scrollLeft = position;
+      frame = requestAnimationFrame(tick);
+    }
+    function update() {
+      const motion = !reduced.matches && canLoop();
+      toggle.hidden = !motion;
+      strip.classList.toggle("is-drifting", motion);
+      strip.querySelectorAll(".is-echo").forEach((echo) => { echo.hidden = !motion; });
+      if (running() && !frame) frame = requestAnimationFrame(tick);
+    }
+
+    strip.addEventListener("scroll", () => {
+      if (Math.abs(strip.scrollLeft - position) > 2) {
+        position = strip.scrollLeft;
+        restUntil = performance.now() + 4000;
+      }
+    }, { passive: true });
+    strip.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovering = true; update(); } });
+    strip.addEventListener("pointerleave", () => { hovering = false; update(); });
+    strip.addEventListener("pointerdown", () => { restUntil = performance.now() + 4000; });
+    strip.addEventListener("focusin", () => { focused = true; update(); });
+    strip.addEventListener("focusout", () => { focused = false; update(); });
+    toggle.addEventListener("click", () => {
+      pausedByUser = !pausedByUser;
+      toggle.textContent = pausedByUser ? "Play" : "Pause";
+      toggle.setAttribute("aria-pressed", String(pausedByUser));
+      update();
+    });
+    document.addEventListener("visibilitychange", update);
+    reduced.addEventListener?.("change", update);
+    window.addEventListener("resize", update);
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; update(); }).observe(strip);
+
+    return {
+      reset() { position = 0; strip.scrollLeft = 0; requestAnimationFrame(update); },
+    };
+  })();
+
+  function renderHome() {
+    usedOnTiles.clear();
+    get("fgNowTitle").textContent = "Around now · " + MONTHS[thisMonth - 1];
+    const now = local.filter((item) => item.bestSet.has(thisMonth) && item.bestSet.size < 12);
+    get("fgNowNote").textContent = now.length
+      ? "Species at their most noticeable this month, from winter visitors to early flowers."
+      : "A quiet month. Browse by group or place below.";
+    const nowCards = now.map((item) => card(item, { month: thisMonth, monthIsNow: true }));
+    // A second, hidden copy lets the strip loop without a jump back to the start.
+    const echoes = now.map((item) => {
+      const echo = card(item, { month: thisMonth, monthIsNow: true });
+      echo.setAttribute("aria-hidden", "true");
+      echo.tabIndex = -1;
+      echo.classList.add("is-echo");
+      return echo;
+    });
+    get("fgNowStrip").replaceChildren(...nowCards, ...echoes);
+    get("fgNowAll").hidden = !now.length;
+    nowDrift.reset();
+
+    const tiles = data.groups.map((group) => {
+      const items = local.filter((item) => item.group === group.id);
+      return tile(urlFor({ group: group.id }), group.name, group.blurb, items.length, pickImages(items));
+    });
+    tiles.push(tile(urlFor({ range: "further" }), "Further afield in Dorset",
+      "Heathland, chalk-down and coastal species from elsewhere in the county.", further.length, pickImages(further)));
+    get("fgGroupTiles").replaceChildren(...tiles);
+
+    get("fgPlaceTiles").replaceChildren(...data.places.map((place) => {
+      const items = local.filter((item) => item.places?.includes(place.id));
+      return tile(urlFor({ place: place.id }), place.name, place.blurb, items.length, pickImages(items));
+    }));
+  }
+
+  function chip(label, params, pressed) {
+    return make("a", { className: "guide-chip", href: urlFor(params), "aria-current": pressed ? "true" : null, text: label });
+  }
+
+  function renderList() {
+    const items = listFor(state);
+    const context = listContext(state);
+    const group = groups.get(state.group);
+    const place = places.get(state.place);
+    get("fgListKicker").textContent = state.range === "further" ? "Beyond the farm" : state.group && state.place ? "Group and place" : state.group ? "Group" : state.place ? "Place at Hooke" : state.month ? "Month" : "Search";
+    get("fgListTitle").textContent = context.join(" · ") || "All species";
+    get("fgListNote").textContent = state.range === "further"
+      ? "Dorset is home to heathland, chalk-down and coastal species that don't live at Hooke. These are some of the county's specialities."
+      : place?.blurb || group?.blurb || (state.month ? "Species at their most noticeable in " + MONTHS[state.month - 1] + "." : "");
+
+    const chips = [];
+    if (state.range !== "further") {
+      if (state.group || state.month) {
+        chips.push(chip("Anywhere", { ...state, place: null, species: null }, !state.place));
+        for (const option of data.places) {
+          if (!listFor({ ...state, place: option.id, q: "" }).length) continue;
+          chips.push(chip(option.name, { ...state, place: option.id, species: null }, state.place === option.id));
+        }
+      } else if (state.place) {
+        chips.push(chip("All groups", { ...state, group: null, species: null }, !state.group));
+        for (const option of data.groups) {
+          if (!listFor({ ...state, group: option.id, q: "" }).length) continue;
+          chips.push(chip(option.name, { ...state, group: option.id, species: null }, state.group === option.id));
+        }
+      }
+      if (!state.q && (state.group || state.place)) {
+        chips.push(chip("Best in " + MONTHS[thisMonth - 1], { ...state, month: state.month ? null : thisMonth, monthIsNow: true, species: null }, Boolean(state.month)));
+      }
+    }
+    get("fgChips").replaceChildren(...chips);
+    get("fgChips").hidden = !chips.length;
+    get("fgCount").textContent = items.length === 1 ? "1 species" : items.length + " species";
+    get("fgGrid").replaceChildren(...items.map((item) => card(item, { ...state, species: null })));
+    get("fgEmpty").hidden = Boolean(items.length);
+    get("fgCount").hidden = !items.length;
+  }
+
+  function renderCrumbs(items) {
+    const crumbs = get("fgCrumbs");
+    const trail = [link({}, "Field guide")];
+    const listState = { ...state, species: null };
+    const context = listContext(state);
+    if (context.length) trail.push(link(listState, context.join(" · ")));
+    else if (state.species) {
+      const item = byId.get(state.species);
+      if (item) trail.push(link({ [item.range === "further" ? "range" : "group"]: item.range === "further" ? "further" : item.group }, item.range === "further" ? "Further afield in Dorset" : groups.get(item.group)?.name));
+    }
+    if (state.species && byId.has(state.species)) trail.push(make("span", { "aria-current": "page", text: byId.get(state.species).commonName }));
+    else trail[trail.length - 1] = make("span", { "aria-current": "page", text: trail[trail.length - 1].textContent });
+    const list = make("ol");
+    for (const item of trail) list.append(make("li", {}, item));
+    crumbs.replaceChildren(list);
+    crumbs.hidden = trail.length < 2;
+    return items;
+  }
+
+  // ---------- Species record ----------
+  const plate = get("fgPhoto");
+  const inspect = get("fgInspect");
+  const lens = get("fgLens");
+  let selected = null;
+  let photoIndex = 0;
 
   function sourceLink(title, url) {
     if (!url) return document.createTextNode(title);
-    const link = text("a", title);
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    return link;
+    return make("a", { href: url, target: url.startsWith("http") ? "_blank" : null, rel: url.startsWith("http") ? "noopener noreferrer" : null, text: title });
   }
 
-  function renderReferences(item) {
-    const references = get("fgReferences");
-    references.replaceChildren();
-    const conservation = item.conservation || {};
-    const verified = (value) => Boolean(value && !/^TBD\b/i.test(value));
-    const entries = [
-      ["UK/GB status", conservation.ukGbStatus],
-      ["Priority", conservation.priority],
-      ["Protection", (conservation.protected || []).filter(verified).join(", ")]
-    ].filter(([, value]) => verified(value));
-    if (entries.length) {
-      const facts = document.createElement("dl");
-      for (const [label, value] of entries) facts.append(text("dt", label), text("dd", value));
-      references.append(facts);
-      if (conservation.notes) references.append(text("p", conservation.notes));
-    } else {
-      references.append(text("p", "UK conservation status awaits verification."));
-    }
-    const links = document.createElement("ul");
-    for (const source of item.sources || []) {
-      const li = document.createElement("li");
-      li.append(sourceLink(source.title || "Species reference", source.url));
-      if (source.note) li.append(text("small", source.note));
-      links.append(li);
-    }
-    references.append(links);
+  function creditFor(photo) {
+    const parts = [];
+    if (photo.kind === "painting") parts.push(document.createTextNode("Painting from Heard a Bird"));
+    else if (photo.artist) parts.push(document.createTextNode(photo.artist));
+    if (photo.license) parts.push(sourceLink(photo.license, photo.licenseUrl));
+    if (photo.sourceUrl) parts.push(sourceLink(photo.kind === "painting" ? "Source" : "Original photograph", photo.sourceUrl));
+    const span = make("span");
+    parts.forEach((part, i) => {
+      if (i) span.append(" · ");
+      span.append(part);
+    });
+    return span;
   }
 
-  const lens = get("fgLens");
-  const inspect = get("fgInspect");
-  const plate = get("fgPhoto");
-  const wholePhoto = [0, 0, 100, 100];
+  function showPhoto(index) {
+    photoIndex = index;
+    const photo = selected.photos[index];
+    get("fgPhotoLabel").textContent = photo ? photo.caption || selected.commonName + (photo.label && photo.label !== "Photo" ? " · " + photo.label.toLowerCase() : "") : "Photograph unavailable";
+    get("fgCredit").replaceChildren(...(photo ? creditFor(photo).childNodes : []));
+    plate.classList.toggle("is-painting", photo?.kind === "painting");
+    inspect.hidden = true;
+    plate.onload = () => { inspect.hidden = !photo?.details?.length || !plate.naturalWidth; };
+    plate.onerror = () => {
+      plate.onerror = null;
+      plate.src = placeholder;
+      get("fgPhotoLabel").textContent = "Photograph unavailable";
+    };
+    plate.alt = photo?.alt || (photo ? selected.commonName : "");
+    plate.src = photo?.src || placeholder;
+    if (plate.complete && plate.naturalWidth) plate.onload();
+    for (const [i, button] of [...get("fgThumbs").children].entries()) button.setAttribute("aria-pressed", String(i === index));
+  }
+
+  function renderThumbs() {
+    const thumbs = get("fgThumbs");
+    thumbs.replaceChildren(...selected.photos.map((photo, i) => {
+      const image = make("img", { src: photo.src, alt: "", loading: "lazy" });
+      const label = photo.kind === "painting" ? "Painting" : photo.label || "Photo " + (i + 1);
+      const button = make("button", { type: "button", className: "guide-thumb" + (photo.kind === "painting" ? " is-painting" : ""), "aria-label": label },
+        image, make("span", { text: label }));
+      button.addEventListener("click", () => showPhoto(i));
+      return button;
+    }));
+    thumbs.hidden = selected.photos.length < 2;
+  }
 
   function showDetail(view, button) {
     const [left, top, width, height] = view.crop;
@@ -112,23 +436,18 @@
     const w = plate.naturalWidth * width / 100;
     const h = plate.naturalHeight * height / 100;
     const rect = get("fgLensRect");
-    for (const [key, value] of Object.entries({ x, y, width: w, height: h })) {
-      rect.setAttribute(key, value);
-    }
+    for (const [key, value] of Object.entries({ x, y, width: w, height: h })) rect.setAttribute(key, value);
     get("fgLensStage").setAttribute("viewBox", [x, y, w, h].join(" "));
     get("fgLensAlt").textContent = selected.commonName + " — " + view.label;
     get("fgLensTitle").textContent = view.label;
     get("fgLensNote").textContent = view.note;
-    Object.assign(get("fgLensBounds").style, {
-      left: left + "%", top: top + "%", width: width + "%", height: height + "%"
-    });
-    for (const option of get("fgLensChoices").children) {
-      option.setAttribute("aria-pressed", String(option === button));
-    }
+    Object.assign(get("fgLensBounds").style, { left: left + "%", top: top + "%", width: width + "%", height: height + "%" });
+    for (const option of get("fgLensChoices").children) option.setAttribute("aria-pressed", String(option === button));
   }
 
   inspect.addEventListener("click", () => {
-    if (!plate.naturalWidth || !selected.details?.length) return;
+    const photo = selected?.photos[photoIndex];
+    if (!plate.naturalWidth || !photo?.details?.length) return;
     const image = get("fgLensImage");
     image.setAttribute("href", plate.currentSrc);
     image.setAttribute("width", plate.naturalWidth);
@@ -136,14 +455,11 @@
     get("fgLensMap").src = plate.currentSrc;
     get("fgLensName").textContent = selected.commonName;
     get("fgLensCredit").replaceChildren(...get("fgCredit").cloneNode(true).childNodes);
-    const views = [...selected.details, {
-      label: "Whole photograph", crop: wholePhoto, note: selected.cover.caption || selected.commonName
-    }];
+    const views = [...photo.details, { label: "Whole photograph", crop: [0, 0, 100, 100], note: photo.caption || selected.commonName }];
     const options = get("fgLensChoices");
     options.replaceChildren();
     for (const view of views) {
-      const button = text("button", view.label);
-      button.type = "button";
+      const button = make("button", { type: "button", text: view.label });
       button.addEventListener("click", () => showDetail(view, button));
       options.append(button);
     }
@@ -155,168 +471,195 @@
   lens.addEventListener("click", (event) => {
     if (event.target !== lens) return;
     const bounds = lens.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) lens.close();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) lens.close();
   });
 
-  function renderPhoto(item) {
-    const photo = get("fgPhoto");
-    const label = get("fgPhotoLabel");
-    const credit = get("fgCredit");
-    const cover = item.cover || {};
-    label.textContent = cover.caption || item.commonName;
-    credit.replaceChildren();
-    const details = [];
-    if (cover.artist) details.push(document.createTextNode(cover.artist));
-    if (cover.license) details.push(sourceLink(cover.license, cover.licenseUrl));
-    if (cover.sourceUrl) details.push(sourceLink("Original photograph", cover.sourceUrl));
-    details.forEach((detail, i) => {
-      if (i) credit.append(" · ");
-      credit.append(detail);
-    });
-    photo.alt = cover.alt || item.commonName;
-    inspect.hidden = true;
-    photo.onload = () => {
-      inspect.hidden = !item.details?.length || !photo.naturalWidth;
-    };
-    function showPlaceholder() {
-      photo.onload = null;
-      inspect.hidden = true;
-      photo.onerror = null;
-      photo.alt = "";
-      label.textContent = "Photograph unavailable";
-      credit.replaceChildren();
-      photo.src = placeholder;
+  const audio = get("fgAudio");
+  const play = get("fgPlay");
+  function setPlaying(playing) {
+    play.setAttribute("aria-pressed", String(playing));
+    play.firstElementChild.textContent = playing ? "■" : "▶";
+    get("fgPlayLabel").textContent = playing ? "Stop" : "Play its song";
+  }
+  play.addEventListener("click", () => {
+    if (audio.paused) audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    else { audio.pause(); audio.currentTime = 0; setPlaying(false); }
+  });
+  audio.addEventListener("ended", () => setPlaying(false));
+
+  function renderSound() {
+    const sound = selected.sound;
+    get("fgSound").hidden = !sound;
+    audio.pause();
+    setPlaying(false);
+    if (!sound) { audio.removeAttribute("src"); return; }
+    audio.src = sound.src;
+    const credit = get("fgSoundCredit");
+    credit.replaceChildren("Recording: " + (sound.author || "unknown") + " · ", sourceLink(sound.license || "Licence", sound.licenseUrl), " · ", sourceLink("Source", sound.sourceUrl));
+  }
+
+  function renderWhere() {
+    const where = get("fgWhere");
+    where.replaceChildren();
+    if (selected.range === "further") {
+      get("fgWhereLabel").textContent = "Where in Dorset";
+      where.textContent = selected.whereInDorset || "Elsewhere in Dorset";
+      return;
     }
-    if (cover.src) {
-      photo.onerror = showPlaceholder;
-      photo.src = cover.src;
-      if (photo.complete && photo.naturalWidth) photo.onload();
-    } else showPlaceholder();
+    get("fgWhereLabel").textContent = "Where at Hooke";
+    const placeLinks = (selected.places || []).map((id) => link({ place: id }, places.get(id)?.name || id));
+    placeLinks.forEach((item, i) => { if (i) where.append(" · "); where.append(item); });
+    const features = (selected.features || []).filter((id) => featureNames[id]);
+    if (features.length) {
+      const map = make("span", { className: "guide-where-map" }, "On the map: ");
+      features.forEach((id, i) => {
+        if (i) map.append(", ");
+        map.append(make("a", { href: "./index.html?feature=" + id, text: featureNames[id] }));
+      });
+      where.append(map);
+    }
+    if (!where.childNodes.length) where.textContent = "Not recorded";
   }
 
-  function revealChoice(button) {
-    const strip = choices.getBoundingClientRect();
-    const bounds = button.getBoundingClientRect();
-    if (bounds.left < strip.left) choices.scrollLeft += bounds.left - strip.left;
-    else if (bounds.right > strip.right) choices.scrollLeft += bounds.right - strip.right;
+  function renderMonths() {
+    const list = get("fgMonths");
+    list.replaceChildren(...MONTHS.map((name, i) => {
+      const month = i + 1;
+      const present = selected.monthSet.has(month);
+      const best = present && selected.bestSet.has(month) && selected.bestSet.size < 12;
+      const status = best ? "best time to look" : present ? "around" : "not usually seen";
+      return make("li", {
+        className: [present && "is-present", best && "is-best", month === thisMonth && "is-now"].filter(Boolean).join(" "),
+        title: name + ": " + status,
+      }, make("span", { "aria-hidden": "true", text: name[0] }), make("span", { className: "guide-sr", text: name + ", " + status }));
+    }));
+    const notes = get("fgSeasonNotes");
+    notes.replaceChildren();
+    for (const season of ["Spring", "Summer", "Autumn", "Winter"]) {
+      const note = selected.seasonality?.[season];
+      if (note) notes.append(make("div", {}, make("dt", { text: season }), make("dd", { text: note })));
+    }
   }
 
-  function renderPlate() {
+  function renderConfused() {
+    const wrap = get("fgConfusedWrap");
+    const list = get("fgConfused");
+    const entries = (selected.confusedWith || []).filter((entry) => byId.has(entry.id));
+    wrap.hidden = !entries.length;
+    list.replaceChildren(...entries.map((entry) => {
+      const other = byId.get(entry.id);
+      const image = make("img", { src: coverOf(other), alt: "", loading: "lazy" });
+      return make("li", {}, make("a", { href: urlFor({ ...state, species: other.id }) }, image,
+        make("span", {}, make("strong", { text: other.commonName }), make("span", { text: entry.tip }))));
+    }));
+  }
+
+  function renderReferences() {
+    const references = get("fgReferences");
+    references.replaceChildren();
+    if (selected.conservation?.ukGbStatus) {
+      references.append(make("dl", {}, make("dt", { text: "Conservation status" }), make("dd", { text: selected.conservation.ukGbStatus })));
+    }
+    const links = make("ul");
+    const sources = [...(selected.sources || [])];
+    if (selected.recorded?.url && !sources.some((source) => source.url === selected.recorded.url)) {
+      sources.unshift({ title: selected.recorded.title || "Hooke record", url: selected.recorded.url, note: selected.recorded.text });
+    }
+    if (selected.fact?.url) sources.push({ title: (selected.fact.publisher || "Species profile") + " · " + selected.commonName, url: selected.fact.url, note: "Source of the fact above." });
+    for (const source of sources) {
+      links.append(make("li", {}, sourceLink(source.title || "Species reference", source.url), source.note ? make("small", { text: source.note }) : null));
+    }
+    for (const photo of selected.photos) {
+      if (photo.kind !== "photo" || !photo.artist) continue;
+      links.append(make("li", {}, document.createTextNode("Photo: "), creditFor(photo)));
+    }
+    references.append(links);
+  }
+
+  function renderRecord(items) {
     get("fgName").textContent = selected.commonName;
     get("fgLatin").textContent = selected.scientificName || "";
-    get("fgGroup").textContent = selected.group || "";
+    get("fgGroup").textContent = selected.range === "further" ? "Further afield in Dorset · " + (groups.get(selected.group)?.name || "") : groups.get(selected.group)?.name || "";
     get("fgNotes").textContent = selected.notes || "";
+    const recorded = get("fgRecorded");
+    recorded.hidden = !selected.recorded;
+    if (selected.recorded) recorded.replaceChildren(make("strong", { text: "Recorded at Hooke" }), " ", selected.recorded.text);
     const identification = get("fgIdentification");
     identification.hidden = !selected.identification?.text;
     if (!identification.hidden) {
       identification.querySelector("dt").textContent = selected.identification.label || "Identification";
       identification.querySelector("dd").textContent = selected.identification.text;
     }
-    get("fgHabitat").textContent = habitatNames(selected).join(" · ") || "Not recorded";
     get("fgTraits").textContent = (selected.watchFor || []).join(" · ") || "Not recorded";
-    renderPhoto(selected);
-    renderReferences(selected);
-    const list = get("fgSeasonNotes");
-    list.replaceChildren();
-    for (const season of seasons) {
-      const note = selected.seasonality?.[season];
-      if (!note || (filters.seasons.size && !filters.seasons.has(season))) continue;
-      const line = document.createElement("div");
-      line.append(text("dt", season), text("dd", note));
-      list.append(line);
+    const fact = get("fgFact");
+    fact.hidden = !selected.fact;
+    if (selected.fact) fact.replaceChildren(make("strong", { text: "Did you know? " }), selected.fact.text);
+    renderWhere();
+    renderMonths();
+    renderConfused();
+    renderReferences();
+    renderSound();
+    renderThumbs();
+    showPhoto(0);
+
+    const listState = { ...state, species: null };
+    const position = items.indexOf(selected);
+    const pager = items.length > 1 && position >= 0;
+    for (const [id, delta] of [["fgPrevious", -1], ["fgNext", 1]]) {
+      const anchor = get(id);
+      anchor.hidden = !pager;
+      if (pager) anchor.href = urlFor({ ...listState, species: items[(position + delta + items.length) % items.length].id });
     }
-    get("fgSeasonTitle").parentElement.hidden = !list.children.length;
-    for (const button of speciesButtons) {
-      const active = button.dataset.species === selected.id;
-      button.setAttribute("aria-pressed", String(active));
-      if (active) revealChoice(button);
+    const back = get("fgBack");
+    const context = listContext(state);
+    const fallback = selected.range === "further" ? { range: "further" } : { group: selected.group };
+    back.href = urlFor(context.length ? listState : fallback);
+    back.textContent = "All " + (context.length ? context.join(" · ") : selected.range === "further" ? "further afield" : (groups.get(selected.group)?.name || "species")).toLowerCase();
+    document.title = selected.commonName + " — Field guide — Hooke Farm Wilding";
+    get("fgAnnounce").textContent = selected.commonName;
+  }
+
+  // ---------- Render ----------
+  function render() {
+    const search = get("fgSearch");
+    if (document.activeElement !== search) search.value = state.q;
+    selected = state.species ? byId.get(state.species) : null;
+    const isList = !selected && Boolean(state.group || state.place || state.month || state.range || state.q);
+    const isHome = !selected && !isList;
+    const context = listContext(state);
+    let items = context.length ? listFor(state) : selected ? (selected.range === "further" ? further : local.filter((item) => item.group === selected.group)) : [];
+    if (selected && !items.includes(selected)) items = [selected];
+    renderCrumbs(items);
+    get("fgHome").hidden = !isHome;
+    get("fgList").hidden = !isList;
+    get("fgRecord").hidden = !selected;
+    if (isHome) {
+      renderHome();
+      document.title = "Field guide — Hooke Farm Wilding Portal";
     }
-    get("fgAnnounce").textContent = selected.commonName + " selected.";
-  }
-
-  function choose(item) {
-    if (selected === item) return;
-    selected = item;
-    renderPlate();
-  }
-
-  function makeChoice(item) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "guide-choice";
-    button.dataset.species = item.id;
-    const image = document.createElement("img");
-    image.alt = "";
-    image.onerror = () => {
-      image.onerror = null;
-      image.src = placeholder;
-    };
-    image.src = item.cover?.src || placeholder;
-    button.append(image, text("span", item.commonName));
-    button.addEventListener("click", () => choose(item));
-    return button;
-  }
-
-  function renderIndex() {
-    const query = search.value.trim().toLowerCase();
-    const filterCount = filters.groups.size + filters.habitats.size + filters.seasons.size;
-    clear.hidden = !query && !filterCount;
-    filterToggle.textContent = filterCount ? "Filters (" + filterCount + ")" : "Filters";
-    results = index.filter((item) => matches(item, query));
-    const count = results.length;
-    get("fgCount").textContent = count === index.length ? count + " species" : count + " of " + index.length + " species";
-    get("fgBrowser").hidden = !count;
-    get("fgRecord").hidden = !count;
-    empty.hidden = Boolean(count);
-    get("fgPrevious").disabled = count < 2;
-    get("fgNext").disabled = count < 2;
-    speciesButtons = results.map(makeChoice);
-    choices.replaceChildren(...speciesButtons);
-    if (!count) {
-      get("fgAnnounce").textContent = "";
-      return;
+    if (isList) {
+      renderList();
+      document.title = (listContext(state).join(" · ") || "Field guide") + " — Field guide — Hooke Farm Wilding";
     }
-    if (!results.includes(selected)) selected = results[0];
-    renderPlate();
+    if (selected) renderRecord(items);
+    else { audio.pause(); setPlaying(false); }
   }
 
-  function step(delta) {
-    const position = (results.indexOf(selected) + delta + results.length) % results.length;
-    choose(results[position]);
-  }
-
-  function reset() {
-    search.value = "";
-    for (const values of Object.values(filters)) values.clear();
-    for (const box of get("fgFilters").querySelectorAll("input")) box.checked = false;
-    renderIndex();
-    search.focus({ preventScroll: true });
-  }
-
-  const groups = data.groups || [...new Set(species.map((item) => item.group))];
-  addFilters("groups", "Group", groups.map((name) => [name, name]));
-  addFilters("habitats", "Habitat", [...habitats]);
-  addFilters("seasons", "Seasonal notes", seasons.map((name) => [name, name]));
-  search.addEventListener("input", renderIndex);
-  filterToggle.addEventListener("click", () => {
-    const panel = get("fgFilters");
-    panel.hidden = !panel.hidden;
-    filterToggle.setAttribute("aria-expanded", String(!panel.hidden));
+  let searchTimer;
+  get("fgSearch").addEventListener("input", (event) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      const q = event.target.value.trim();
+      go(q ? { q } : {}, { replace: Boolean(state.q), focus: false });
+    }, 180);
   });
-  clear.addEventListener("click", reset);
-  get("fgReset").addEventListener("click", reset);
-  get("fgPrevious").addEventListener("click", () => step(-1));
-  get("fgNext").addEventListener("click", () => step(1));
-  choices.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  get("fgTools").addEventListener("submit", (event) => {
     event.preventDefault();
-    const current = speciesButtons.indexOf(event.target);
-    if (current < 0) return;
-    const delta = event.key === "ArrowRight" ? 1 : -1;
-    const position = (current + delta + results.length) % results.length;
-    choose(results[position]);
-    speciesButtons[position].focus({ preventScroll: true });
+    const q = get("fgSearch").value.trim();
+    go(q ? { q } : {}, { replace: true });
   });
-  renderIndex();
+
+  if (state.species && !byId.has(state.species)) state.species = null;
+  history.replaceState({ fieldGuide: true }, "", location.href);
+  render();
 })();

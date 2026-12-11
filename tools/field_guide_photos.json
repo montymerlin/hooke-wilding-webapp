@@ -1,0 +1,760 @@
+{
+ "blackbird": [
+  {
+   "title": "File:Common Blackbird.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Common Blackbird (Turdus merula mauritanicus) female.jpg",
+   "label": "Female"
+  }
+ ],
+ "blue-tit": [
+  {
+   "title": "File:Eurasian Blue Tit 2025 04 07.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Cyanistes caeruleus sitting on branch.jpg",
+   "label": "In spring"
+  }
+ ],
+ "chaffinch": [
+  {
+   "title": "File:Fringilla coelebs on branch.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:FringillaCoelebsFemale.jpg",
+   "label": "Female"
+  }
+ ],
+ "goldfinch": [
+  {
+   "title": "File:Carduelis carduelis close up.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Carduelis carduelis (2012).jpg",
+   "label": "On alder catkins"
+  }
+ ],
+ "great-tit": [
+  {
+   "title": "File:Kohlmeise (April 2025) 2.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Great tit on Djurgarden (52306).jpg",
+   "label": "Feeding"
+  }
+ ],
+ "house-sparrow": [
+  {
+   "title": "File:House sparrow male in Prospect Park (53532).jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:House Sparrow, England - May 09.jpg",
+   "label": "Female"
+  }
+ ],
+ "long-tailed-tit": [
+  {
+   "title": "File:Long-tailed tit Gennevilliers 05.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Long-tailed tit Gennevilliers 2022 02 25.jpg",
+   "label": "In blossom"
+  }
+ ],
+ "magpie": [
+  {
+   "title": "File:Eurasian magpie 2024 03 03 02.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Eurasian Magpie 2023-10-16 01.jpg",
+   "label": "In flight"
+  }
+ ],
+ "robin": [
+  {
+   "title": "File:Erithacus rubecula with cocked head.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:European robin (Erithacus rubecula) juvenile.jpg",
+   "label": "Juvenile"
+  }
+ ],
+ "starling": [
+  {
+   "title": "File:European starling in CP (33849).jpg",
+   "label": "Spring plumage"
+  },
+  {
+   "title": "File:Toulouse - Sturnus vulgaris - 2012-02-26 - 2.jpg",
+   "label": "Adult"
+  }
+ ],
+ "woodpigeon": [
+  {
+   "title": "File:Ringeltaube auf Norderney 03.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Common Wood Pigeon facing left.jpg",
+   "label": "Neck patch"
+  }
+ ],
+ "wren": [
+  {
+   "title": "File:Eurasian wren (Troglodytes troglodytes).jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Eurasian wren 2023 12 31 02.jpg",
+   "label": "Singing"
+  }
+ ],
+ "dunnock": [
+  {
+   "title": "File:Prunella modularis on a fence post.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:The dunnock (Prunella modularis).jpg",
+   "label": "On bramble"
+  }
+ ],
+ "coal-tit": [
+  {
+   "title": "File:Coal Tit 2026 03 23.jpg",
+   "label": "Adult"
+  }
+ ],
+ "jackdaw": [
+  {
+   "title": "File:CROP. Corvus monedula, naakka, Naantalin hautausmaa, Naantali, 8.11.2011..jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Küçük karga (Corvus monedula), 01.jpg",
+   "label": "Grey nape"
+  }
+ ],
+ "blackcap": [
+  {
+   "title": "File:Mönchsgrasmücke (April 2025) 2.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Sylvia atricapilla heineken.jpg",
+   "label": "Female"
+  }
+ ],
+ "carrion-crow": [
+  {
+   "title": "File:Carrion crow (Corvus corone) head.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Carrion Crow in Jersey.jpg",
+   "label": "In flight"
+  }
+ ],
+ "collared-dove": [
+  {
+   "title": "File:Sierpówka zwyczajna w Rżuchowie w województwie świętokrzyskim, 20250525 1234 4289.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Eurasian Collared-Dove.jpg",
+   "label": "Perched"
+  }
+ ],
+ "great-spotted-woodpecker": [
+  {
+   "title": "File:Pic épeiche 2024.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:2015.05.08.-04-Kaefertaler Wald-Mannheim--Buntspecht-Weibchen.jpg",
+   "label": "On a trunk"
+  }
+ ],
+ "greenfinch": [
+  {
+   "title": "File:Chloris chloris (profile).jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Chloris chloris female.jpg",
+   "label": "Female"
+  }
+ ],
+ "nuthatch": [
+  {
+   "title": "File:Kleiber (Sitta europaea) im Garten.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Маленький Повзик.jpg",
+   "label": "Feeding"
+  }
+ ],
+ "rook": [
+  {
+   "title": "File:Saatkrähe 3.jpg",
+   "label": "Bare face"
+  },
+  {
+   "title": "File:Corvus frugilegus on a tree in Kraków, 20251219 1125 4863.jpg",
+   "label": "Adult"
+  }
+ ],
+ "siskin": [
+  {
+   "title": "File:Eurasian siskin Spinus spinus-6927.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Eurasian siskin (Spinus spinus) female Biebrzanski.jpg",
+   "label": "Female"
+  }
+ ],
+ "bullfinch": [
+  {
+   "title": "File:Bullfinch male.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Pyrrhula pyrrhula female 2.jpg",
+   "label": "Female"
+  }
+ ],
+ "buzzard": [
+  {
+   "title": "File:Common buzzard 2024-01-20.jpg",
+   "label": "Perched"
+  }
+ ],
+ "fieldfare": [
+  {
+   "title": "File:Turdus pilaris on Crataegus in winter.jpg",
+   "label": "Among berries"
+  },
+  {
+   "title": "File:Kwiczoł na drzewie w Krakowie, 20240406 1018 7114.jpg",
+   "label": "Adult"
+  }
+ ],
+ "goldcrest": [
+  {
+   "title": "File:Goldcrest 1.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Goldcrest 2025 11 21 02.jpg",
+   "label": "Crown stripe"
+  }
+ ],
+ "jay": [
+  {
+   "title": "File:Sójka na Łąkach Pychowickich w Krakowie, 20210421 1206 6369.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:076 Wild Eurasian jay in flight with sun at the Parc naturel régional Jura vaudois Photo by Giles Laurent.jpg",
+   "label": "Wings open"
+  }
+ ],
+ "mallard": [
+  {
+   "title": "File:Male mallard duck 2.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Anas platyrhynchos male female.jpg",
+   "label": "Pair"
+  }
+ ],
+ "pheasant": [
+  {
+   "title": "File:Jagdfasan-Hahn (März 2025).jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Fasan auf Spiekeroog 02.jpg",
+   "label": "Male's head"
+  }
+ ],
+ "pied-wagtail": [
+  {
+   "title": "File:Bachstelze (motacilla alba) auf Singwarte - Spiekeroog, Nationalpark niedersächsisches Wattenmeer.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Bachstelze - Bergeronnette grise - White wagtail - Motacilla alba - 03.jpg",
+   "label": "Perched"
+  }
+ ],
+ "redwing": [
+  {
+   "title": "File:Junge Rotdrossel auf Island.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Redwing (Turdus iliacus coburni) Myrar.jpg",
+   "label": "Feeding"
+  }
+ ],
+ "song-thrush": [
+  {
+   "title": "File:Song Thrush Turdus philomelos.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Song thrush (Turdus philomelos philomelos).jpg",
+   "label": "Spotted breast"
+  }
+ ],
+ "sparrowhawk": [
+  {
+   "title": "File:Accipiter nisus, яструб малий.jpg",
+   "label": "Adult"
+  }
+ ],
+ "treecreeper": [
+  {
+   "title": "File:Waldbaumläufer (März 2025).jpg",
+   "label": "On a trunk"
+  }
+ ],
+ "barn-owl": [
+  {
+   "title": "File:Tyto alba tylluan wen.jpg",
+   "label": "Hunting perch"
+  },
+  {
+   "title": "File:Asian Barn Owl in Joka June 2024 by Tisha Mukherjee 02.jpg",
+   "label": "At a nest hole"
+  }
+ ],
+ "european-mole": [
+  {
+   "title": "File:Talpa europaea MHNT Tete.jpg",
+   "label": "The mole itself"
+  }
+ ],
+ "green-woodpecker": [
+  {
+   "title": "File:Žluna zelená (Picus viridis) - samice, Praha, vrch Třešňovka.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Green woodpecker Franconville 2022 01 21 2.jpg",
+   "label": "On a trunk"
+  }
+ ],
+ "linnet": [
+  {
+   "title": "File:Linaria cannabina.009 - A Coruña.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Linotte mélodieuse019 ichkeul.jpg",
+   "label": "Female"
+  }
+ ],
+ "little-owl": [
+  {
+   "title": "File:Домовый сыч. Сова в каньоне урочища Бозжыра. 01.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Little owl (Athene noctua),.jpg",
+   "label": "In a wall"
+  }
+ ],
+ "swift": [
+  {
+   "title": "File:Common swift 2024 04 21.jpg",
+   "label": "In flight"
+  },
+  {
+   "title": "File:Common Swift 2025 07 18 02.jpg",
+   "label": "Sickle wings"
+  }
+ ],
+ "tawny-owl": [
+  {
+   "title": "File:Strix aluco, Neuss (DE) -- 2022 -- 0132.jpg",
+   "label": "At a roost hole"
+  },
+  {
+   "title": "File:Сова сіра.jpg",
+   "label": "Roosting"
+  }
+ ],
+ "badger": [
+  {
+   "title": "File:Mäyrä Ähtäri 4.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:European badger (Meles meles taxus) Drenthe 2.jpg",
+   "label": "Drinking"
+  }
+ ],
+ "brown-rat": [
+  {
+   "title": "File:Brown Rat (Rattus norvegicus) also called Norway Rat or Common Rat - Mathias Baldwin Park, Philadelphia, Pennsylvania, USA.jpg",
+   "label": "Adult"
+  }
+ ],
+ "buff-tailed-bumblebee": [
+  {
+   "title": "File:Bombus terrestris and Coccinella septempunctata on Cirsium vulgare A 2010-08-02 HPB.jpg",
+   "label": "On a thistle"
+  },
+  {
+   "title": "File:Hummel Cosmea-20231018-RM-170758.jpg",
+   "label": "Feeding"
+  }
+ ],
+ "common-frog": [
+  {
+   "title": "File:European Common Frog Rana temporaria.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Rana temporaria in nature park Trhoň in 2014 (2).jpg",
+   "label": "In moss"
+  }
+ ],
+ "common-toad": [
+  {
+   "title": "File:Bufo-bufo-erdkroete-maennlich.jpg",
+   "label": "Adult"
+  }
+ ],
+ "grass-snake": [
+  {
+   "title": "File:AD2009Aug07 Natrix helvetica 01.jpg",
+   "label": "Head and collar"
+  },
+  {
+   "title": "File:BennyTrapp Natrix helvetica.jpg",
+   "label": "Coiled"
+  }
+ ],
+ "greater-horseshoe": [
+  {
+   "title": "File:Rhinolophus ferrumequinum 110412929.jpg",
+   "label": "At a roost"
+  }
+ ],
+ "hedgehog": [
+  {
+   "title": "File:Erinaceus roumanicus 2020 G2.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Erinaceus europaeus in Avesta 07.jpg",
+   "label": "Out at dusk"
+  }
+ ],
+ "honey-bee": [
+  {
+   "title": "File:Bee on Lavender Blossom 2.jpg",
+   "label": "Worker on a flower"
+  }
+ ],
+ "pipistrelle": [
+  {
+   "title": "File:Zwergfledermaus in der Dämmerung Naturschutzgebiet Frankfurter Grüngürtel.jpg",
+   "label": "Hunting at dusk"
+  },
+  {
+   "title": "File:Fliegende Zwergfledermaus Naturschutzgebiet Frankfurter Grüngürtel.jpg",
+   "label": "In flight"
+  }
+ ],
+ "roe-deer": [
+  {
+   "title": "File:Råbock i närbild.jpg",
+   "label": "Buck"
+  },
+  {
+   "title": "File:Capreolus capreolus Wien Zentralfriedhof 20221021 05.jpg",
+   "label": "Adult"
+  }
+ ],
+ "slow-worm": [
+  {
+   "title": "File:Anguis fragilis (curled up).jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Benny Trapp Anguis cephallonicus.jpg",
+   "label": "Basking"
+  }
+ ],
+ "smooth-newt": [
+  {
+   "title": "File:Teichmolch-triturus-vulgaris.jpg",
+   "label": "Adult"
+  }
+ ],
+ "bee-orchid": [
+  {
+   "title": "File:Ophrys abeille,Ophrys apifera.jpg",
+   "label": "In flower"
+  },
+  {
+   "title": "File:Ophrys apifera Bienen-Ragwurz 2014.jpg",
+   "label": "Whole plant"
+  }
+ ],
+ "corky-fruited-water-dropwort": [
+  {
+   "title": "File:2024-05-02 Oenanthe pimpinelloides (Kazayağı).jpg",
+   "label": "In flower"
+  },
+  {
+   "title": "File:Oenanthe pimpinelloides kz03.jpg",
+   "label": "Ripening fruits"
+  }
+ ],
+ "elephant-hawk-moth": [
+  {
+   "title": "File:Deilephila elpenor elpenor MHNT CUT 2010 0 229 Vernoux, Ain, France male ventral.jpg",
+   "label": "Adult"
+  }
+ ],
+ "emperor-dragonfly": [
+  {
+   "title": "File:Anax imperator qtl2.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Emperor dragonfly (Anax imperator) female.JPG",
+   "label": "Female"
+  }
+ ],
+ "large-red-damselfly": [
+  {
+   "title": "File:Large red damselfly (Pyrrhosoma nymphula) male Dry Sandford.jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Pyrrhosoma nymphula.jpg",
+   "label": "Resting"
+  }
+ ],
+ "marmalade-hoverfly": [
+  {
+   "title": "File:Episyrphus balteatus (De Haan).jpg",
+   "label": "Adult"
+  },
+  {
+   "title": "File:Hoverfly May 2008-8.jpg",
+   "label": "Hovering"
+  }
+ ],
+ "meadow-brown": [
+  {
+   "title": "File:Maniola jurtina qtl1.jpg",
+   "label": "Wings open"
+  },
+  {
+   "title": "File:Maniola jurtina LC0396.jpg",
+   "label": "Underside"
+  }
+ ],
+ "orange-tip": [
+  {
+   "title": "File:Anthocharis-cardamines.jpg",
+   "label": "On cuckooflower"
+  },
+  {
+   "title": "File:Orange tip (Anthocharis cardamines) female 2.jpg",
+   "label": "Female"
+  }
+ ],
+ "peacock-butterfly": [
+  {
+   "title": "File:Inachis io Lill-Jansskogen.JPG",
+   "label": "Wings open"
+  }
+ ],
+ "ragged-robin": [
+  {
+   "title": "File:2024-06-22 Kuckucks-Lichtnelke VON OBEN im FFH-Gebiet Belziger Bach.jpg",
+   "label": "In a wet meadow"
+  }
+ ],
+ "seven-spot-ladybird": [
+  {
+   "title": "File:P1170487 Coccinella septempunctata.jpg",
+   "label": "Adult"
+  }
+ ],
+ "alder": [
+  {
+   "title": "File:Poertschach Halbinselpromenade Landspitz 18112015 9146.jpg",
+   "label": "Alders by water"
+  },
+  {
+   "title": "File:Black alder twig and water ripples at Wolfsberger Mühle, 2019-06-29.jpg",
+   "label": "Leaves"
+  }
+ ],
+ "common-knapweed": [
+  {
+   "title": "File:Centaurea nigra 2 RF.jpg",
+   "label": "Flower head"
+  },
+  {
+   "title": "File:Small heath butterfly (Coenonympha pamphilus) 2.jpg",
+   "label": "With a gatekeeper butterfly"
+  }
+ ],
+ "common-nettle": [
+  {
+   "title": "File:Brandnetel, Urtica dioica, Locatie, Famberhorst.jpg",
+   "label": "Plant"
+  },
+  {
+   "title": "File:Peacock (Aglais io) caterpillars on stinging nettle (Urtica dioica) Ruggeller Riet.jpg",
+   "label": "Peacock caterpillars"
+  }
+ ],
+ "common-orange-lichen": [
+  {
+   "title": "File:Xanthoria-parietina-gelbflechte.jpg",
+   "label": "Close up"
+  },
+  {
+   "title": "File:Xanthoria parietina 02.JPG",
+   "label": "On bark"
+  }
+ ],
+ "cuckooflower": [
+  {
+   "title": "File:2014.03.29.-08-Mannheim Neckarau Waldpark-Wiesen-Schaumkraut.jpg",
+   "label": "In flower"
+  },
+  {
+   "title": "File:Wiesenschaumkraut (Cardamine pratensis)-20200416-RM-095356.jpg",
+   "label": "Flower stem"
+  }
+ ],
+ "dartford-warbler": [
+  {
+   "title": "File:Fauvette pitchou Ichkeul NP.jpg",
+   "label": "Male"
+  }
+ ],
+ "meadowsweet": [
+  {
+   "title": "File:Filipendula ulmaria (flower spike).jpg",
+   "label": "In flower"
+  },
+  {
+   "title": "File:Reine des-prés au canal de la Sensée à Paillencourt.jpg",
+   "label": "At the water's edge"
+  }
+ ],
+ "nightjar": [
+  {
+   "title": "File:Дрімлюга на гілці дерева (cropped).jpg",
+   "label": "Roosting"
+  },
+  {
+   "title": "File:Caprimulgus europaeus g.JPG",
+   "label": "Camouflaged"
+  }
+ ],
+ "pedunculate-oak": [
+  {
+   "title": "File:Chêne, colza, Jura (horizontal).jpg",
+   "label": "Tree"
+  },
+  {
+   "title": "File:Eikels van een zomereik met wortelkiem (Quercus robur) 04.jpg",
+   "label": "Acorns"
+  }
+ ],
+ "pyramidal-orchid": [
+  {
+   "title": "File:Anacamptis pyramidalis 2 RF.jpg",
+   "label": "In flower"
+  }
+ ],
+ "sand-lizard": [
+  {
+   "title": "File:Lacerta agilis male 2011 G2.jpg",
+   "label": "Male"
+  },
+  {
+   "title": "File:Lacerta agilis female 2013 G2.jpg",
+   "label": "Female"
+  }
+ ],
+ "turkeytail": [
+  {
+   "title": "File:TrametesversicolorJI2.jpg",
+   "label": "Brackets"
+  },
+  {
+   "title": "File:Gewoon elfenbankje (Trametes versicolor). Locatie, Paddenstoelenreservaat. 31-10-2022. (actm.) 01.jpg",
+   "label": "On a fallen branch"
+  }
+ ],
+ "adonis-blue": [
+  {
+   "title": "File:Lysandra bellargus female underside ab. obsoleta.jpg",
+   "label": "Underside"
+  }
+ ],
+ "chalkhill-blue": [
+  {
+   "title": "File:Lysandra coridon (Chalkhill blue butterfly) male worn.jpg",
+   "label": "Male"
+  }
+ ],
+ "comma": [
+  {
+   "title": "File:Polygonia c-album 2.jpg",
+   "label": "Wings open"
+  }
+ ],
+ "seagrass": [
+  {
+   "title": "File:Zostera.jpg",
+   "label": "Underwater meadow"
+  }
+ ],
+ "six-spot-burnet": [
+  {
+   "title": "File:Sechsfleck-Widderchen (Zygaena filipendulae) -20250719-RM-165836.jpg",
+   "label": "On scabious"
+  }
+ ],
+ "small-tortoiseshell": [
+  {
+   "title": "File:Echinacea purpurea&Aglais urticae20090813 121.jpg",
+   "label": "Wings open"
+  }
+ ],
+ "smooth-snake": [
+  {
+   "title": "File:CoronellaAustriaca1.jpg",
+   "label": "Adult"
+  }
+ ]
+}

@@ -243,3 +243,8 @@ dialog.photo-study {
   .study-pair .study-image { height: clamp(155px, 25dvh, 270px); }
   .study-pair figcaption { margin-bottom: .35rem; }
 }
+.feature-sheet__species { list-style: none; margin: .4rem 0 .9rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+.feature-sheet__species a { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .3rem .6rem .3rem .3rem; border: 1px solid var(--feature-rule); border-radius: 4px; text-decoration: none; font-size: .9rem; line-height: 1.2; }
+.feature-sheet__species a:hover { background: #eef2e6; }
+.feature-sheet__species img { width: 44px; height: 44px; object-fit: cover; border-radius: 3px; flex: 0 0 44px; }
+.feature-sheet__species-more { font-size: .88rem; }
