@@ -972,6 +972,19 @@ function main() {
     ).join("");
   }
 
+  function renderFeatureSpecies(feature) {
+    const section = el("featureSpecies");
+    const list = el("featureSpeciesList");
+    if (!section || !list) return;
+    const species = (window.__FIELD_GUIDE_BY_FEATURE__ || {})[feature.id] || [];
+    section.hidden = !species.length;
+    list.innerHTML = species.map((item) => `
+      <li><a href="./field-guide.html?species=${encodeURIComponent(item.id)}">
+        ${item.image ? `<img src="./${escapeHtml(item.image)}" alt="" loading="lazy" />` : ""}
+        <span>${escapeHtml(item.name)}</span>
+      </a></li>`).join("");
+  }
+
   const $study = el("photoStudy");
   const galleryState = { items: [], idx: 0, board: null, study: null };
   const $stage = el("galleryStage");
@@ -1368,6 +1381,7 @@ function main() {
       source.textContent = "";
     }
     renderSeasonal(f);
+    renderFeatureSpecies(f);
     renderGallery(f);
     renderModalTags(f);
     $tagInput.value = "";

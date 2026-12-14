@@ -12,7 +12,7 @@
     <link rel="icon" type="image/webp" href="./assets/sunflower.webp" />
     <link rel="apple-touch-icon" href="./assets/sunflower.webp" />
     <link rel="stylesheet" href="./styles.css?v=atlas-20261121" />
-    <link rel="stylesheet" href="./feature-view.css?v=photo-study" />
+    <link rel="stylesheet" href="./feature-view.css?v=field-guide-links" />
     <link rel="stylesheet" href="./arrival.css?v=pin-previews" />
     <script src="./arrival.js?v=atlas-controls"></script>
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
@@ -215,6 +215,11 @@
             <section>
               <h2>Seasonal notes</h2>
               <dl class="feature-sheet__seasons" id="modalSeasonal"></dl>
+            </section>
+            <section id="featureSpecies" hidden>
+              <h2>Species to look for here</h2>
+              <ul class="feature-sheet__species" id="featureSpeciesList"></ul>
+              <a class="feature-sheet__species-more" href="./field-guide.html">Open the field guide</a>
             </section>
             <section id="featureSource" hidden>
               <h2>Original field board</h2>
@@ -534,7 +539,8 @@
     <script src="./data/standing-stones-study.js?v=stones-study"></script>
     <script src="./data/our-sweet-track-study.js?v=paths-study"></script>
     <script src="./data/public-bridleway-study.js?v=paths-study"></script>
-    <script src="./app.js?v=pin-previews"></script>
+    <script src="./data/field-guide/by-feature.js?v=revamp-1"></script>
+    <script src="./app.js?v=field-guide-links"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>
