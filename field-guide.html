@@ -11,8 +11,8 @@
     <link rel="icon" type="image/webp" href="./assets/sunflower.webp" />
     <link rel="apple-touch-icon" href="./assets/sunflower.webp" />
     <link rel="stylesheet" href="./styles.css?v=garden-gift" />
-    <link rel="stylesheet" href="./field-guide.css?v=revamp-2" />
-    <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
+    <link rel="stylesheet" href="./field-guide.css?v=revamp-3" />
+    <link rel="stylesheet" href="./wildlife.css?v=verge-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
   <body>
@@ -38,15 +38,17 @@
     <main id="page-content" class="dorset-guide">
       <div class="guide-mast">
         <div class="guide-intro">
-          <h1><a href="./field-guide.html" id="fgHomeLink">Field guide</a></h1>
-          <p class="guide-lede">A guide to the plants and animals that share Hooke Farm and its surrounding countryside. Find out how to recognise each one, where it lives and when to look.</p>
+          <div class="wild-heading"><h1><a href="./field-guide.html" id="fgHomeLink">Field guide</a></h1><div class="wild-perch" data-wildlife="ladybird"></div></div>
         </div>
-        <form class="guide-tools" id="fgTools" role="search">
-          <label class="guide-search">
-            <span class="guide-sr">Search species</span>
-            <input id="fgSearch" type="search" placeholder="Search species…" autocomplete="off" />
-          </label>
-        </form>
+        <div class="guide-mast__side">
+          <p class="guide-lede">A guide to the plants and animals that share Hooke Farm and its surrounding countryside.</p>
+          <form class="guide-tools" id="fgTools" role="search">
+            <label class="guide-search">
+              <span class="guide-sr">Search species</span>
+              <input id="fgSearch" type="search" placeholder="Search species…" autocomplete="off" />
+            </label>
+          </form>
+        </div>
       </div>
 
       <nav class="guide-crumbs" id="fgCrumbs" aria-label="Field guide sections" hidden></nav>
@@ -64,7 +66,6 @@
         <section aria-labelledby="fgGroupsTitle">
           <div class="guide-section-head">
             <h2 id="fgGroupsTitle">Browse by group</h2>
-            <div class="wild-perch" data-wildlife="ladybird"></div>
           </div>
           <div class="guide-tiles" id="fgGroupTiles"></div>
         </section>

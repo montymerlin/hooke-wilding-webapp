@@ -27,7 +27,11 @@
 }
 .guide-mast h1 { font-size: clamp(3.5rem, 6.7vw, 6.4rem); }
 .guide-mast { align-items: end; }
-.guide-mast .guide-lede { max-width: 52ch; margin-top: .9rem; color: var(--guide-muted); font-size: clamp(1rem, 1.3vw, 1.18rem); line-height: 1.5; text-wrap: pretty; }
+.guide-mast { gap: 2rem; }
+.guide-mast .wild-heading { flex-wrap: nowrap; }
+.guide-mast__side { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; max-width: 36ch; }
+.guide-mast .guide-lede { margin: 0; color: var(--guide-muted); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.guide-mast__side .guide-tools, .guide-mast__side .guide-search, .guide-mast__side .guide-search input { width: 100%; }
 .guide-tools { gap: .5rem; }
 .guide-search { display: block; position: relative; min-width: 0; }
 .guide-search::before, .guide-search::after {
@@ -110,7 +114,8 @@
 .guide-empty h2 { font-size: 2.5rem; }
 .guide-empty p { margin: .75rem 0 1.2rem; }
 @media (max-width: 780px) {
-  .guide-mast { align-items: start; flex-direction: column; }
+  .guide-mast { align-items: start; flex-direction: column; gap: 1rem; }
+  .guide-mast__side { max-width: none; width: 100%; }
   .guide-tools, .guide-search, .guide-search input { width: 100%; }
   .guide-record { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem 1.4rem; }
   .guide-heading h2 { font-size: 3.2rem; }
@@ -189,7 +194,7 @@ html:has(.guide-lens[open]) { overflow: hidden; }
   font: 400 clamp(2rem, 3.6vw, 3rem)/1.05 var(--display, Georgia, serif); letter-spacing: -.02em;
 }
 .guide-section-note { color: var(--guide-muted); max-width: 60ch; margin: .1rem 0 1rem !important; font-size: .95rem; }
-.guide-text-link { font-size: .88rem; color: var(--guide-muted); text-decoration: underline; text-underline-offset: .2em; }
+.guide-text-link { white-space: nowrap; font-size: .88rem; color: var(--guide-muted); text-decoration: underline; text-underline-offset: .2em; }
 .guide-section-head .guide-text-link { margin-left: auto; }
 .guide-strip-toggle { margin-left: auto; font: inherit; font-size: .82rem; color: var(--guide-muted); background: none; border: 1px solid #c9d0c3; border-radius: 999px; padding: .2rem .75rem; cursor: pointer; }
 .guide-strip-toggle:hover { color: var(--ink, #203e31); border-color: currentColor; }
