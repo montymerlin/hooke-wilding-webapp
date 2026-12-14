@@ -1,0 +1,16 @@
+{
+  "name": "Hooke Farm Wilding",
+  "short_name": "Hooke Farm",
+  "description": "Explore the wilding at Hooke Farm. Discover what’s changing on the land, browse the gallery and field guide to its plants and animals, and leave a note in the guestbook.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en-GB",
+  "background_color": "#f7f6ee",
+  "theme_color": "#203e31",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

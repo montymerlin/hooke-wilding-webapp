@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /explore-wide.html
+Disallow: /heard-a-birdy/
+
+Sitemap: https://hooke.farm/sitemap.xml
