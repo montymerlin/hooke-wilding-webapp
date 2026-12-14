@@ -136,6 +136,10 @@ The Explore page includes an **Admin mode** for local editing and curation (titl
 
 ## Tools
 
+### Thumbnails
+
+The gallery grid and the Explore feature cards show small WebP copies from `assets/thumbs/`, so phones don't download full-size photos and board scans just to show a tile. The gallery viewer and feature pages still open the originals. After adding or replacing gallery photos or a feature's `thumb`, run `python3 tools/build_thumbnails.py` (needs Pillow) and commit the new files in `assets/thumbs/`. If a thumbnail is missing, the page falls back to the original image.
+
 ### Field guide photos, paintings and links
 
 - `tools/fetch_field_guide_photos.py` downloads the Commons photos listed in `tools/field_guide_photos.json`, saves resized copies to `assets/field-guide/photos/` and writes `data/field-guide/photos.js` with each author and licence. Choose photos by hand: open-licensed, of the right species, ideally wild and in Britain.

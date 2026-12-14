@@ -6,6 +6,20 @@ function el(id) {
   return node;
 }
 
+// Small WebP copy made by tools/build_thumbnails.py, mirrored under assets/thumbs/.
+function thumbFor(src) {
+  const path = String(src || "").replace(/^\.?\//, "");
+  if (!path.startsWith("assets/") || path.startsWith("assets/thumbs/")) return src;
+  return `assets/thumbs/${path.slice("assets/".length)}.webp`;
+}
+
+function useFullImage(img) {
+  if (!(img instanceof HTMLImageElement) || !img.dataset.full) return;
+  const full = img.dataset.full;
+  delete img.dataset.full;
+  img.src = full;
+}
+
 function normalize(s) {
   return String(s || "").toLowerCase().trim();
 }
@@ -46,6 +60,8 @@ function main() {
   const $cats = el("galCats");
   const $tags = el("galTags");
   const $grid = el("galGrid");
+  // The grid shows the small copies made by tools/build_thumbnails.py; fall back to the original if one is missing.
+  $grid.addEventListener("error", (event) => useFullImage(event.target), true);
   const $meta = el("galMeta");
   const $clear = el("galClear");
 
@@ -230,7 +246,7 @@ function main() {
     $grid.innerHTML = gridItems.map((im, idx) => {
       const label = imageTitle(im);
       return `<button type="button" class="gal-card" data-gal-idx="${idx}" aria-label="Open image ${idx + 1}, ${escapeHtml(label)}" data-gal-category="${escapeHtml(im.category)}">
-        <img class="gal-card__img" src="${escapeHtml(im.src)}" width="${im.width}" height="${im.height}" alt="" loading="${idx < 8 ? "eager" : "lazy"}" decoding="async" />
+        <img class="gal-card__img" src="${escapeHtml(thumbFor(im.src))}" data-full="${escapeHtml(im.src)}" width="${im.width}" height="${im.height}" alt="" loading="${idx < 8 ? "eager" : "lazy"}" decoding="async" />
         <span class="gal-card__caption">${escapeHtml(label)}</span></button>`;
     }).join("");
     // If an image is replaced, recover its proportions from the actual file.

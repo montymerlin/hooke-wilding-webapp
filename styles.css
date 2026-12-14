@@ -1555,3 +1555,18 @@ code{ overflow-wrap: anywhere; word-break: break-word; }
 @media (max-width: 420px) {
   .content-date { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* iOS Safari zooms the page when a focused field's text is under 16px. */
+@media (max-width: 740px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"]),
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Explore intro: phones and tablets can't hover over map pins. */
+.hint-touch { display: none; }
+@media (hover: none) {
+  .hint-hover { display: none; }
+  .hint-touch { display: inline; }
+}
