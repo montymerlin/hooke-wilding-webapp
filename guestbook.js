@@ -58,22 +58,52 @@
     const when = entry.season ? `${entry.season}${entry.year ? " " + entry.year : ""}` : "";
     if (entry.spot && SPOTS[entry.spot] || when) {
       const meta = el("p", { class: "gb-note__meta" });
-      if (entry.spot && SPOTS[entry.spot]) meta.append(el("a", { href: `./index.html?feature=${entry.spot}`, text: SPOTS[entry.spot] }));
+      if (entry.spot && SPOTS[entry.spot]) {
+        meta.append(el("a", { href: `./index.html?feature=${entry.spot}`, title: "See it on the farm map" }, [el("span", { class: "gb-note__metaLabel", text: "Favourite spot: " }), SPOTS[entry.spot]]));
+      }
       if (when) meta.append(el("span", { text: when }));
       card.append(meta);
     }
     return card;
   }
 
-  function render(entries) {
-    wall.replaceChildren(...entries.map(noteCard));
+  const postedAt = (e) => Date.parse(e.approvedAt || e.createdAt || 0) || 0;
+  const yearOf = (e) => e.year || new Date(postedAt(e)).getFullYear() || null;
+  let allEntries = [];
+  let shownYear = "";
+
+  function drawYears() {
+    const years = [...new Set(allEntries.map(yearOf).filter(Boolean))].sort((a, b) => b - a);
+    const group = $("gbYears");
+    group.hidden = years.length < 2;
+    group.replaceChildren(...["", ...years].map((y) => {
+      const chip = el("button", { type: "button", class: "chip", "aria-pressed": String(String(y) === shownYear), text: y || "All years" });
+      chip.addEventListener("click", () => { shownYear = String(y); drawYears(); render(); });
+      return chip;
+    }));
+  }
+
+  function render() {
+    const entries = shownYear ? allEntries.filter((e) => String(yearOf(e)) === shownYear) : allEntries;
+    // Deal the notes across columns left to right, so newest-first reads across the rows.
+    const count = window.innerWidth >= 1000 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+    const columns = Array.from({ length: count }, () => el("div", { class: "gb-wall__col" }));
+    entries.forEach((entry, i) => columns[i % count].append(noteCard(entry, i)));
+    wall.replaceChildren(...columns);
+    wall.dataset.columns = String(count);
     wall.removeAttribute("aria-busy");
-    $("gbEmpty").hidden = entries.length > 0;
+    $("gbEmpty").hidden = allEntries.length > 0;
     if (window.location.hash.startsWith("#note-")) {
       const target = document.getElementById(window.location.hash.slice(1));
       if (target) { target.classList.add("is-highlighted"); target.scrollIntoView({ block: "center" }); }
     }
   }
+
+  let lastCount = 0;
+  window.addEventListener("resize", () => {
+    const count = window.innerWidth >= 1000 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+    if (count !== lastCount && allEntries.length) { lastCount = count; render(); }
+  });
 
   async function loadNotes() {
     let entries = [];
@@ -87,7 +117,10 @@
       entries = entries.concat(window.__GUESTBOOK_DEMO__);
       $("gbSample").hidden = false;
     }
-    render(entries);
+    // Newest first. The year chips filter by the year of the visit (or of the post).
+    allEntries = entries.sort((a, b) => postedAt(b) - postedAt(a));
+    drawYears();
+    render();
   }
 
   // ---- Photo viewer ---------------------------------------------------------

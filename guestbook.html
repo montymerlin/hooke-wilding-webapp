@@ -8,7 +8,7 @@
     <link rel="icon" type="image/webp" href="./assets/sunflower.webp" />
     <link rel="apple-touch-icon" href="./assets/sunflower.webp" />
     <link rel="stylesheet" href="./styles.css?v=garden-gift" />
-    <link rel="stylesheet" href="./guestbook.css?v=guestbook-2" />
+    <link rel="stylesheet" href="./guestbook.css?v=guestbook-3" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
@@ -46,6 +46,7 @@
 
       <section class="guestbook-wall" aria-labelledby="wallTitle">
         <h2 id="wallTitle" class="sr-only">Notes from visitors</h2>
+        <div class="taglist gb-years" id="gbYears" role="group" aria-label="Show notes from" hidden></div>
         <div class="gb-wall" id="gbWall" aria-busy="true"></div>
         <p class="gb-empty" id="gbEmpty" hidden>No notes yet. Be the first to leave one.</p>
         <p class="gb-more"><button class="btn gb-open" type="button" data-open-compose>Leave a note</button></p>
@@ -83,7 +84,7 @@
           <label class="field"><span class="field__label">Your first name <b aria-hidden="true">*</b></span><input class="input" name="name" maxlength="60" autocomplete="given-name" required /></label>
           <label class="field"><span class="field__label">Where you're from</span><input class="input" name="from" maxlength="60" placeholder="e.g. Bridport" /></label>
         </div>
-        <label class="field"><span class="field__label">Your note</span><textarea class="input" name="message" rows="5" maxlength="1500" placeholder="What will you remember about your visit?"></textarea></label>
+        <label class="field"><span class="field__label">Your note</span><textarea class="input" name="message" rows="5" maxlength="1500" placeholder="A thank you, a memory, something you spotted… whatever you’d like to share."></textarea></label>
 
         <div class="gb-photos">
           <span class="field__label">Photographs (up to 4)</span>
@@ -133,8 +134,8 @@
       <p id="gbViewerCap"></p>
     </dialog>
 
-    <script src="./data/guestbook-demo.js?v=guestbook-2"></script>
-    <script src="./guestbook.js?v=guestbook-2"></script>
+    <script src="./data/guestbook-demo.js?v=guestbook-3"></script>
+    <script src="./guestbook.js?v=guestbook-3"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>

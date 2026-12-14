@@ -10,6 +10,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "wildflower-meadow",
     season: "Summer",
     year: 2026,
+    createdAt: "2026-08-02T12:00:00Z",
     photos: [{ url: "./assets/hookewildingmisc/IMG_0494.jpeg", width: 2304, height: 1536 }],
   },
   {
@@ -20,6 +21,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "toad-pond",
     season: "Spring",
     year: 2026,
+    createdAt: "2026-05-14T12:00:00Z",
     photos: [],
   },
   {
@@ -30,6 +32,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "",
     season: "Summer",
     year: 2026,
+    createdAt: "2026-07-21T12:00:00Z",
     photos: [
       { url: "./assets/hookewildingmisc/BA34E6F3-CFE9-47E6-8251-1F32D46DD714.jpg", width: 1440, height: 1440 },
       { url: "./assets/hookewildingmisc/ca353f76-befc-476c-bb65-14531acfdc0a.jpg", width: 622, height: 726 },
@@ -43,6 +46,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "the-bat-egg",
     season: "Autumn",
     year: 2026,
+    createdAt: "2026-10-18T12:00:00Z",
     photos: [{ url: "./assets/hookewildingmisc/IMG_9787.jpeg", width: 2304, height: 1536 }],
   },
   {
@@ -53,6 +57,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "standing-stones",
     season: "Summer",
     year: 2026,
+    createdAt: "2026-08-09T12:00:00Z",
     photos: [{ url: "./assets/hookewildingmisc/IMG_2355.jpeg", width: 1536, height: 2048 }],
   },
   {
@@ -63,6 +68,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "public-bridleway",
     season: "Autumn",
     year: 2026,
+    createdAt: "2026-11-03T12:00:00Z",
     photos: [{ url: "./assets/hookewildingmisc/IMG_1723.jpeg", width: 2048, height: 1536 }],
   },
   {
@@ -73,6 +79,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "wildflower-meadow",
     season: "Summer",
     year: 2025,
+    createdAt: "2025-07-12T12:00:00Z",
     photos: [
       { url: "./assets/hookewildingmisc/IMG_1548.jpeg", width: 2048, height: 1536 },
       { url: "./assets/hookewildingmisc/DSC_0174.JPG", width: 2304, height: 1536 },
@@ -87,6 +94,7 @@ window.__GUESTBOOK_DEMO__ = [
     spot: "",
     season: "Winter",
     year: 2025,
+    createdAt: "2025-12-27T12:00:00Z",
     photos: [{ url: "./assets/hookewildingmisc/IMG_6498.jpeg", width: 4032, height: 3024 }],
   },
 ];
