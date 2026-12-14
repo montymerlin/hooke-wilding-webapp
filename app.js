@@ -15,6 +15,20 @@ function escapeHtml(s) {
     .replaceAll("'", "&#039;");
 }
 
+// Small WebP copy made by tools/build_thumbnails.py, mirrored under assets/thumbs/.
+function thumbFor(src) {
+  const path = String(src || "").replace(/^\.?\//, "");
+  if (!path.startsWith("assets/") || path.startsWith("assets/thumbs/")) return src;
+  return `assets/thumbs/${path.slice("assets/".length)}.webp`;
+}
+
+function useFullImage(img) {
+  if (!(img instanceof HTMLImageElement) || !img.dataset.full) return;
+  const full = img.dataset.full;
+  delete img.dataset.full;
+  img.src = full;
+}
+
 function normalize(s) {
   return String(s || "").toLowerCase().trim();
 }
@@ -360,6 +374,8 @@ function main() {
   };
 
   const $grid = el("grid");
+  // Cards show the small copies made by tools/build_thumbnails.py; fall back to the original if one is missing.
+  $grid.addEventListener("error", (event) => useFullImage(event.target), true);
   const $search = el("search");
   const $tagList = el("tagList");
   const $resultMeta = el("resultMeta");
@@ -927,6 +943,7 @@ function main() {
         const title = getEffectiveTitle(f);
         const overrideImg = getEffectiveImage(f);
         const cardImg = overrideImg || f.thumb;
+        const cardSrc = overrideImg ? cardImg : thumbFor(cardImg);
         const pin = getEffectivePin(f);
         const mapNumber = pin ? ` data-map-number="${pin.mapNumber}"` : "";
         const titleHtml = highlightPlain(title, state.q);
@@ -935,7 +952,7 @@ function main() {
           <article class="card" role="button" tabindex="0" data-id="${escapeHtml(f.id)}"${mapNumber} aria-label="Open ${escapeHtml(
           title
         )}">
-            <img class="card__img" src="${cardImg.startsWith("data:") ? cardImg : `./${escapeHtml(cardImg)}`}" alt="" loading="lazy" />
+            <img class="card__img" src="${cardSrc.startsWith("data:") ? cardSrc : `./${escapeHtml(cardSrc)}`}"${cardSrc !== cardImg ? ` data-full="./${escapeHtml(cardImg)}"` : ""} alt="" loading="lazy" decoding="async" />
             <div class="card__body">
               <div class="card__title">${titleHtml}</div>
               <div class="card__sub">${previewHtml}</div>

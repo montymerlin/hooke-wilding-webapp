@@ -306,6 +306,8 @@ html:has(.guide-lens[open]) { overflow: hidden; }
   .guide-tile__art { height: 120px; }
   .guide-filter-bar { width: 100%; }
   .guide-filter-bar .guide-select { flex: 1 1 0; min-width: 0; }
+  /* Fields are 16px here so iOS doesn't zoom; give the group its own row so place and month aren't cut off. */
+  .guide-filter-bar .guide-select:first-child { flex-basis: 100%; }
   .dorset-guide .guide-select select { width: 100%; padding-right: 1.8rem; text-overflow: ellipsis; }
   .guide-view-toggle { margin-left: auto; }
 }

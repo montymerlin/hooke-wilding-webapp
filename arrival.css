@@ -235,6 +235,8 @@ body:has(.atlas-map-dialog[open]) { overflow: hidden; }
   .atlas-map .pin::after { z-index: 2; }
   .page-map .atlas-map .pin__bubble { height: 18px; width: 18px; }
   .atlas-map .pin::after { font-size: 9px; }
+  /* Invisible 44px touch area. Bubbles sit above it (z-index 1), so tapping a visible pin always opens that pin. */
+  .atlas-map .pin::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
   .atlas-index-head { padding-top: 6px; }
   .atlas-index-tools { width: 100%; grid-template-columns: minmax(0, 1fr) auto auto; }
   .atlas-caption { flex-wrap: wrap; }
