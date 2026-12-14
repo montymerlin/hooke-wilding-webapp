@@ -11,7 +11,7 @@
     <link rel="icon" type="image/webp" href="./assets/sunflower.webp" />
     <link rel="apple-touch-icon" href="./assets/sunflower.webp" />
     <link rel="stylesheet" href="./styles.css?v=garden-gift" />
-    <link rel="stylesheet" href="./field-guide.css?v=revamp-3" />
+    <link rel="stylesheet" href="./field-guide.css?v=revamp-4" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
@@ -81,8 +81,23 @@
           <h2 id="fgListTitle"></h2>
           <p class="guide-section-note" id="fgListNote"></p>
         </div>
-        <div class="guide-chips" id="fgChips" role="group" aria-label="Narrow the list"></div>
-        <p class="guide-count" id="fgCount" role="status"></p>
+        <div class="guide-toolbar">
+          <div class="guide-filter-bar" id="fgFilterBar" role="group" aria-label="Filter species">
+            <label class="guide-select"><span class="guide-sr">Group</span><select id="fgFilterGroup"></select></label>
+            <label class="guide-select"><span class="guide-sr">Place</span><select id="fgFilterPlace"></select></label>
+            <label class="guide-select"><span class="guide-sr">Month</span><select id="fgFilterMonth"></select></label>
+          </div>
+          <p class="guide-count" id="fgCount" role="status"></p>
+          <div class="guide-view-toggle" role="group" aria-label="View">
+            <a id="fgViewSpotlight" href="./field-guide.html"><span aria-hidden="true">▭</span> Spotlight</a>
+            <a id="fgViewGrid" href="./field-guide.html"><span aria-hidden="true">▦</span> Grid</a>
+          </div>
+        </div>
+        <div class="guide-browser" id="fgBrowser">
+          <a class="guide-arrow" id="fgStripPrevious" data-stay="true" aria-label="Previous species">←</a>
+          <div class="guide-choices" id="fgChoices" role="list" aria-label="Species in this list"></div>
+          <a class="guide-arrow" id="fgStripNext" data-stay="true" aria-label="Next species">→</a>
+        </div>
         <div class="guide-grid" id="fgGrid"></div>
         <div class="guide-empty" id="fgEmpty" hidden>
           <h2>No matching species</h2>
@@ -197,7 +212,7 @@
     <script src="./data/field-guide/further-afield.js?v=revamp-1"></script>
     <script src="./data/field-guide/birdsong.js?v=revamp-1"></script>
     <script src="./data/field-guide/photos.js?v=revamp-1"></script>
-    <script src="./field-guide.js?v=revamp-2"></script>
+    <script src="./field-guide.js?v=revamp-4"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>

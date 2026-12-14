@@ -84,13 +84,14 @@
       month: month === "now" ? thisMonth : Number(month) || null,
       range: params.get("range"),
       q: params.get("q") || "",
+      view: params.get("view") === "grid" ? "grid" : null,
     };
   }
   let state = readState();
 
   function urlFor(next) {
     const params = new URLSearchParams();
-    for (const key of ["group", "place", "range", "month", "q", "species"]) {
+    for (const key of ["group", "place", "range", "month", "q", "view", "species"]) {
       if (next[key]) params.set(key, next[key] === thisMonth && key === "month" && next.monthIsNow ? "now" : next[key]);
     }
     const query = params.toString();
@@ -119,9 +120,11 @@
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin || !url.pathname.endsWith("/field-guide.html")) return;
     event.preventDefault();
-    history.pushState({ fieldGuide: true }, "", url.pathname.split("/").pop() + url.search);
+    const stay = link.dataset.stay === "true";
+    history[stay ? "replaceState" : "pushState"]({ fieldGuide: true }, "", url.pathname.split("/").pop() + url.search);
     state = readState();
     render();
+    if (stay) return;
     const target = state.species ? get("fgName") : get("fgListTitle");
     if (!get("fgHome").hidden) window.scrollTo({ top: 0 });
     else {
@@ -310,52 +313,96 @@
     }));
   }
 
-  function chip(label, params, pressed) {
-    return make("a", { className: "guide-chip", href: urlFor(params), "aria-current": pressed ? "true" : null, text: label });
+  // The list a page belongs to. A species opened on its own (from the map, say)
+  // belongs to its group, so it still gets a strip and filters.
+  function contextOf(current) {
+    const own = { group: current.group, place: current.place, month: current.month, range: current.range, q: current.q };
+    if (listContext(own).length) return own;
+    const item = current.species && byId.get(current.species);
+    if (!item) return own;
+    return item.range === "further" ? { ...own, range: "further" } : { ...own, group: item.group };
   }
 
-  function renderList() {
-    const items = listFor(state);
-    const context = listContext(state);
-    const group = groups.get(state.group);
-    const place = places.get(state.place);
-    get("fgListKicker").textContent = state.range === "further" ? "Beyond the farm" : state.group && state.place ? "Group and place" : state.group ? "Group" : state.place ? "Place at Hooke" : state.month ? "Month" : "Search";
-    get("fgListTitle").textContent = context.join(" · ") || "All species";
-    get("fgListNote").textContent = state.range === "further"
-      ? "Dorset is home to heathland, chalk-down and coastal species that don't live at Hooke. These are some of the county's specialities."
-      : place?.blurb || group?.blurb || (state.month ? "Species at their most noticeable in " + MONTHS[state.month - 1] + "." : "");
+  function fillSelect(select, allLabel, options, current, key, ctx) {
+    select.replaceChildren(make("option", { value: "", text: allLabel }), ...options.map(([value, label]) => {
+      const count = listFor({ ...ctx, [key]: value }).length;
+      return make("option", { value: String(value), text: label + (count ? "" : " (none)"), disabled: !count && String(current) !== String(value) });
+    }));
+    select.value = current ? String(current) : "";
+  }
 
-    const chips = [];
-    if (state.range !== "further") {
-      if (state.group || state.month) {
-        chips.push(chip("Anywhere", { ...state, place: null, species: null }, !state.place));
-        for (const option of data.places) {
-          if (!listFor({ ...state, place: option.id, q: "" }).length) continue;
-          chips.push(chip(option.name, { ...state, place: option.id, species: null }, state.place === option.id));
-        }
-      } else if (state.place) {
-        chips.push(chip("All groups", { ...state, group: null, species: null }, !state.group));
-        for (const option of data.groups) {
-          if (!listFor({ ...state, group: option.id, q: "" }).length) continue;
-          chips.push(chip(option.name, { ...state, group: option.id, species: null }, state.group === option.id));
-        }
-      }
-      if (!state.q && (state.group || state.place)) {
-        chips.push(chip("Best in " + MONTHS[thisMonth - 1], { ...state, month: state.month ? null : thisMonth, monthIsNow: true, species: null }, Boolean(state.month)));
-      }
-    }
-    get("fgChips").replaceChildren(...chips);
-    get("fgChips").hidden = !chips.length;
+  function renderFilters(ctx) {
+    const further = ctx.range === "further";
+    fillSelect(get("fgFilterGroup"), "All groups", data.groups.map((group) => [group.id, group.name]), ctx.group, "group", ctx);
+    fillSelect(get("fgFilterPlace"), "Anywhere", data.places.map((place) => [place.id, place.name]), ctx.place, "place", ctx);
+    fillSelect(get("fgFilterMonth"), "Any month", MONTHS.map((name, index) => [index + 1, index + 1 === thisMonth ? name + " (now)" : name]), ctx.month, "month", ctx);
+    get("fgFilterPlace").parentElement.hidden = further;
+  }
+
+  for (const [id, key] of [["fgFilterGroup", "group"], ["fgFilterPlace", "place"], ["fgFilterMonth", "month"]]) {
+    get(id).addEventListener("change", (event) => {
+      const value = event.target.value;
+      const ctx = contextOf(state);
+      go({ ...ctx, [key]: key === "month" ? Number(value) || null : value || null, monthIsNow: key === "month" && Number(value) === thisMonth, view: state.view, species: null }, { focus: false });
+    });
+  }
+
+  function choiceFor(item, ctx) {
+    const image = make("img", { src: coverOf(item), alt: "", loading: "lazy", decoding: "async" });
+    image.onerror = () => { image.onerror = null; image.src = placeholder; };
+    return make("a", { className: "guide-choice", role: "listitem", href: urlFor({ ...ctx, species: item.id }), "data-stay": "true", "aria-current": item === selected ? "true" : null },
+      image, make("span", { text: item.commonName }));
+  }
+
+  function renderList(ctx, items, grid) {
+    const group = groups.get(ctx.group);
+    const place = places.get(ctx.place);
+    get("fgListKicker").textContent = ctx.range === "further" ? "Beyond the farm" : ctx.q ? "Search" : ctx.group && ctx.place ? "Group and place" : ctx.group ? "Group" : ctx.place ? "Place at Hooke" : "Month";
+    get("fgListTitle").textContent = listContext(ctx).join(" · ") || "All species";
+    get("fgListNote").textContent = ctx.range === "further"
+      ? "Dorset is home to heathland, chalk-down and coastal species that don't live at Hooke. These are some of the county's specialities."
+      : place?.blurb || group?.blurb || (ctx.month ? "Species at their most noticeable in " + MONTHS[ctx.month - 1] + "." : "");
+    renderFilters(ctx);
     get("fgCount").textContent = items.length === 1 ? "1 species" : items.length + " species";
-    get("fgGrid").replaceChildren(...items.map((item) => card(item, { ...state, species: null })));
-    get("fgEmpty").hidden = Boolean(items.length);
     get("fgCount").hidden = !items.length;
+
+    const spotlight = get("fgViewSpotlight");
+    const gridLink = get("fgViewGrid");
+    spotlight.href = urlFor({ ...ctx, monthIsNow: ctx.month === thisMonth, species: selected && grid ? null : state.species });
+    gridLink.href = urlFor({ ...ctx, monthIsNow: ctx.month === thisMonth, view: "grid" });
+    spotlight.setAttribute("aria-current", grid ? "false" : "true");
+    gridLink.setAttribute("aria-current", grid ? "true" : "false");
+
+    get("fgGrid").hidden = !grid;
+    get("fgBrowser").hidden = grid || !items.length;
+    if (grid) get("fgGrid").replaceChildren(...items.map((item) => card(item, { ...ctx, monthIsNow: ctx.month === thisMonth })));
+    else {
+      const choices = items.map((item) => choiceFor(item, { ...ctx, monthIsNow: ctx.month === thisMonth }));
+      get("fgChoices").replaceChildren(...choices);
+      const position = items.indexOf(selected);
+      for (const [id, delta] of [["fgStripPrevious", -1], ["fgStripNext", 1]]) {
+        const anchor = get(id);
+        const many = items.length > 1 && position >= 0;
+        anchor.toggleAttribute("aria-disabled", !many);
+        if (many) anchor.href = urlFor({ ...ctx, monthIsNow: ctx.month === thisMonth, species: items[(position + delta + items.length) % items.length].id });
+        else anchor.removeAttribute("href");
+      }
+      const current = choices[position];
+      if (current) requestAnimationFrame(() => {
+        const strip = get("fgChoices");
+        const left = current.offsetLeft - strip.offsetLeft;
+        if (left < strip.scrollLeft || left + current.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+          strip.scrollTo({ left: Math.max(0, left - 40), behavior: "smooth" });
+        }
+      });
+    }
+    get("fgEmpty").hidden = Boolean(items.length);
   }
 
   function renderCrumbs(items) {
     const crumbs = get("fgCrumbs");
     const trail = [link({}, "Field guide")];
-    const listState = { ...state, species: null };
+    const listState = { ...state, species: null, view: null, monthIsNow: state.month === thisMonth };
     const context = listContext(state);
     if (context.length) trail.push(link(listState, context.join(" · ")));
     else if (state.species) {
@@ -576,7 +623,7 @@
     references.append(links);
   }
 
-  function renderRecord(items) {
+  function renderRecord(items, ctx) {
     get("fgName").textContent = selected.commonName;
     get("fgLatin").textContent = selected.scientificName || "";
     get("fgGroup").textContent = selected.range === "further" ? "Further afield in Dorset · " + (groups.get(selected.group)?.name || "") : groups.get(selected.group)?.name || "";
@@ -602,7 +649,7 @@
     renderThumbs();
     showPhoto(0);
 
-    const listState = { ...state, species: null };
+    const listState = { ...ctx, monthIsNow: ctx.month === thisMonth, species: null };
     const position = items.indexOf(selected);
     const pager = items.length > 1 && position >= 0;
     for (const [id, delta] of [["fgPrevious", -1], ["fgNext", 1]]) {
@@ -611,10 +658,8 @@
       if (pager) anchor.href = urlFor({ ...listState, species: items[(position + delta + items.length) % items.length].id });
     }
     const back = get("fgBack");
-    const context = listContext(state);
-    const fallback = selected.range === "further" ? { range: "further" } : { group: selected.group };
-    back.href = urlFor(context.length ? listState : fallback);
-    back.textContent = "All " + (context.length ? context.join(" · ") : selected.range === "further" ? "further afield" : (groups.get(selected.group)?.name || "species")).toLowerCase();
+    back.href = urlFor({ ...listState, view: "grid" });
+    back.textContent = "See all " + listContext(ctx).join(" · ").toLowerCase() + " in a grid";
     document.title = selected.commonName + " — Field guide — Hooke Farm Wilding";
     get("fgAnnounce").textContent = selected.commonName;
   }
@@ -623,25 +668,25 @@
   function render() {
     const search = get("fgSearch");
     if (document.activeElement !== search) search.value = state.q;
-    selected = state.species ? byId.get(state.species) : null;
-    const isList = !selected && Boolean(state.group || state.place || state.month || state.range || state.q);
-    const isHome = !selected && !isList;
-    const context = listContext(state);
-    let items = context.length ? listFor(state) : selected ? (selected.range === "further" ? further : local.filter((item) => item.group === selected.group)) : [];
-    if (selected && !items.includes(selected)) items = [selected];
-    renderCrumbs(items);
+    if (state.species && !byId.has(state.species)) state.species = null;
+    const ctx = contextOf(state);
+    const isHome = !listContext(ctx).length;
+    const grid = !isHome && state.view === "grid" && !state.species;
+    const items = isHome ? [] : listFor(ctx);
+    selected = isHome || grid ? null : (state.species ? byId.get(state.species) : items[0]) || null;
+    const recordItems = selected && !items.includes(selected) ? [selected] : items;
+    renderCrumbs(recordItems);
     get("fgHome").hidden = !isHome;
-    get("fgList").hidden = !isList;
+    get("fgList").hidden = isHome;
     get("fgRecord").hidden = !selected;
     if (isHome) {
       renderHome();
       document.title = "Field guide — Hooke Farm Wilding Portal";
+    } else {
+      renderList(ctx, items, grid);
+      if (!selected) document.title = (listContext(ctx).join(" · ") || "Field guide") + " — Field guide — Hooke Farm Wilding";
     }
-    if (isList) {
-      renderList();
-      document.title = (listContext(state).join(" · ") || "Field guide") + " — Field guide — Hooke Farm Wilding";
-    }
-    if (selected) renderRecord(items);
+    if (selected) renderRecord(recordItems, ctx);
     else { audio.pause(); setPlaying(false); }
   }
 
@@ -659,7 +704,6 @@
     go(q ? { q } : {}, { replace: true });
   });
 
-  if (state.species && !byId.has(state.species)) state.species = null;
   history.replaceState({ fieldGuide: true }, "", location.href);
   render();
 })();

@@ -231,11 +231,27 @@ html:has(.guide-lens[open]) { overflow: hidden; }
 
 .guide-list-head { padding-top: clamp(1.4rem, 3vw, 2.4rem); }
 .guide-list-head .guide-category { margin-bottom: .3rem; }
-.guide-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 1rem; }
-.guide-chip { display: inline-flex; align-items: center; min-height: 36px; padding: .3rem .85rem; border: 1px solid var(--guide-line); border-radius: 2rem; font-size: .83rem; text-decoration: none; }
-.guide-chip:hover { border-color: #5e735a; }
-.guide-chip[aria-current=true] { background: var(--guide-sage); border-color: #42614c; }
-.dorset-guide .guide-count { margin: 0 0 .9rem; }
+.guide-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .9rem 0 1rem; }
+.guide-filter-bar { display: flex; flex-wrap: wrap; gap: .45rem; }
+.guide-select { position: relative; display: block; }
+.guide-select[hidden] { display: none; }
+.guide-select::after { content: ""; position: absolute; right: .8rem; top: 50%; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; color: var(--guide-muted); }
+.dorset-guide .guide-select select {
+  appearance: none; -webkit-appearance: none; font: inherit; font-size: .85rem; color: inherit; background: transparent;
+  border: 1px solid var(--guide-line); border-radius: 4px; min-height: 38px; padding: .35rem 2.1rem .35rem .75rem; cursor: pointer;
+}
+.guide-select select:hover { border-color: #5e735a; }
+.guide-select select:focus-visible { outline: 2px solid #466951; outline-offset: 2px; }
+.dorset-guide .guide-count { margin: 0; }
+.guide-view-toggle { display: inline-flex; margin-left: auto; border: 1px solid var(--guide-line); border-radius: 4px; overflow: hidden; }
+.dorset-guide .guide-view-toggle a { display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; padding: .3rem .8rem; font-size: .84rem; text-decoration: none; color: var(--guide-muted); }
+.dorset-guide .guide-view-toggle a + a { border-left: 1px solid var(--guide-line); }
+.dorset-guide .guide-view-toggle a[aria-current=true] { background: var(--guide-sage); color: var(--ink, #203e31); }
+.guide-browser[hidden], .guide-grid[hidden] { display: none; }
+#fgList .guide-browser { margin-bottom: 1.6rem; }
+.dorset-guide a.guide-choice { text-decoration: none; color: inherit; }
+.dorset-guide .guide-choice[aria-current=true] { background: var(--guide-sage); border-color: #42614c; }
+.dorset-guide a.guide-arrow[aria-disabled] { opacity: .45; pointer-events: none; }
 
 /* ---------- Species record additions ---------- */
 #fgRecord { margin-top: .4rem; }
@@ -288,5 +304,9 @@ html:has(.guide-lens[open]) { overflow: hidden; }
   .guide-card__name { font-size: 1.15rem; }
   .guide-strip { grid-auto-columns: 140px; }
   .guide-tile__art { height: 120px; }
+  .guide-filter-bar { width: 100%; }
+  .guide-filter-bar .guide-select { flex: 1 1 0; min-width: 0; }
+  .dorset-guide .guide-select select { width: 100%; padding-right: 1.8rem; text-overflow: ellipsis; }
+  .guide-view-toggle { margin-left: auto; }
 }
 .guide-tile__art img:nth-child(2):last-child { grid-row: 1 / 3; }
