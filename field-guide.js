@@ -84,7 +84,7 @@
       month: month === "now" ? thisMonth : Number(month) || null,
       range: params.get("range"),
       q: params.get("q") || "",
-      view: params.get("view") === "grid" ? "grid" : null,
+      view: params.get("view") === "spotlight" ? "spotlight" : null,
     };
   }
   let state = readState();
@@ -343,7 +343,7 @@
     get(id).addEventListener("change", (event) => {
       const value = event.target.value;
       const ctx = contextOf(state);
-      go({ ...ctx, [key]: key === "month" ? Number(value) || null : value || null, monthIsNow: key === "month" && Number(value) === thisMonth, view: state.view, species: null }, { focus: false });
+      go({ ...ctx, [key]: key === "month" ? Number(value) || null : value || null, monthIsNow: key === "month" && Number(value) === thisMonth, view: state.species || state.view ? "spotlight" : null, species: null }, { focus: false });
     });
   }
 
@@ -368,8 +368,8 @@
 
     const spotlight = get("fgViewSpotlight");
     const gridLink = get("fgViewGrid");
-    spotlight.href = urlFor({ ...ctx, monthIsNow: ctx.month === thisMonth, species: selected && grid ? null : state.species });
-    gridLink.href = urlFor({ ...ctx, monthIsNow: ctx.month === thisMonth, view: "grid" });
+    spotlight.href = urlFor({ ...ctx, monthIsNow: ctx.month === thisMonth, view: state.species ? null : "spotlight", species: state.species });
+    gridLink.href = urlFor({ ...ctx, monthIsNow: ctx.month === thisMonth });
     spotlight.setAttribute("aria-current", grid ? "false" : "true");
     gridLink.setAttribute("aria-current", grid ? "true" : "false");
 
@@ -658,7 +658,7 @@
       if (pager) anchor.href = urlFor({ ...listState, species: items[(position + delta + items.length) % items.length].id });
     }
     const back = get("fgBack");
-    back.href = urlFor({ ...listState, view: "grid" });
+    back.href = urlFor(listState);
     back.textContent = "See all " + listContext(ctx).join(" · ").toLowerCase() + " in a grid";
     document.title = selected.commonName + " — Field guide — Hooke Farm Wilding";
     get("fgAnnounce").textContent = selected.commonName;
@@ -671,7 +671,7 @@
     if (state.species && !byId.has(state.species)) state.species = null;
     const ctx = contextOf(state);
     const isHome = !listContext(ctx).length;
-    const grid = !isHome && state.view === "grid" && !state.species;
+    const grid = !isHome && state.view !== "spotlight" && !state.species;
     const items = isHome ? [] : listFor(ctx);
     selected = isHome || grid ? null : (state.species ? byId.get(state.species) : items[0]) || null;
     const recordItems = selected && !items.includes(selected) ? [selected] : items;
