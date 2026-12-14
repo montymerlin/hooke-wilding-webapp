@@ -1529,7 +1529,9 @@ code{ overflow-wrap: anywhere; word-break: break-word; }
   .about-lead img { aspect-ratio: 1.55; }
   .content-featured--wide .card__img { height: auto; min-height: 0; }
   .farm-footer__inner { align-items: start; flex-direction: column; }
-  .farm-footer nav { row-gap: 10px; }
+  .farm-footer nav { row-gap: 0; }
+  /* Taller tap areas for the footer links on phones (about 40px). */
+  .farm-footer nav a, .farm-footer__contact { display: inline-block; padding-block: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
