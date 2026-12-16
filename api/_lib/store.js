@@ -5,7 +5,7 @@
 //   guestbook/entries/<id>.json   one file per post, with its status
 //   guestbook/approved.json       the public list, newest first
 //   guestbook/photos/<id>-<n>-<random>.jpg
-import { put, get, del } from "@vercel/blob";
+import { put, head, del, BlobNotFoundError } from "@vercel/blob";
 
 export const APPROVED_PATH = "guestbook/approved.json";
 export const entryPath = (id) => `guestbook/entries/${id}.json`;
@@ -13,11 +13,26 @@ export const entryPath = (id) => `guestbook/entries/${id}.json`;
 const blobStore = {
   configured: () => Boolean(process.env.BLOB_READ_WRITE_TOKEN),
 
+  // Reads a JSON file and the ETag that a conditional put() will compare
+  // against. The ETag must come from the Blob API (head), not from the public
+  // CDN: the CDN serves a cached copy for a while after each write, so its
+  // ETag goes stale and every conditional write fails with "ETag mismatch".
+  // The body is fetched with the ETag in the query string so it can't come
+  // from an older cached copy either.
   async readJson(pathname) {
-    const res = await get(pathname, { access: "public", useCache: false });
-    if (!res || res.statusCode !== 200) return null;
-    const text = await new Response(res.stream).text();
-    return { data: JSON.parse(text), etag: res.blob.etag };
+    let meta;
+    try {
+      meta = await head(pathname);
+    } catch (err) {
+      if (err instanceof BlobNotFoundError) return null;
+      throw err;
+    }
+    const url = new URL(meta.url);
+    url.searchParams.set("v", meta.etag);
+    const res = await fetch(url, { cache: "no-store" });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`Couldn't read ${pathname}: ${res.status}`);
+    return { data: await res.json(), etag: meta.etag };
   },
 
   async writeJson(pathname, data, { ifMatch } = {}) {

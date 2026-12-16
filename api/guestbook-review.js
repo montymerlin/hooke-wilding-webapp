@@ -2,7 +2,7 @@
 // GET  shows the note with Approve / Decline (or Remove, once it is live).
 // POST carries out the choice. Opening the link changes nothing, so email
 // link scanners can't approve anything by visiting it.
-import { store, entryPath, updateApproved } from "./_lib/store.js";
+import { store, entryPath, readApproved, updateApproved } from "./_lib/store.js";
 import { SPOTS, escapeHtml, isId, publicEntry, verify } from "./_lib/guestbook.js";
 
 export async function GET(request) {
@@ -11,7 +11,12 @@ export async function GET(request) {
   const sig = url.searchParams.get("sig");
   const found = await load(id, sig);
   if (found.error) return page(found.error.title, `<p>${found.error.body}</p>`, found.error.status);
-  return page("Review a guestbook note", reviewBody(found.entry, sig));
+  let listed = true;
+  if (found.entry.status === "approved") {
+    const { data } = await readApproved().catch(() => ({ data: { entries: [] } }));
+    listed = (data.entries || []).some((e) => e.id === found.entry.id);
+  }
+  return page("Review a guestbook note", reviewBody(found.entry, sig, listed));
 }
 
 export async function POST(request) {
@@ -30,11 +35,14 @@ export async function POST(request) {
   const now = new Date().toISOString();
 
   try {
-    if (action === "approve" && entry.status !== "approved") {
+    if (action === "approve" && (entry.status === "pending" || entry.status === "approved")) {
+      // Publish to the public list first, then mark the note approved, so a
+      // failure part-way never leaves a note marked live that isn't on the site.
+      // Approving again is safe: it just puts the note back on the list.
       entry.status = "approved";
-      entry.approvedAt = now;
-      await store().writeJson(entryPath(id), entry);
+      entry.approvedAt = entry.approvedAt || now;
       await updateApproved((list) => [publicEntry(entry), ...list.filter((e) => e.id !== id)]);
+      await store().writeJson(entryPath(id), entry);
       return page("Approved", `<p class="lead">Thank you. ${escapeHtml(entry.name)}'s note is now on the guestbook.</p><p>It can take a minute to show up. <a href="/guestbook.html#note-${id}">See it on the site</a>.</p>${undo(id, sig)}`);
     }
     if (action === "decline" || action === "remove") {
@@ -69,9 +77,9 @@ function undo(id, sig) {
   return `<form method="post" class="actions actions--quiet"><input type="hidden" name="id" value="${escapeHtml(id)}"><input type="hidden" name="sig" value="${escapeHtml(sig)}"><button name="action" value="remove" class="btn btn--ghost">Changed your mind? Take it down</button></form>`;
 }
 
-function reviewBody(entry, sig) {
+function reviewBody(entry, sig, listed = true) {
   const where = [SPOTS[entry.spot], entry.season && `${entry.season}${entry.year ? " " + entry.year : ""}`].filter(Boolean).join(" · ");
-  const status = {
+  let status = {
     pending: "Waiting for approval. Nobody else can see this yet.",
     approved: "This note is live on the guestbook.",
     declined: "This note was declined.",
@@ -81,6 +89,9 @@ function reviewBody(entry, sig) {
   let actions = "";
   if (entry.status === "pending") {
     actions = `<form method="post" class="actions">${hidden}<button name="action" value="approve" class="btn btn--go">Approve and publish</button><button name="action" value="decline" class="btn btn--ghost">Decline</button></form>`;
+  } else if (entry.status === "approved" && !listed) {
+    status = "This note was approved but isn't showing on the guestbook yet. Publish it again to put it up.";
+    actions = `<form method="post" class="actions">${hidden}<button name="action" value="approve" class="btn btn--go">Publish it again</button><button name="action" value="remove" class="btn btn--ghost">Take it down</button></form>`;
   } else if (entry.status === "approved") {
     actions = `<form method="post" class="actions">${hidden}<button name="action" value="remove" class="btn btn--ghost">Take it down</button></form>`;
   }
