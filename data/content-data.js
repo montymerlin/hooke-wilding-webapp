@@ -21,6 +21,93 @@ window.__HOOKE_CONTENT__ = {
     talks: ["hooke-X3m18jbvRv0", "ww-7NclmBEJoOk"],
     articles: ["blog-leave-your-leaves-oct25", "blog-no-more-ww-jun25"],
   },
+  // Films and books from beyond the farm, shown under "Beyond the farm gate".
+  // `note` is Julia's own words, quoted from `noteSource`. Leave both out if she hasn't written about it.
+  inspiration: {
+    watch: [
+      {
+        title: "Wilding",
+        credit: "Directed by David Allen · 2023",
+        summary: "Isabella Tree and Charlie Burrell stop farming their worn-out Sussex estate and let grazing animals reshape it. The film of the book.",
+        note: "Some of the filming was a rival to Attenborough!",
+        noteSource: "https://juliahailes.com/isabella-trees-wilding-film-is-spectacular-oct23/",
+        url: "https://player.bfi.org.uk/subscription/film/watch-wilding-2023-online",
+      },
+      {
+        title: "Derek vs Derek",
+        credit: "Directed by James Dawson · 2026",
+        summary: "Two neighbours in Devon share a first name and disagree about almost everything else. Derek Banbury runs an intensive dairy farm. Derek Gow is turning his land over to wildlife.",
+        url: "https://www.derekvsderek.com/watchathome",
+      },
+      {
+        title: "Isabella Tree in conversation",
+        action: "Watch the talk",
+        credit: "With Julia Hailes · Bridport Literary Festival, 2023",
+        summary: "Julia and Isabella talk about Knepp, beavers, food production and wilding on a small scale, in front of a full house at the Electric Palace.",
+        url: "https://juliahailes.com/in-conversation-with-isabella-tree-nov23/",
+      },
+      {
+        title: "Microcosmos",
+        credit: "Directed by Claude Nuridsany and Marie Pérennou · 1996",
+        summary: "Life in a French meadow and its ponds, filmed at the height of a beetle.",
+        url: "https://www.bfi.org.uk/film/1ab9820c-ee67-5d77-8ac6-d1b5c09f218b/microcosmos",
+      },
+      {
+        title: "Kiss the Ground",
+        credit: "Directed by Josh and Rebecca Tickell · 2020",
+        summary: "Farmers and scientists make the case for looking after soil, and for what healthy soil could do for the climate.",
+        url: "https://kissthegroundmovie.com/",
+      },
+      {
+        title: "The Biggest Little Farm",
+        credit: "Directed by John Chester · 2018",
+        summary: "A couple leave Los Angeles for a dried-out farm and spend years coaxing it back to life, setbacks included.",
+        url: "https://www.justwatch.com/uk/movie/the-biggest-little-farm",
+      },
+    ],
+    read: [
+      {
+        title: "Wilding",
+        credit: "Isabella Tree · 2018",
+        summary: "How Knepp went from struggling farmland to a home for nightingales, turtle doves and purple emperor butterflies.",
+        url: "https://www.panmacmillan.com/authors/isabella-tree/wilding/9781509805105",
+      },
+      {
+        title: "The Book of Wilding",
+        credit: "Isabella Tree and Charlie Burrell · 2023",
+        summary: "The practical companion, with advice for a whole estate or a back garden.",
+        note: "It’s a wonderful manual on how to rewild and why it makes sense in so many ways.",
+        noteSource: "https://juliahailes.com/isabella-trees-wilding-film-is-spectacular-oct23/",
+        url: "https://www.isabellatree.com/books",
+      },
+      {
+        title: "Silent Earth",
+        credit: "Dave Goulson · 2021",
+        summary: "Why insects are disappearing, why that matters to everything else, and what each of us can do.",
+        note: "It’s a revelation about the plight of insects.",
+        noteSource: "./index.html?feature=insect-homes",
+        url: "https://www.penguin.co.uk/books/443405/silent-earth-by-goulson-dave/9781529114423",
+      },
+      {
+        title: "Birds, Beasts and Bedlam",
+        credit: "Derek Gow · 2022",
+        summary: "One of the two Dereks on turning his Devon farm into an ark for water voles, wildcats, white storks and beavers.",
+        url: "https://chelseagreen.com/product/birds-beasts-and-bedlam",
+      },
+      {
+        title: "Entangled Life",
+        credit: "Merlin Sheldrake · 2020",
+        summary: "The strange lives of fungi, and how much of the living world depends on them.",
+        url: "https://www.penguin.co.uk/books/437330/entangled-life-by-merlin-sheldrake/9781784708276",
+      },
+      {
+        title: "Braiding Sweetgrass",
+        credit: "Robin Wall Kimmerer · 2013",
+        summary: "A botanist and member of the Citizen Potawatomi Nation on what plants can teach us about giving back.",
+        url: "https://www.penguin.co.uk/books/316088/braiding-sweetgrass-by-kimmerer-robin-wall/9780141991955",
+      },
+    ],
+  },
   items: [
     // Wilding Weekend (videos)
     {
