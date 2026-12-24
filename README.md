@@ -48,6 +48,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - Each project has its own scrolling story in `projects/`: `lost-species.html`, `butterflies.html`, `valley-map.html`, `wilding-agent.html`, `heard-a-birdy.html` and `tv-app.html`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
+- **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
 
 The five public pages share a continuous flowering meadow footer photographed at Hooke. The planting rises once as it comes into view, with a comma butterfly and bumblebee in front. Visitors come from Hooke Farm photographs in `assets/hookewildingmisc/`, `assets/features/wildflower-meadow/` and `assets/features/toad-pond/`. The cutout details are served locally from `assets/wildlife/` and `assets/arrival/`. Tapping a visitor or activating it with the keyboard reveals its name. Reduced motion keeps the animals still.
@@ -103,6 +104,18 @@ Feature fields used by the UI include:
   - `birdsong.js` (generated) holds the Heard a Bird paintings, song clips and facts.
   - `by-feature.js` (generated) lists species per wilding feature for the Explore map.
 - **Images and sounds**: `assets/field-guide/` — `hooke/` (farm photos), `photos/` (Commons), `paintings/` and `sounds/` (Heard a Bird). The UI falls back to `assets/field-guide/placeholder.svg` if an image fails to load.
+
+### Nature news
+
+Stories live in `data/nature-news.js`, newest first; the comment at the top explains each field. An AI assistant can gather them, but a person approves every batch by merging its pull request, and the page tells readers so.
+
+- **What belongs:** rivers, wildlife, farming and council decisions that affect land around Hooke or across Dorset. National news counts when it changes something here. Add up to five stories a week, and none in a quiet week.
+- **Sources:** open the page you link to and check every fact against it. Prefer whoever made the decision, then a local news report. An AI-written summary is a lead, never a source.
+- **Tone:** facts in our own words, with no opinion and no call to action. Where people disagree, say what each side says.
+- **Leave out:** private individuals, named farms and households, single planning applications, prosecutions and allegations, party politics, and anything behind a paywall. Don't copy photographs or passages.
+- **Corrections:** fix the entry and say what changed in the pull request.
+
+After editing, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `content.html`, so returning visitors get the new list.
 
 ## Guestbook
 
