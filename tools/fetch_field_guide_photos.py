@@ -11,13 +11,15 @@ This script fetches each file's licence and author from the Commons API, saves a
 resized copy to assets/field-guide/photos/<species-id>-<n>.webp and writes
 data/field-guide/photos.js. Files already downloaded are kept.
 
-Usage:  python3 tools/fetch_field_guide_photos.py
+Usage:  python3 tools/fetch_field_guide_photos.py [species-id ...]
+Name species to fetch only those and leave every other entry in photos.js as it is.
 Needs network access to commons.wikimedia.org, upload.wikimedia.org and thumb.wikimedia.org,
 and Pillow (pip install pillow).
 """
 import io
 import json
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -63,9 +65,21 @@ def main():
     picks = json.loads((ROOT / "tools/field_guide_photos.json").read_text())
     out_dir = ROOT / "assets/field-guide/photos"
     out_dir.mkdir(parents=True, exist_ok=True)
+    only = sys.argv[1:]
+    unknown = [species_id for species_id in only if species_id not in picks]
+    if unknown:
+        sys.exit("Not in tools/field_guide_photos.json: " + ", ".join(unknown))
     result = {}
-    for species_id, chosen in picks.items():
-        info = image_info([item["title"] for item in chosen])
+    if only:
+        existing = (ROOT / "data/field-guide/photos.js").read_text()
+        result = json.loads(existing[existing.index("= {") + 2:].rstrip().rstrip(";"))
+    wanted = {species_id: chosen for species_id, chosen in picks.items() if not only or species_id in only}
+    # Ask about 25 files at a time: Commons limits how often we can call.
+    titles = [item["title"] for chosen in wanted.values() for item in chosen]
+    info = {}
+    for start in range(0, len(titles), 25):
+        info.update(image_info(titles[start:start + 25]))
+    for species_id, chosen in wanted.items():
         photos = []
         for n, item in enumerate(chosen, 1):
             meta = info.get(item["title"])

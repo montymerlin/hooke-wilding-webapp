@@ -218,14 +218,30 @@ window.__FIELD_GUIDE__.species.push(...[
    "Spring": "First broods on warm slopes",
    "Summer": "Peak vivid blue males",
    "Autumn": "Late broods in good years",
-   "Winter": "Overwinters as larva/egg"
+   "Winter": "Overwinters as a caterpillar"
   },
   "notes": "A jewel of chalk downland—often on short turf with the right foodplants.",
   "watchFor": [
    "sunny chalk banks",
    "short flower-rich turf"
   ],
+  "trend": {
+   "direction": "none",
+   "change": 57,
+   "since": 1979,
+   "area": "England"
+  },
   "sources": [
+   {
+    "title": "Dorset Butterflies: Adonis blue",
+    "url": "https://www.dorsetbutterflies.com/species/adonis-blue",
+    "note": "Life cycle and where it lives in Dorset."
+   },
+   {
+    "title": "UK Butterfly Monitoring Scheme: England trends to 2025",
+    "url": "https://ukbms.org/sites/default/files/downloads/Country-level%20Summary%20Tables%202025.pdf",
+    "note": "Long-term and ten-year changes in numbers."
+   },
    {
     "title": "Butterfly Conservation: Adonis blue",
     "url": "https://butterfly-conservation.org/butterflies/adonis-blue",
@@ -253,7 +269,8 @@ window.__FIELD_GUIDE__.species.push(...[
     ]
    }
   ],
-  "group": "insects",
+  "group": "butterflies-moths",
+  "kind": "butterfly",
   "range": "further",
   "months": "5-9",
   "best": "5-6,8-9",
@@ -264,17 +281,33 @@ window.__FIELD_GUIDE__.species.push(...[
   "commonName": "Chalkhill blue",
   "scientificName": "Polyommatus coridon",
   "seasonality": {
-   "Spring": "Larval stage",
+   "Spring": "Caterpillars hatch",
    "Summer": "Big colonies in midsummer",
-   "Autumn": "Adults fade; larval stage resumes",
-   "Winter": "Overwinters as larva"
+   "Autumn": "Adults fade, leaving eggs behind",
+   "Winter": "Overwinters as an egg"
   },
   "notes": "Often abundant on chalk slopes—look for clouds of pale blues.",
   "watchFor": [
    "warm chalk slopes",
    "flower heads in July/August"
   ],
+  "trend": {
+   "direction": "none",
+   "change": -18,
+   "since": 1976,
+   "area": "England"
+  },
   "sources": [
+   {
+    "title": "Dorset Butterflies: Chalkhill blue",
+    "url": "https://www.dorsetbutterflies.com/species/chalkhill-blue",
+    "note": "Life cycle and where it lives in Dorset."
+   },
+   {
+    "title": "UK Butterfly Monitoring Scheme: England trends to 2025",
+    "url": "https://ukbms.org/sites/default/files/downloads/Country-level%20Summary%20Tables%202025.pdf",
+    "note": "Long-term and ten-year changes in numbers."
+   },
    {
     "title": "Butterfly Conservation: Chalkhill blue",
     "url": "https://butterfly-conservation.org/butterflies/chalkhill-blue",
@@ -302,7 +335,8 @@ window.__FIELD_GUIDE__.species.push(...[
     ]
    }
   ],
-  "group": "insects",
+  "group": "butterflies-moths",
+  "kind": "butterfly",
   "range": "further",
   "months": "7-8",
   "best": "7-8",

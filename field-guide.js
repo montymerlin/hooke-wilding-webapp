@@ -63,14 +63,34 @@
     return { ...item, photos, sound: song.sound, fact: song.fact, monthSet: months, bestSet: best };
   }).sort((a, b) => a.commonName.localeCompare(b.commonName, "en"));
   const byId = new Map(species.map((item) => [item.id, item]));
-  const local = species.filter((item) => item.range !== "further");
-  const further = species.filter((item) => item.range === "further");
+  // Collections of species that don't live at Hooke. Everything else is local.
+  const collections = {
+    further: {
+      title: "Further afield in Dorset",
+      kicker: "Beyond the farm",
+      blurb: "Heathland, chalk-down and coastal species from elsewhere in the county.",
+      note: "Dorset is home to heathland, chalk-down and coastal species that don't live at Hooke. These are some of the county's specialities.",
+      whereLabel: "Where in Dorset",
+    },
+    lost: {
+      title: "Lost and returning",
+      kicker: "Then, now and next",
+      blurb: "Animals and trees that Dorset has lost, is close to losing, or is getting back.",
+      note: "Most of these once belonged to this part of the country. Some have gone, some are hanging on, and some are finding their way back. Each page asks what it would take to see them at Hooke.",
+      whereLabel: "Where in Dorset today",
+    },
+  };
+  const STATUSES = { gone: "Gone", "hanging-on": "Hanging on", returning: "Returning", debated: "Up for debate" };
+  const local = species.filter((item) => !collections[item.range]);
+  for (const [range, collection] of Object.entries(collections)) collection.species = species.filter((item) => item.range === range);
   const thisMonth = new Date().getMonth() + 1;
 
   const coverOf = (item) => item.photos[0]?.src || placeholder;
+  // So that searching for "moth" doesn't bring up every butterfly in the shared group.
+  const KIND_WORDS = { butterfly: "butterfly butterflies", moth: "moth moths" };
   const searchText = new Map(species.map((item) => [item.id, [
-    item.commonName, item.scientificName, groups.get(item.group)?.name, item.notes, item.identification?.text,
-    ...(item.watchFor || []), ...(item.places || []).map((id) => places.get(id)?.name),
+    item.commonName, item.scientificName, KIND_WORDS[item.kind] || groups.get(item.group)?.name, item.notes, item.identification?.text,
+    ...(item.watchFor || []), ...Object.values(item.returning || {}), STATUSES[item.returning?.status], ...(item.places || []).map((id) => places.get(id)?.name),
   ].join(" ").toLowerCase()]));
 
   // ---------- Routing ----------
@@ -142,7 +162,7 @@
 
   // ---------- Lists ----------
   function listFor(current) {
-    let items = current.range === "further" ? further : current.q ? species : local;
+    let items = collections[current.range]?.species || (current.q ? species : local);
     if (current.group) items = items.filter((item) => item.group === current.group);
     if (current.place) items = items.filter((item) => item.places?.includes(current.place));
     if (current.month) items = items.filter((item) => item.bestSet.has(current.month));
@@ -155,7 +175,7 @@
 
   function listContext(current) {
     const parts = [];
-    if (current.range === "further") parts.push("Further afield in Dorset");
+    if (collections[current.range]) parts.push(collections[current.range].title);
     if (current.group) parts.push(groups.get(current.group)?.name);
     if (current.place) parts.push(places.get(current.place)?.name);
     if (current.month) parts.push("Best in " + MONTHS[current.month - 1]);
@@ -163,12 +183,16 @@
     return parts.filter(Boolean);
   }
 
+  const statusTag = (item) => make("span", { className: "guide-tag guide-tag--" + item.returning.status, text: STATUSES[item.returning.status] });
+
   function card(item, context) {
     const image = make("img", { src: coverOf(item), alt: "", loading: "lazy", decoding: "async" });
     image.onerror = () => { image.onerror = null; image.src = placeholder; };
     const tags = [];
     if (item.recorded) tags.push(make("span", { className: "guide-tag guide-tag--recorded", text: "Recorded at Hooke" }));
+    if (item.returning) tags.push(statusTag(item));
     if (item.range === "further") tags.push(make("span", { className: "guide-tag", text: "Further afield" }));
+    if (item.kind === "moth") tags.push(make("span", { className: "guide-tag", text: "Moth" }));
     if (item.sound) tags.push(make("span", { className: "guide-tag", text: "Song" }));
     return make("a", { className: "guide-card", href: urlFor({ ...context, species: item.id }) },
       make("span", { className: "guide-card__image" }, image),
@@ -303,8 +327,9 @@
       const items = local.filter((item) => item.group === group.id);
       return tile(urlFor({ group: group.id }), group.name, group.blurb, items.length, pickImages(items));
     });
-    tiles.push(tile(urlFor({ range: "further" }), "Further afield in Dorset",
-      "Heathland, chalk-down and coastal species from elsewhere in the county.", further.length, pickImages(further)));
+    for (const [range, collection] of Object.entries(collections)) {
+      tiles.push(tile(urlFor({ range }), collection.title, collection.blurb, collection.species.length, pickImages(collection.species)));
+    }
     get("fgGroupTiles").replaceChildren(...tiles);
 
     get("fgPlaceTiles").replaceChildren(...data.places.map((place) => {
@@ -320,7 +345,7 @@
     if (listContext(own).length) return own;
     const item = current.species && byId.get(current.species);
     if (!item) return own;
-    return item.range === "further" ? { ...own, range: "further" } : { ...own, group: item.group };
+    return collections[item.range] ? { ...own, range: item.range } : { ...own, group: item.group };
   }
 
   function fillSelect(select, allLabel, options, current, key, ctx) {
@@ -332,11 +357,10 @@
   }
 
   function renderFilters(ctx) {
-    const further = ctx.range === "further";
     fillSelect(get("fgFilterGroup"), "All groups", data.groups.map((group) => [group.id, group.name]), ctx.group, "group", ctx);
     fillSelect(get("fgFilterPlace"), "Anywhere", data.places.map((place) => [place.id, place.name]), ctx.place, "place", ctx);
     fillSelect(get("fgFilterMonth"), "Any month", MONTHS.map((name, index) => [index + 1, index + 1 === thisMonth ? name + " (now)" : name]), ctx.month, "month", ctx);
-    get("fgFilterPlace").parentElement.hidden = further;
+    get("fgFilterPlace").parentElement.hidden = Boolean(collections[ctx.range]);
   }
 
   for (const [id, key] of [["fgFilterGroup", "group"], ["fgFilterPlace", "place"], ["fgFilterMonth", "month"]]) {
@@ -357,10 +381,10 @@
   function renderList(ctx, items, grid) {
     const group = groups.get(ctx.group);
     const place = places.get(ctx.place);
-    get("fgListKicker").textContent = ctx.range === "further" ? "Beyond the farm" : ctx.q ? "Search" : ctx.group && ctx.place ? "Group and place" : ctx.group ? "Group" : ctx.place ? "Place at Hooke" : "Month";
+    get("fgListKicker").textContent = collections[ctx.range] ? collections[ctx.range].kicker : ctx.q ? "Search" : ctx.group && ctx.place ? "Group and place" : ctx.group ? "Group" : ctx.place ? "Place at Hooke" : "Month";
     get("fgListTitle").textContent = listContext(ctx).join(" · ") || "All species";
-    get("fgListNote").textContent = ctx.range === "further"
-      ? "Dorset is home to heathland, chalk-down and coastal species that don't live at Hooke. These are some of the county's specialities."
+    get("fgListNote").textContent = collections[ctx.range]
+      ? collections[ctx.range].note
       : place?.blurb || group?.blurb || (ctx.month ? "Species at their most noticeable in " + MONTHS[ctx.month - 1] + "." : "");
     renderFilters(ctx);
     get("fgCount").textContent = items.length === 1 ? "1 species" : items.length + " species";
@@ -407,7 +431,8 @@
     if (context.length) trail.push(link(listState, context.join(" · ")));
     else if (state.species) {
       const item = byId.get(state.species);
-      if (item) trail.push(link({ [item.range === "further" ? "range" : "group"]: item.range === "further" ? "further" : item.group }, item.range === "further" ? "Further afield in Dorset" : groups.get(item.group)?.name));
+      const collection = collections[item?.range];
+      if (item) trail.push(link(collection ? { range: item.range } : { group: item.group }, collection ? collection.title : groups.get(item.group)?.name));
     }
     if (state.species && byId.has(state.species)) trail.push(make("span", { "aria-current": "page", text: byId.get(state.species).commonName }));
     else trail[trail.length - 1] = make("span", { "aria-current": "page", text: trail[trail.length - 1].textContent });
@@ -548,8 +573,9 @@
   function renderWhere() {
     const where = get("fgWhere");
     where.replaceChildren();
-    if (selected.range === "further") {
-      get("fgWhereLabel").textContent = "Where in Dorset";
+    const collection = collections[selected.range];
+    if (collection) {
+      get("fgWhereLabel").textContent = collection.whereLabel;
       where.textContent = selected.whereInDorset || "Elsewhere in Dorset";
       return;
     }
@@ -568,7 +594,39 @@
     if (!where.childNodes.length) where.textContent = "Not recorded";
   }
 
+  // National change in numbers, in words. A change the source can't tell from chance is "none".
+  function renderTrend() {
+    const wrap = get("fgTrend");
+    const trend = selected.trend;
+    wrap.hidden = !trend;
+    if (!trend) return;
+    const period = trend.until ? "between " + trend.since + " and " + trend.until : "since " + trend.since;
+    let [label, arrow] = { up: ["Rising", "↗"], down: ["Falling", "↘"], none: ["No clear change", "→"] }[trend.direction];
+    let text = "Numbers in " + trend.area + (trend.direction === "none" ? " go up and down, with no clear change " + period
+      : (trend.until ? (trend.change > 0 ? " rose " : " fell ") : trend.change > 0 ? " are up " : " are down ") + Math.abs(trend.change) + "% " + period);
+    if (trend.until) label = { up: "Rose", down: "Fell", none: label }[trend.direction];
+    if (trend.recent) {
+      if (trend.direction === "down" && trend.recent > 0) [label, arrow] = ["Fell, now rising", "↗"];
+      if (trend.direction === "up" && trend.recent < 0) [label, arrow] = ["Rose, now falling", "↘"];
+      text += Math.sign(trend.recent) === Math.sign(trend.change) ? ", and " : ", but ";
+      text += (trend.recent > 0 ? "up " : "down ") + Math.abs(trend.recent) + "% in the last ten years";
+    }
+    wrap.querySelector("dd").replaceChildren(
+      make("strong", { className: "guide-trend__label is-" + trend.direction }, make("span", { "aria-hidden": "true", text: arrow }), " " + label),
+      make("span", { text: text + "." }));
+  }
+
+  function renderReturning() {
+    const wrap = get("fgReturning");
+    const story = selected.returning;
+    wrap.hidden = !story;
+    if (!story) return;
+    const rows = [["What happened", story.lost], ["Where it is now", story.now], ["What it would take at Hooke", story.needs]];
+    wrap.replaceChildren(...rows.map(([label, text]) => make("div", {}, make("dt", { text: label }), make("dd", { text }))));
+  }
+
   function renderMonths() {
+    get("fgSeason").hidden = !selected.monthSet.size;
     const list = get("fgMonths");
     list.replaceChildren(...MONTHS.map((name, i) => {
       const month = i + 1;
@@ -626,8 +684,11 @@
   function renderRecord(items, ctx) {
     get("fgName").textContent = selected.commonName;
     get("fgLatin").textContent = selected.scientificName || "";
-    get("fgGroup").textContent = selected.range === "further" ? "Further afield in Dorset · " + (groups.get(selected.group)?.name || "") : groups.get(selected.group)?.name || "";
+    get("fgGroup").textContent = [collections[selected.range]?.title, groups.get(selected.group)?.name].filter(Boolean).join(" · ");
     get("fgNotes").textContent = selected.notes || "";
+    const status = get("fgStatus");
+    status.hidden = !selected.returning;
+    if (selected.returning) status.replaceChildren(statusTag(selected));
     const recorded = get("fgRecorded");
     recorded.hidden = !selected.recorded;
     if (selected.recorded) recorded.replaceChildren(make("strong", { text: "Recorded at Hooke" }), " ", selected.recorded.text);
@@ -641,6 +702,8 @@
     const fact = get("fgFact");
     fact.hidden = !selected.fact;
     if (selected.fact) fact.replaceChildren(make("strong", { text: "Did you know? " }), selected.fact.text);
+    renderReturning();
+    renderTrend();
     renderWhere();
     renderMonths();
     renderConfused();

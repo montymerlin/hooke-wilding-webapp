@@ -1160,11 +1160,21 @@ window.__FIELD_GUIDE_PHOTOS__ = {
    "src": "assets/field-guide/photos/elephant-hawk-moth-1.webp",
    "label": "Adult",
    "caption": "",
-   "alt": "",
-   "artist": "Didier Descouens",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADeilephila_elpenor_elpenor_MHNT_CUT_2010_0_229_Vernoux%2C_Ain%2C_France_male_ventral.jpg"
+   "alt": "Elephant Hawkmoth. Deilephila elpenor.",
+   "artist": "gailhampshire from Cradley, Malvern, U.K",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AElephant_Hawkmoth._Deilephila_elpenor._-_Flickr_-_gailhampshire.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/elephant-hawk-moth-2.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Elephant hawk moth, Deilephila elpenor, Location: Germany, Erbach-Ringingen",
+   "artist": "Holger Krisp",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMittlere_Weinschw%C3%A4rmer_Deilephila_elpenor.jpg"
   }
  ],
  "emperor-dragonfly": [
@@ -1639,6 +1649,892 @@ window.__FIELD_GUIDE_PHOTOS__ = {
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACoronellaAustriaca1.jpg"
+  }
+ ],
+ "water-vole": [
+  {
+   "src": "assets/field-guide/photos/water-vole-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A water vole sitting at the edge of the water beside a yellow leaf",
+   "artist": "Sarah",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWater_vole_-_Arvicola_amphibius_2b.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/water-vole-2.webp",
+   "label": "Feeding",
+   "caption": "",
+   "alt": "A water vole among lush green plants at the water's edge",
+   "artist": "Peter Trimming from Croydon, England",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWater_Vole_on_Boot_Hill_%285592665124%29.jpg"
+  }
+ ],
+ "hazel-dormouse": [
+  {
+   "src": "assets/field-guide/photos/hazel-dormouse-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A hazel dormouse climbing a green stem",
+   "artist": "Frank Vassen from Brussels, Belgium",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHazel_dormouse_%28Muscardinus_avellanarius%29%2C_Skole%2C_Lviv_Oblast%2C_Ukraine_%2850540055351%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/hazel-dormouse-2.webp",
+   "label": "Hibernating",
+   "caption": "",
+   "alt": "A hazel dormouse curled up asleep in a woven nest",
+   "artist": "Zoë Helene Kindermann",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADormouse1.jpg"
+  }
+ ],
+ "otter": [
+  {
+   "src": "assets/field-guide/photos/otter-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "An otter with a pale throat, seen from the side",
+   "artist": "Bernard Landgraf",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AFischotter%2C_Lutra_Lutra.JPG"
+  },
+  {
+   "src": "assets/field-guide/photos/otter-2.webp",
+   "label": "Swimming",
+   "caption": "",
+   "alt": "An otter's head above grey water",
+   "artist": "Mike Pennington",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOtter_%28Lutra_lutra%29_at_Toft_pier_-_geograph.org.uk_-_7094503.jpg"
+  }
+ ],
+ "beaver": [
+  {
+   "src": "assets/field-guide/photos/beaver-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A wet, dark-brown beaver walking across dry grass beside a lake",
+   "artist": "Bouke ten Cate",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABeaver_-_Eurasian_beaver_-_Castor_fiber.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/beaver-2.webp",
+   "label": "Gnawed tree",
+   "caption": "A tree gnawed by a beaver",
+   "alt": "A tree trunk gnawed almost through, with wood chips at its foot",
+   "artist": "hedera.baltica from Wrocław, Poland",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABeaver_was_here_%2849603759051%29.jpg"
+  }
+ ],
+ "pine-marten": [
+  {
+   "src": "assets/field-guide/photos/pine-marten-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A pine marten with a creamy-yellow bib standing on a branch",
+   "artist": "caroline legg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APine_Marten_%2848173751702%29.jpg"
+  }
+ ],
+ "wildcat": [
+  {
+   "src": "assets/field-guide/photos/wildcat-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A wildcat sitting on a rock with its thick banded tail curled round",
+   "artist": "Lviatour",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AFelis_silvestris_silvestris_Luc_Viatour.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/wildcat-2.webp",
+   "label": "In woodland",
+   "caption": "",
+   "alt": "A wildcat walking through green undergrowth",
+   "artist": "Michael Gäbler",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADie_Wildkatze_in_der_Wildnis.jpg"
+  }
+ ],
+ "common-crane": [
+  {
+   "src": "assets/field-guide/photos/common-crane-1.webp",
+   "label": "In flight",
+   "caption": "",
+   "alt": "A common crane flying with its neck stretched out",
+   "artist": "Bouke ten Cate",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKraanvogel_-_common_crane_-_Grus_grus_3.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/common-crane-2.webp",
+   "label": "Flock",
+   "caption": "",
+   "alt": "A flock of cranes flying across a blue sky",
+   "artist": "Arturo de Frias Marques",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_Crane%2C_Spain.jpg"
+  }
+ ],
+ "white-stork": [
+  {
+   "src": "assets/field-guide/photos/white-stork-1.webp",
+   "label": "In flight",
+   "caption": "",
+   "alt": "A white stork flying, with black wing tips and a red bill",
+   "artist": "Tim Rademacher",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2025-05-01_115145_Langenhagen_LSG_Ellernbruch_Ciconia_ciconia.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/white-stork-2.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A white stork standing on a post",
+   "artist": "Zeynel Cebeci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACiconia_ciconia_-_White_Stork_04.jpg"
+  }
+ ],
+ "osprey": [
+  {
+   "src": "assets/field-guide/photos/osprey-1.webp",
+   "label": "In flight",
+   "caption": "",
+   "alt": "An osprey in flight seen from below",
+   "artist": "Bengt Nyman from Vaxholm, Sweden",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AA7R07326_%2852054678164%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/osprey-2.webp",
+   "label": "On the nest",
+   "caption": "",
+   "alt": "An osprey standing on its large stick nest in a pine",
+   "artist": "Hugh Venables",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOsprey_%28Pandion_haliaetus%29_on_nest%2C_Loch_of_the_Lowes_-_geograph.org.uk_-_80123.jpg"
+  }
+ ],
+ "nightingale": [
+  {
+   "src": "assets/field-guide/photos/nightingale-1.webp",
+   "label": "Singing",
+   "caption": "",
+   "alt": "A nightingale singing on a bare twig",
+   "artist": "Bernard DUPONT from FRANCE",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_Nightingale_%28Luscinia_megarhynchos%29_%2825936816473%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/nightingale-2.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A nightingale singing from a wire",
+   "artist": "Carlos Delgado",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALuscinia_megarhynchos_-_01.jpg"
+  }
+ ],
+ "chough": [
+  {
+   "src": "assets/field-guide/photos/chough-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A chough with a red bill on a cliff top in Cornwall",
+   "artist": "Echo Severs",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALizard_Chough.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/chough-2.webp",
+   "label": "With young",
+   "caption": "",
+   "alt": "A chough feeding its young on short clifftop grass",
+   "artist": "Joanne Goldby",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APyrrhocorax_pyrrhocorax_fledglings.jpg"
+  }
+ ],
+ "marsh-fritillary": [
+  {
+   "src": "assets/field-guide/photos/marsh-fritillary-1.webp",
+   "label": "Male",
+   "caption": "Marsh fritillary, photographed at Lydlinch in Dorset",
+   "alt": "A marsh fritillary with its wings open on a purple flower",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMarsh_fritillary_%28Euphydryas_aurinia%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/marsh-fritillary-2.webp",
+   "label": "Pair",
+   "caption": "",
+   "alt": "A pair of marsh fritillaries mating on a leaf",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMarsh_fritillaries_%28Euphydryas_aurinia%29_mating.jpg"
+  }
+ ],
+ "pearl-bordered-fritillary": [
+  {
+   "src": "assets/field-guide/photos/pearl-bordered-fritillary-1.webp",
+   "label": "Upper wings",
+   "caption": "",
+   "alt": "A pearl-bordered fritillary with its wings open on dry bracken",
+   "artist": "Janet Graham",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABoloria_auphrosyne%2C_Pearl-bordered_Fritillary%2C_Eyarth_Rocks%2C_North_Wales%2C_May_2012_-_Flickr_-_janetgraham84.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/pearl-bordered-fritillary-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "A pearl-bordered fritillary on a yellow flower, showing its underwings",
+   "artist": "Dylan Findlay",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABoloria_euphrosyne_681100852.jpg"
+  }
+ ],
+ "glow-worm": [
+  {
+   "src": "assets/field-guide/photos/glow-worm-1.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "A female glow-worm on bracken with the tip of her tail glowing green",
+   "artist": "David Evans",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGlow-Worm_-_Lampyris_noctiluca%2C_Wales_%285956914091%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/glow-worm-2.webp",
+   "label": "Glowing",
+   "caption": "",
+   "alt": "A female glow-worm climbing a stem and shining bright green",
+   "artist": "Wofl~commonswiki",
+   "license": "CC BY-SA 2.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALampyris_noctiluca.jpg"
+  }
+ ],
+ "black-poplar": [
+  {
+   "src": "assets/field-guide/photos/black-poplar-1.webp",
+   "label": "Tree",
+   "caption": "",
+   "alt": "A tall black poplar above dense undergrowth",
+   "artist": "Dudley Miles",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABlack_Poplar_in_The_Chase_Nature_Reserve%2C_Barking.JPG"
+  },
+  {
+   "src": "assets/field-guide/photos/black-poplar-2.webp",
+   "label": "Catkin",
+   "caption": "",
+   "alt": "A red male catkin of a black poplar",
+   "artist": "Bob Embleton",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABlack_Poplar_-_Male_Flower_-_geograph.org.uk_-_742986.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/black-poplar-3.webp",
+   "label": "Bark",
+   "caption": "",
+   "alt": "The deeply cracked bark of a black poplar trunk",
+   "artist": "Debbie Turner",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Rough_Bark_of_the_Black_Poplar_Tree_-_geograph.org.uk_-_528027.jpg"
+  }
+ ],
+ "gatekeeper": [
+  {
+   "src": "assets/field-guide/photos/gatekeeper-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "Gatekeeper (Pyronia tithonus) male, Cumnor, Oxfordshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGatekeeper_%28Pyronia_tithonus%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/gatekeeper-2.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "Whixhall Moss, Shropshire. SJ488361",
+   "artist": "gailhampshire",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGatekeeper_female_%2851877201008%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/gatekeeper-3.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Gatekeeper (Pyronia tithonus) underside, Cumnor Hill, Oxford. Also known as Hedge brown. Focus-stacked from 5 images.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGatekeeper_%28Pyronia_tithonus%29_underside.jpg"
+  }
+ ],
+ "green-veined-white": [
+  {
+   "src": "assets/field-guide/photos/green-veined-white-1.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Side view of a Green-veined White (Pieris napi) on Garlic mustard (Alliaria petiolata) in Ahlen, Germany.",
+   "artist": "Quartl",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APieris_napi_qtl1.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/green-veined-white-2.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "Green-veined white (Pieris napi) female, Bükk National Park, Hungary",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGreen-veined_white_%28Pieris_napi%29_female.jpg"
+  }
+ ],
+ "marbled-white": [
+  {
+   "src": "assets/field-guide/photos/marbled-white-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Marbled white (Melanargia galathea) male, Whitecross Green Wood, Buckinghamshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMarbled_white_%28Melanargia_galathea%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/marbled-white-2.webp",
+   "label": "Female, underside",
+   "caption": "",
+   "alt": "Marbled white butterfly (Melanargia galathea) female, Finemere Wood, Buckinghamshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMarbled_white_butterfly_%28Melanargia_galathea%29_female_underside_2.jpg"
+  }
+ ],
+ "small-copper": [
+  {
+   "src": "assets/field-guide/photos/small-copper-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Kleiner Feuerfalter - Lycaena phlaeas, Weibchen. Aufgenommen in Edertal am Wildpark Edersee, Hessen, Deutschland.",
+   "artist": "Andreas Eichler",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2014.09.30.-01-Edertal_am_Wildpark_Edersee--Kleiner_Feuerfalter-Weibchen.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/small-copper-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Small copper (Lycaena phlaeas phlaeas) male, autumn brood, Portugal",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASmall_copper_%28Lycaena_phlaeas_phlaeas%29_male_underside_autumn_brood.jpg"
+  }
+ ],
+ "silver-washed-fritillary": [
+  {
+   "src": "assets/field-guide/photos/silver-washed-fritillary-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "Silver-washed fritillary (Argynnis paphia) male, Wootton Coppice, New Forest",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASilver-washed_fritillary_%28Argynnis_paphia%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/silver-washed-fritillary-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Silver-washed fritillary (Argynnis paphia) male, Bernwood Meadows, Oxfordshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASilver-washed_fritillary_%28Argynnis_paphia%29_male_underside.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/silver-washed-fritillary-3.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "Silver-washed fritillary (Argynnis paphia) female, near Kecskemét, Hungary",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASilver-washed_fritillary_%28Argynnis_paphia%29_female_Hungary.jpg"
+  }
+ ],
+ "dark-green-fritillary": [
+  {
+   "src": "assets/field-guide/photos/dark-green-fritillary-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Dark green fritillary (Argynnis aglaja), Hunneberg, Västra Götaland, Sweden",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADark_green_fritillary_%28Argynnis_aglaja%29_Sweden.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/dark-green-fritillary-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Dark green fritillary (Speyeria aglaja aglaja) underside, on Dianthus, Wengen, Switzerland",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADark_green_fritillary_%28Speyeria_aglaja_aglaja%29_underside_on_Dianthus_Wengen.jpg"
+  }
+ ],
+ "large-white": [
+  {
+   "src": "assets/field-guide/photos/large-white-1.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "A Large White (Pieris brassicae) with spread wings",
+   "artist": "S Sepp",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALarge_white_spread_wings.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/large-white-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Large white (Pieris brassicae) on a brown knapweed (Centaurea jacea) flower near Mitterbach am Erlaufsee, Lower Austria",
+   "artist": "Uoaei1",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APieris_brassicae_auf_Centaurea_jacea_01.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/large-white-3.webp",
+   "label": "Caterpillars",
+   "caption": "",
+   "alt": "Caterpillars of the large cabbage white on a stem of nasturtium. Focus stack from 13 frames.",
+   "artist": "Ermell",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APieris_brassicae_caterpillar-20201107-RM-090913.jpg"
+  }
+ ],
+ "small-white": [
+  {
+   "src": "assets/field-guide/photos/small-white-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "Male small white male butterfly (Pieris rapae) photographed in Oxfordshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASmall_white_male_Pieris_rapae.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/small-white-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "A Small white (Pieris rapae\") feeding on flowers. Espiye - Giresun, Turkey.",
+   "artist": "Zeynel Cebeci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APieris_rapae_-_Small_white_12.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/small-white-3.webp",
+   "label": "Caterpillar",
+   "caption": "",
+   "alt": "Small White Butterfly, caterpillar, Pieris rapae, Family: Pieridae, Location: Germany, Erbach, Ringingen. No geotagging because private gard",
+   "artist": "Holger Krisp",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKleiner_Kohlwei%C3%9Fling_Pieris_rapae.jpg"
+  }
+ ],
+ "brimstone": [
+  {
+   "src": "assets/field-guide/photos/brimstone-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "Common brimstone butterfly (Gonepteryx rhamni) male, Fermyn Woods, Northamptonshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_brimstone_butterfly_%28Gonepteryx_rhamni%29_male_5.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/brimstone-2.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "Common brimstone (Gonepteryx rhamni) female, Hunneberg, Västra Götaland, Sweden",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_brimstone_%28Gonepteryx_rhamni%29_female_underside_Sweden.jpg"
+  }
+ ],
+ "speckled-wood": [
+  {
+   "src": "assets/field-guide/photos/speckled-wood-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Speckled wood butterfly (Pararge aegeria) male, Fermyn Woods, Northamptonshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASpeckled_wood_butterfly_%28Pararge_aegeria_tircis%29_male_2.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/speckled-wood-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Speckled wood (Pararge aegeria) female, WWT London Wetland Centre, Barnes",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASpeckled_wood_%28Pararge_aegeria%29_female_underside_2.jpg"
+  }
+ ],
+ "ringlet": [
+  {
+   "src": "assets/field-guide/photos/ringlet-1.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Ringlet (Aphantopus hyperantus), Bernwood Meadows, Oxfordshire. Taken using in-camera focus-bracketing and 5 images combined using Helicon F",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARinglet_%28Aphantopus_hyperantus%29_underside.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/ringlet-2.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Schornsteinfeger - Aphantopus hyperantus. Aufgenommen am Schwarzbach, Doberschütz, Sachsen, Deutschland.",
+   "artist": "Andreas Eichler",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2014.07.07.-05-Schwarzbach_Doberschuetz--Schornsteinfeger.jpg"
+  }
+ ],
+ "small-skipper": [
+  {
+   "src": "assets/field-guide/photos/small-skipper-1.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "Small skipper (Thymelicus sylvestris) female, Finemere Wood, Buckinghamshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASmall_skipper_%28Thymelicus_sylvestris%29_female.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/small-skipper-2.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "WWT. The Knapp, Alfrick, Worcs. SO748522",
+   "artist": "gailhampshire from Cradley, Malvern, U.K",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThymelicus_sylvestris_male_-_Flickr_-_gailhampshire.jpg"
+  }
+ ],
+ "large-skipper": [
+  {
+   "src": "assets/field-guide/photos/large-skipper-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "Large skipper (Ochlodes sylvanus) male, Piatra Craiului, Romania",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALarge_skipper_%28Ochlodes_sylvanus%29_male_Piatra_Craiului.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/large-skipper-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Large skipper (Ochlodes sylvanus) in the hills near Bled, Slovenia",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALarge_skipper_%28Ochlodes_sylvanus%29_underside_Bled.jpg"
+  }
+ ],
+ "common-blue": [
+  {
+   "src": "assets/field-guide/photos/common-blue-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "Common blue (Polyommatus icarus) male, near Turna Castle, Slovakia",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_blue_%28Polyommatus_icarus%29_male_Turna.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/common-blue-2.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "Common blue butterfly (Polyammatus Icarus) female, Otmoor, Oxfordshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_blue_butterfly_%28Polyommatus_icarus%29_female.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/common-blue-3.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Male common blue, underside. Wingspan 22–36 mm",
+   "artist": "Ivar Leidus",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APolyommatus_icarus_%28male%29_-_Niitv%C3%A4lja.jpg"
+  }
+ ],
+ "holly-blue": [
+  {
+   "src": "assets/field-guide/photos/holly-blue-1.webp",
+   "label": "Male on holly",
+   "caption": "",
+   "alt": "Holly blue (Celastrina argiolus) male, Cumnor Hill, Oxford",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHolly_blue_%28Celastrina_argiolus%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/holly-blue-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Holly blue (Celastrina argiolus) male, Cumnor, Oxfordshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHolly_blue_%28Celastrina_argiolus%29_male_underside_2.jpg"
+  }
+ ],
+ "red-admiral": [
+  {
+   "src": "assets/field-guide/photos/red-admiral-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Admiral - Vanessa atalanta. Aufgenommen in Mannheim, Kirschgartshäuser Schläge am Bruchgraben, Baden-Württemberg, Deutschland.",
+   "artist": "Andreas Eichler",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2014.04.24.-02-Kirschgartshaeuser_Schlaege_Mannheim-Admiral.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/red-admiral-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Red admiral butterfly (Vanessa atalanta), Warren Heath, Hampshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARed_admiral_butterfly_%28Vanessa_atalanta%29_underside_3.jpg"
+  }
+ ],
+ "painted-lady": [
+  {
+   "src": "assets/field-guide/photos/painted-lady-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Painted lady",
+   "artist": "Rhododendrites",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APainted_lady_%2840257%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/painted-lady-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Painted lady (Vanessa cardui), Lough Down, Buckinghamshire",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APainted_lady_%28Vanessa_cardui%29_underside.jpg"
+  }
+ ],
+ "cinnabar": [
+  {
+   "src": "assets/field-guide/photos/cinnabar-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "Lauwersmeergebied, NL",
+   "artist": "Rolf Tuinstra",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A20170522_-_16.13_Sint-Jacobsvlinder_%28Tyria_jacobaeae%29_2.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/cinnabar-2.webp",
+   "label": "Caterpillar on ragwort",
+   "caption": "",
+   "alt": "Caterpillar of a Cinnabar Moth (Tyria jacobaeae) on Ragwort (Jacobaea vulgaris) at a retention basin in Ahlen, Germany.",
+   "artist": "Quartl",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATyria_jacobaeae_qtl1.jpg"
+  }
+ ],
+ "scarlet-tiger": [
+  {
+   "src": "assets/field-guide/photos/scarlet-tiger-1.webp",
+   "label": "Wings closed",
+   "caption": "",
+   "alt": "Malvern Wells, Worcs. SO776426",
+   "artist": "gailhampshire from Cradley, Malvern, U.K",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AScarlet_Tiger_Moth._Callimorpha_dominula_%2848017965396%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/scarlet-tiger-2.webp",
+   "label": "Hindwings showing",
+   "caption": "",
+   "alt": "Scarlet Tiger Moth (Callimorpha dominula)",
+   "artist": "Penny Mayes",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AScarlet_Tiger_Moth_%28Callimorpha_dominula%29_-_geograph.org.uk_-_3569101.jpg"
+  }
+ ],
+ "five-spot-burnet": [
+  {
+   "src": "assets/field-guide/photos/five-spot-burnet-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "France Trip - Las Descargues - 27/06/16 to 01/07/16 - Part One - Macro's Hello all. I recently got back from a really enjoyable 5 nights of ",
+   "artist": "Ben Sale from UK",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AZygaena_trifolii_%2828244632066%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/five-spot-burnet-2.webp",
+   "label": "Wings partly open",
+   "caption": "",
+   "alt": "Six-spot Burnet Moth on Cleeve Hill Six-spot Burnet Moth (Zygaena filipendulae) in a nature reserve on Cleeve Hill.",
+   "artist": "Philip Halling",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AZygaena_trifolii_-_geograph.org.uk_-_1334689.jpg"
+  }
+ ],
+ "burnet-companion": [
+  {
+   "src": "assets/field-guide/photos/burnet-companion-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "Euclidia glyphica, Burnet Companion, Sealand Ranges, North Wales, May 2012",
+   "artist": "Janet Graham",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEuclidia_glyphica%2C_Burnet_Companion%2C_Sealand_Ranges%2C_North_Wales%2C_May_2012_%2821027370979%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/burnet-companion-2.webp",
+   "label": "On a grass stem",
+   "caption": "",
+   "alt": "Euclidia glyphica",
+   "artist": "AfroBrazilian",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEuclidia_glyphica_06.JPG"
+  }
+ ],
+ "humming-bird-hawk-moth": [
+  {
+   "src": "assets/field-guide/photos/humming-bird-hawk-moth-1.webp",
+   "label": "Hovering",
+   "caption": "",
+   "alt": "Hummingbird hawk moth (Macroglossum stellatarum) in flight, Yastrebets, Rila Mountains, Bulgaria",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHummingbird_hawk_moth_%28Macroglossum_stellatarum%29_in_flight.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/humming-bird-hawk-moth-2.webp",
+   "label": "At buddleia",
+   "caption": "",
+   "alt": "Moro sphinx ou Sphinx colibri ou Sphinx du caille-lait (Macroglossum stellatarum), butinant des fleurs de buddleia de David (Buddleja davidi",
+   "artist": "Thomas Bresson",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2015-07-27_20-51-30_Macroglossum-stellatarum.jpg"
+  }
+ ],
+ "silver-y": [
+  {
+   "src": "assets/field-guide/photos/silver-y-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "Please report references to olei@despammed.com.",
+   "artist": "Olei",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAutographa.gamma.6902.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/silver-y-2.webp",
+   "label": "Resting on a leaf",
+   "caption": "",
+   "alt": "Silver Y Autographa gamma in Kirchwerder, Hamburg.",
+   "artist": "Aiwok",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAutographa_gamma_1.JPG"
   }
  ]
 };

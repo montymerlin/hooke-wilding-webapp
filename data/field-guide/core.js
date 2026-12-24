@@ -2,7 +2,7 @@
 // Species are added by the files beside this one (birds.js, mammals.js and so on).
 //
 // Each species can carry:
-//   id, commonName, scientificName, group, range ("hooke" or "further")
+//   id, commonName, scientificName, group, range ("hooke", "further" or "lost")
 //   notes            what it is and where to look at Hooke
 //   identification   { label, text } the key features to recognise it
 //   watchFor         short field cues
@@ -11,6 +11,11 @@
 //   features         ids of wilding features on the Explore map
 //   confusedWith     [{ id, tip }] how to tell it from a similar species in the guide
 //   recorded         { text, url, title } evidence that it has been found at Hooke
+//   returning        { status, lost, now, needs } for the Lost and returning collection; see lost-returning.js
+//   kind             "butterfly" or "moth", in the butterflies and moths group
+//   trend            { direction, change, recent, since, until, area } how its numbers are doing nationally; direction is
+//                    "up", "down" or "none", change and recent (the last ten years) are percentages. Use "up" or "down",
+//                    and give recent, only where the source calls the change statistically significant
 //   photos           photographs; the first leads. More are merged in from photos.js
 //   seasonality, conservation, sources
 window.__FIELD_GUIDE__ = {
@@ -18,7 +23,8 @@ window.__FIELD_GUIDE__ = {
     { id: "birds", name: "Birds", blurb: "Garden, hedge and field birds, from wrens in the dead hedge to buzzards over the valley." },
     { id: "mammals", name: "Mammals", blurb: "Moles, bats and the night-time visitors that leave signs more often than they show themselves." },
     { id: "amphibians-reptiles", name: "Amphibians & reptiles", blurb: "Toads, frogs and newts in the pools, and the slow worms and snakes that bask nearby." },
-    { id: "insects", name: "Insects & pollinators", blurb: "Bees, butterflies, dragonflies and the hoverflies that work the meadow and veg garden." },
+    { id: "butterflies-moths", name: "Butterflies & moths", blurb: "Butterflies of the long grass, hedges and garden, and moths to look for by day or at dusk." },
+    { id: "insects", name: "Insects & pollinators", blurb: "Bees, dragonflies, ladybirds and the hoverflies that work the meadow and veg garden." },
     { id: "plants", name: "Plants & trees", blurb: "Wet-meadow flowers, orchids in the long grass, and the trees along the Sweet Track." },
     { id: "fungi", name: "Fungi & lichens", blurb: "The quiet recyclers on fallen wood, and the lichens that colour the stones." },
   ],

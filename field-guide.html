@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://hooke.farm/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
-    <link rel="stylesheet" href="./field-guide.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./field-guide.css?v=butterflies-1" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
@@ -143,6 +143,7 @@
           <div id="fgGroup" class="guide-category"></div>
           <h2 id="fgName"></h2>
           <p class="guide-latin" id="fgLatin"></p>
+          <p class="guide-status" id="fgStatus" hidden></p>
           <p class="guide-badge" id="fgRecorded" hidden></p>
         </div>
         <div class="guide-observations">
@@ -152,12 +153,14 @@
             <small id="fgSoundCredit"></small>
             <audio id="fgAudio" preload="none"></audio>
           </div>
+          <dl class="guide-returning" id="fgReturning" hidden></dl>
           <dl class="guide-facts">
             <div class="guide-markings" id="fgIdentification" hidden><dt></dt><dd></dd></div>
+            <div class="guide-trend" id="fgTrend" hidden><dt>How it's doing</dt><dd></dd></div>
             <div><dt id="fgWhereLabel">Where at Hooke</dt><dd id="fgWhere"></dd></div>
             <div><dt>Watch for</dt><dd id="fgTraits"></dd></div>
           </dl>
-          <section class="guide-season" aria-labelledby="fgSeasonTitle">
+          <section class="guide-season" id="fgSeason" aria-labelledby="fgSeasonTitle">
             <h3 id="fgSeasonTitle">When to look</h3>
             <ol class="guide-months" id="fgMonths" aria-describedby="fgMonthsKey"></ol>
             <p class="guide-months-key" id="fgMonthsKey"><span class="is-present"></span> Around <span class="is-best"></span> Best time to look</p>
@@ -228,17 +231,19 @@
       </div>
     </footer>
 
-    <script src="./data/field-guide/core.js?v=revamp-1"></script>
+    <script src="./data/field-guide/core.js?v=butterflies-1"></script>
     <script src="./data/field-guide/birds.js?v=revamp-1"></script>
     <script src="./data/field-guide/mammals.js?v=revamp-1"></script>
     <script src="./data/field-guide/amphibians-reptiles.js?v=revamp-1"></script>
-    <script src="./data/field-guide/insects.js?v=revamp-1"></script>
+    <script src="./data/field-guide/butterflies-moths.js?v=1"></script>
+    <script src="./data/field-guide/insects.js?v=butterflies-1"></script>
     <script src="./data/field-guide/plants.js?v=revamp-1"></script>
     <script src="./data/field-guide/fungi.js?v=revamp-1"></script>
-    <script src="./data/field-guide/further-afield.js?v=revamp-1"></script>
+    <script src="./data/field-guide/further-afield.js?v=butterflies-1"></script>
+    <script src="./data/field-guide/lost-returning.js?v=butterflies-1"></script>
     <script src="./data/field-guide/birdsong.js?v=revamp-1"></script>
-    <script src="./data/field-guide/photos.js?v=revamp-1"></script>
-    <script src="./field-guide.js?v=revamp-5"></script>
+    <script src="./data/field-guide/photos.js?v=butterflies-1"></script>
+    <script src="./field-guide.js?v=butterflies-1"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>
