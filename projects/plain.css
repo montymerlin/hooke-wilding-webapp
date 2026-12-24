@@ -16,3 +16,5 @@
 .family__note { display: none; }
 .year__copy { position: static; width: auto; max-width: 620px; padding: 0; }
 .year__month, .year__grid, .year__bar, .beat__strip { display: none; }
+.river__pan { display: none; }
+.river__copy { position: static; width: auto; max-width: 620px; padding: 0; translate: none; }

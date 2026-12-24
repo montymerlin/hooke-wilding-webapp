@@ -30,6 +30,43 @@
 .valley:not(.is-painting) .scene__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ground) 30%, rgb(243 241 226 / 0) 62%); }
 .valley:not(.is-painting) .valley__title, .valley:not(.is-painting) .valley__copy { z-index: 1; }
 
+/* Down the river: the painting slides under the window while one drop runs along its line. */
+.river .scene__stage { background: #a9c07a; }
+.river__pan { position: absolute; left: 0; top: 0; width: var(--wide, 230vw); aspect-ratio: 1.6; transform-origin: 0 0; will-change: transform; }
+.river__pan img, .river__pan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.river__line { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--run, 1)); }
+.river__drop { fill: #2f78a8; stroke: #fff; stroke-width: 2.4; }
+.river__copy { position: absolute; z-index: 2; left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); top: 50%; width: min(33vw, 450px); translate: 0 calc(-120px + var(--bar) / 2); }
+.river__copy li { padding: clamp(24px, 2.6vw, 38px); background: var(--ground); }
+.river__copy h2 { font-size: clamp(36px, 3.4vw, 54px); line-height: .98; letter-spacing: -.022em; }
+.river__copy p { margin-top: 16px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; }
+
+/* On to the sea */
+.sea { padding-block: clamp(100px, 18vh, 200px) clamp(90px, 15vh, 170px); }
+.sea__run { position: relative; display: grid; grid-template-columns: clamp(90px, 22vw, 330px) 1fr; gap: clamp(18px, 4vw, 70px); margin-top: clamp(36px, 7vh, 80px); }
+.sea__water { position: absolute; left: 0; top: 0; width: clamp(90px, 22vw, 330px); height: 100%; clip-path: inset(0 0 calc(100% - var(--down, 1) * 100%) 0); }
+.sea__water path { fill: #6ea6c4; }
+.sea ol { grid-column: 2; display: grid; gap: clamp(34px, 6.4vh, 72px); margin: 0; padding: 0 0 20px; list-style: none; }
+.sea ol h3 { font-size: clamp(32px, 4vw, 62px); line-height: .98; letter-spacing: -.02em; }
+.sea ol p { max-width: 40ch; margin-top: 8px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; }
+.ridge { display: grid; grid-template-columns: 1fr 1fr; gap: 16px clamp(28px, 5vw, 90px); margin-top: clamp(70px, 12vh, 140px); }
+.ridge h3 { font-size: clamp(32px, 3.6vw, 56px); line-height: 1; letter-spacing: -.018em; }
+.ridge > p { max-width: 44ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; }
+.ridge dl { grid-column: 1 / -1; margin: 18px 0 0; border-bottom: 1px solid var(--line); }
+.ridge dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px clamp(28px, 5vw, 90px); padding-block: 18px; border-top: 1px solid var(--line); }
+.ridge dt { font-weight: 600; }
+.ridge dd { margin: 0; line-height: 1.55; }
+
+/* What each layer is worth */
+.made { padding-top: clamp(100px, 18vh, 200px); }
+.made ul { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(36px, 6vh, 70px) clamp(28px, 5vw, 80px); margin: clamp(34px, 6vh, 70px) 0 0; padding: 0; list-style: none; }
+.made__crop { display: block; aspect-ratio: 4 / 3; margin-bottom: 18px; border-radius: 6px; background: url("/assets/projects/valley/valley.webp") var(--x) var(--y) / 420% auto no-repeat; }
+.made__ground { grid-column: 1 / -1; }
+.made__ground img { display: block; width: 100%; height: auto; margin-bottom: 18px; border-radius: 6px; }
+.made h3 { font-size: clamp(30px, 2.9vw, 44px); line-height: 1; letter-spacing: -.015em; }
+.made li p { max-width: 48ch; margin-top: 10px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; }
+.made__close { max-width: 26ch; margin-top: clamp(40px, 8vh, 90px) !important; font: 400 clamp(28px, 3.4vw, 50px)/1.1 var(--display); letter-spacing: -.012em; }
+
 .whole__head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 20px 60px; margin-bottom: clamp(28px, 5vh, 54px); }
 .whole__head p { max-width: 42ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
 .whole figure { margin: 0; }
@@ -56,6 +93,11 @@
   .valley__copy h2 { font-size: 38px; }
   .valley__copy p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
   .valley:not(.is-painting) .scene__stage::after { background: linear-gradient(var(--ground) 40%, rgb(243 241 226 / 0) 62%); }
-  .whole__head, .could li { grid-template-columns: 1fr; }
+  .whole__head, .could li, .ridge, .ridge dl div, .made ul { grid-template-columns: 1fr; }
+  .made__ground img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 20% 50%; }
+  .river__copy { top: calc(var(--bar) + 12px); left: 12px; width: calc(100% - 24px); translate: none; }
+  .river__copy li { padding: 18px; }
+  .river__copy h2 { font-size: 32px; }
+  .river__copy p { margin-top: 8px; font-size: 16px; line-height: 1.45; }
   .whole__frame img { width: 190vw; max-width: none; }
 }

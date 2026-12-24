@@ -164,4 +164,31 @@
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   });
+
+  // One drop, from the top of the river to the bottom of the painting. The painting slides so that the drop stays in view.
+  scene("river", {
+    setup(el) {
+      el.pan = el.querySelector(".river__pan");
+      el.line = el.querySelector(".river__line");
+      el.drop = el.querySelector(".river__drop");
+      el.long = el.line.getTotalLength();
+      el.stage = el.querySelector(".scene__stage");
+    },
+    draw(p, { el }) {
+      const w = el.stage.clientWidth, h = el.stage.clientHeight;
+      const tall = w < 741 || w / h < .8;
+      const wide = Math.max(w * 2.3, h * RATIO * (tall ? 2.3 : 1.55));
+      const run = .02 + .98 * ramp(p, .04, .94) * .35 + .98 * clamp((p - .04) / .9) * .65;
+      const at = el.line.getPointAtLength(el.long * run);
+      const x = at.x / 1600 * wide, y = at.y / 1000 * wide / RATIO;
+      const left = clamp(w * (tall ? .5 : .68) - x, w - wide, 0);
+      const top = clamp(h * (tall ? .66 : .54) - y, h - wide / RATIO, tall ? 0 : 69);
+      el.pan.style.setProperty("--wide", `${wide.toFixed(0)}px`);
+      el.pan.style.setProperty("--run", run.toFixed(4));
+      el.pan.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
+      el.drop.setAttribute("cx", at.x.toFixed(1));
+      el.drop.setAttribute("cy", at.y.toFixed(1));
+    }
+  });
+  scene("sea", { draw(p, { el }) { el.style.setProperty("--down", ramp(p, .16, .72).toFixed(3)); } });
 })();
