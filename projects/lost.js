@@ -89,5 +89,30 @@
       el.style.setProperty("--f", ramp(p, .3, .5).toFixed(3));
     }
   });
+  // The pools grow by area, so the plan is right at every moment of the scroll.
+  let plan;
+  scene("family", {
+    setup(el) {
+      plan = {
+        stage: el.querySelector(".scene__stage"),
+        water: el.querySelector("[data-water]"),
+        when: el.querySelector("[data-when]"),
+        pools: [...el.querySelectorAll(".pool")].map(node => ({ node, at: node.getAttribute("transform").split(" scale")[0], from: +node.dataset.from, to: +node.dataset.to }))
+      };
+    },
+    draw(p) {
+      const t = ramp(p, .2, .4);
+      plan.pools.forEach(pool => pool.node.setAttribute("transform", `${pool.at} scale(${Math.sqrt(lerp(pool.from ** 2, pool.to ** 2, t)).toFixed(3)})`));
+      plan.water.textContent = `${Math.round(lerp(3319, 9323, t)).toLocaleString("en-GB")} m²`;
+      plan.when.textContent = t > .98 ? "of open water, January 2024" : t < .02 ? "of open water, January 2021" : "of open water";
+      const rain = ramp(p, .42, .46) - ramp(p, .62, .65);
+      const votes = ramp(p, .8, .84);
+      plan.stage.classList.toggle("is-raining", rain > .5 || votes > .5);
+      plan.stage.style.setProperty("--votes", votes.toFixed(3));
+      plan.stage.style.setProperty("--rain", rain.toFixed(3));
+      plan.stage.style.setProperty("--drawn", ramp(p, .45, .55).toFixed(3));
+      plan.stage.style.setProperty("--walk", (ramp(p, .02, .1) * (1 - rain) * (1 - votes)).toFixed(3));
+    }
+  });
   scene("mink", { draw(p, { el }) { el.style.setProperty("--d", ramp(p, .16, .5).toFixed(3)); } });
 })();

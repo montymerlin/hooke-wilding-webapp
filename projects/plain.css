@@ -11,3 +11,8 @@
 [data-year], .valley__year, .bed__key, .news, .log, .ladder, .standing h3 + .log { display: none; }
 .standing__grid > div:first-child, .standing__next { display: none; }
 .valley__title.wrap { margin-inline: 0; }
+.family__copy, .family__plan { position: static; width: auto; height: auto; max-width: 620px; padding: 0; }
+.family__plan { display: none; }
+.family__note { display: none; }
+.year__copy { position: static; width: auto; max-width: 620px; padding: 0; }
+.year__month, .year__grid, .year__bar, .beat__strip { display: none; }
