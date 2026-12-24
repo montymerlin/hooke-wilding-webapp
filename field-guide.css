@@ -96,6 +96,13 @@
 .guide-observations .guide-notes { font-size: clamp(1rem, 1.3vw, 1.18rem); max-width: 42ch; line-height: 1.5; margin: .2rem 0 1.35rem; }
 .guide-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; border-block: 1px solid var(--guide-line); }
 .guide-facts .guide-markings { grid-column: 1 / -1; }
+.guide-facts .guide-trend { grid-column: 1 / -1; }
+.guide-trend[hidden] { display: none; }
+.guide-trend dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; }
+.guide-trend__label { font-weight: 650; white-space: nowrap; }
+.guide-trend__label.is-up { color: #2f6b46; }
+.guide-trend__label.is-down { color: #8a4f14; }
+.guide-trend__label.is-none { color: #45443f; }
 .guide-facts dt { margin-bottom: .35rem; color: var(--guide-muted); }
 .guide-facts dd { font-size: .94rem; }
 .guide-season { padding: 1.1rem 0; }

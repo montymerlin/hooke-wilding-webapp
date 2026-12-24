@@ -86,8 +86,10 @@
   const thisMonth = new Date().getMonth() + 1;
 
   const coverOf = (item) => item.photos[0]?.src || placeholder;
+  // So that searching for "moth" doesn't bring up every butterfly in the shared group.
+  const KIND_WORDS = { butterfly: "butterfly butterflies", moth: "moth moths" };
   const searchText = new Map(species.map((item) => [item.id, [
-    item.commonName, item.scientificName, groups.get(item.group)?.name, item.notes, item.identification?.text,
+    item.commonName, item.scientificName, KIND_WORDS[item.kind] || groups.get(item.group)?.name, item.notes, item.identification?.text,
     ...(item.watchFor || []), ...Object.values(item.returning || {}), STATUSES[item.returning?.status], ...(item.places || []).map((id) => places.get(id)?.name),
   ].join(" ").toLowerCase()]));
 
@@ -190,6 +192,7 @@
     if (item.recorded) tags.push(make("span", { className: "guide-tag guide-tag--recorded", text: "Recorded at Hooke" }));
     if (item.returning) tags.push(statusTag(item));
     if (item.range === "further") tags.push(make("span", { className: "guide-tag", text: "Further afield" }));
+    if (item.kind === "moth") tags.push(make("span", { className: "guide-tag", text: "Moth" }));
     if (item.sound) tags.push(make("span", { className: "guide-tag", text: "Song" }));
     return make("a", { className: "guide-card", href: urlFor({ ...context, species: item.id }) },
       make("span", { className: "guide-card__image" }, image),
@@ -591,6 +594,28 @@
     if (!where.childNodes.length) where.textContent = "Not recorded";
   }
 
+  // National change in numbers, in words. A change the source can't tell from chance is "none".
+  function renderTrend() {
+    const wrap = get("fgTrend");
+    const trend = selected.trend;
+    wrap.hidden = !trend;
+    if (!trend) return;
+    const period = trend.until ? "between " + trend.since + " and " + trend.until : "since " + trend.since;
+    let [label, arrow] = { up: ["Rising", "↗"], down: ["Falling", "↘"], none: ["No clear change", "→"] }[trend.direction];
+    let text = "Numbers in " + trend.area + (trend.direction === "none" ? " go up and down, with no clear change " + period
+      : (trend.until ? (trend.change > 0 ? " rose " : " fell ") : trend.change > 0 ? " are up " : " are down ") + Math.abs(trend.change) + "% " + period);
+    if (trend.until) label = { up: "Rose", down: "Fell", none: label }[trend.direction];
+    if (trend.recent) {
+      if (trend.direction === "down" && trend.recent > 0) [label, arrow] = ["Fell, now rising", "↗"];
+      if (trend.direction === "up" && trend.recent < 0) [label, arrow] = ["Rose, now falling", "↘"];
+      text += Math.sign(trend.recent) === Math.sign(trend.change) ? ", and " : ", but ";
+      text += (trend.recent > 0 ? "up " : "down ") + Math.abs(trend.recent) + "% in the last ten years";
+    }
+    wrap.querySelector("dd").replaceChildren(
+      make("strong", { className: "guide-trend__label is-" + trend.direction }, make("span", { "aria-hidden": "true", text: arrow }), " " + label),
+      make("span", { text: text + "." }));
+  }
+
   function renderReturning() {
     const wrap = get("fgReturning");
     const story = selected.returning;
@@ -678,6 +703,7 @@
     fact.hidden = !selected.fact;
     if (selected.fact) fact.replaceChildren(make("strong", { text: "Did you know? " }), selected.fact.text);
     renderReturning();
+    renderTrend();
     renderWhere();
     renderMonths();
     renderConfused();
