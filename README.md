@@ -109,7 +109,8 @@ Stories live in `data/nature-news.js`, newest first; the comment at the top expl
 - **What belongs:** rivers, wildlife, farming and council decisions that affect land around Hooke or across Dorset. National news counts when it changes something here. Add up to five stories a week, and none in a quiet week.
 - **Sources:** open the page you link to and check every fact against it. Prefer whoever made the decision, then a local news report. An AI-written summary is a lead, never a source.
 - **Tone:** facts in our own words, with no opinion and no call to action. Where people disagree, say what each side says.
-- **Leave out:** private individuals, named farms and households, single planning applications, prosecutions and allegations, party politics, and anything behind a paywall. Don't copy photographs or passages.
+- **Photos:** every story has one, showing the place or subject and captioned with what it is. Use the farm's own photos or openly licensed ones (Wikimedia Commons is a good place to look), never the news source's. Save a copy up to 1100 pixels wide in `assets/news/` and credit it in the entry.
+- **Leave out:** private individuals, named farms and households, single planning applications, prosecutions and allegations, party politics, and anything behind a paywall. Don't copy passages.
 - **Corrections:** fix the entry and say what changed in the pull request.
 
 After editing, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `content.html`, so returning visitors get the new list.

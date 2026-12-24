@@ -18,6 +18,29 @@
     return new Date(date + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", ...options });
   }
 
+  function link(text, href) {
+    const element = node("a", "", text);
+    element.href = href;
+    element.target = "_blank";
+    element.rel = "noopener noreferrer";
+    return element;
+  }
+
+  // Our own photos carry only a name; borrowed ones link to the original and its licence.
+  function picture(photo) {
+    const figure = node("figure", "news-item__photo");
+    const image = node("img");
+    image.src = "./" + photo.src;
+    image.alt = photo.alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    const caption = node("figcaption", "", photo.caption + ". Photo: ");
+    caption.append(photo.sourceUrl ? link(photo.artist, photo.sourceUrl) : photo.artist);
+    if (photo.license) caption.append(", ", link(photo.license, photo.licenseUrl));
+    figure.append(image, caption);
+    return figure;
+  }
+
   function story(entry, heading) {
     const item = node("li", "news-item");
     const meta = node("p", "news-item__meta");
@@ -25,13 +48,11 @@
     time.dateTime = entry.date;
     meta.append(node("span", "news-item__topic", entry.topic), time);
     const body = node("div", "news-item__body");
-    const source = node("a", "news-item__source", entry.source + " ↗");
-    source.href = entry.url;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
+    const source = link(entry.source + " ↗", entry.url);
+    source.className = "news-item__source";
     source.setAttribute("aria-label", entry.source + ": " + entry.title + " (opens in a new tab)");
     body.append(node(heading, "news-item__title", entry.title), node("p", "news-item__summary", entry.summary), source);
-    item.append(meta, body);
+    item.append(picture(entry.photo), meta, body);
     return item;
   }
 
