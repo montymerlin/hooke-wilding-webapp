@@ -494,7 +494,8 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "marsh-fritillary",
   "commonName": "Marsh fritillary",
   "scientificName": "Euphydryas aurinia",
-  "group": "insects",
+  "group": "butterflies-moths",
+  "kind": "butterfly",
   "range": "lost",
   "returning": {
    "status": "hanging-on",
@@ -544,7 +545,8 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "pearl-bordered-fritillary",
   "commonName": "Pearl-bordered fritillary",
   "scientificName": "Boloria euphrosyne",
-  "group": "insects",
+  "group": "butterflies-moths",
+  "kind": "butterfly",
   "range": "lost",
   "returning": {
    "status": "gone",
