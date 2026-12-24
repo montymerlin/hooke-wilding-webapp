@@ -1640,5 +1640,335 @@ window.__FIELD_GUIDE_PHOTOS__ = {
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACoronellaAustriaca1.jpg"
   }
+ ],
+ "water-vole": [
+  {
+   "src": "assets/field-guide/photos/water-vole-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A water vole sitting at the edge of the water beside a yellow leaf",
+   "artist": "Sarah",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWater_vole_-_Arvicola_amphibius_2b.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/water-vole-2.webp",
+   "label": "Feeding",
+   "caption": "",
+   "alt": "A water vole among lush green plants at the water's edge",
+   "artist": "Peter Trimming from Croydon, England",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWater_Vole_on_Boot_Hill_%285592665124%29.jpg"
+  }
+ ],
+ "hazel-dormouse": [
+  {
+   "src": "assets/field-guide/photos/hazel-dormouse-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A hazel dormouse climbing a green stem",
+   "artist": "Frank Vassen from Brussels, Belgium",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHazel_dormouse_%28Muscardinus_avellanarius%29%2C_Skole%2C_Lviv_Oblast%2C_Ukraine_%2850540055351%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/hazel-dormouse-2.webp",
+   "label": "Hibernating",
+   "caption": "",
+   "alt": "A hazel dormouse curled up asleep in a woven nest",
+   "artist": "Zoë Helene Kindermann",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADormouse1.jpg"
+  }
+ ],
+ "otter": [
+  {
+   "src": "assets/field-guide/photos/otter-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "An otter with a pale throat, seen from the side",
+   "artist": "Bernard Landgraf",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AFischotter%2C_Lutra_Lutra.JPG"
+  },
+  {
+   "src": "assets/field-guide/photos/otter-2.webp",
+   "label": "Swimming",
+   "caption": "",
+   "alt": "An otter's head above grey water",
+   "artist": "Mike Pennington",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOtter_%28Lutra_lutra%29_at_Toft_pier_-_geograph.org.uk_-_7094503.jpg"
+  }
+ ],
+ "beaver": [
+  {
+   "src": "assets/field-guide/photos/beaver-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A wet, dark-brown beaver walking across dry grass beside a lake",
+   "artist": "Bouke ten Cate",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABeaver_-_Eurasian_beaver_-_Castor_fiber.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/beaver-2.webp",
+   "label": "Gnawed tree",
+   "caption": "A tree gnawed by a beaver",
+   "alt": "A tree trunk gnawed almost through, with wood chips at its foot",
+   "artist": "hedera.baltica from Wrocław, Poland",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABeaver_was_here_%2849603759051%29.jpg"
+  }
+ ],
+ "pine-marten": [
+  {
+   "src": "assets/field-guide/photos/pine-marten-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A pine marten with a creamy-yellow bib standing on a branch",
+   "artist": "caroline legg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APine_Marten_%2848173751702%29.jpg"
+  }
+ ],
+ "wildcat": [
+  {
+   "src": "assets/field-guide/photos/wildcat-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A wildcat sitting on a rock with its thick banded tail curled round",
+   "artist": "Lviatour",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AFelis_silvestris_silvestris_Luc_Viatour.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/wildcat-2.webp",
+   "label": "In woodland",
+   "caption": "",
+   "alt": "A wildcat walking through green undergrowth",
+   "artist": "Michael Gäbler",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADie_Wildkatze_in_der_Wildnis.jpg"
+  }
+ ],
+ "common-crane": [
+  {
+   "src": "assets/field-guide/photos/common-crane-1.webp",
+   "label": "In flight",
+   "caption": "",
+   "alt": "A common crane flying with its neck stretched out",
+   "artist": "Bouke ten Cate",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKraanvogel_-_common_crane_-_Grus_grus_3.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/common-crane-2.webp",
+   "label": "Flock",
+   "caption": "",
+   "alt": "A flock of cranes flying across a blue sky",
+   "artist": "Arturo de Frias Marques",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_Crane%2C_Spain.jpg"
+  }
+ ],
+ "white-stork": [
+  {
+   "src": "assets/field-guide/photos/white-stork-1.webp",
+   "label": "In flight",
+   "caption": "",
+   "alt": "A white stork flying, with black wing tips and a red bill",
+   "artist": "Tim Rademacher",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2025-05-01_115145_Langenhagen_LSG_Ellernbruch_Ciconia_ciconia.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/white-stork-2.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A white stork standing on a post",
+   "artist": "Zeynel Cebeci",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACiconia_ciconia_-_White_Stork_04.jpg"
+  }
+ ],
+ "osprey": [
+  {
+   "src": "assets/field-guide/photos/osprey-1.webp",
+   "label": "In flight",
+   "caption": "",
+   "alt": "An osprey in flight seen from below",
+   "artist": "Bengt Nyman from Vaxholm, Sweden",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AA7R07326_%2852054678164%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/osprey-2.webp",
+   "label": "On the nest",
+   "caption": "",
+   "alt": "An osprey standing on its large stick nest in a pine",
+   "artist": "Hugh Venables",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOsprey_%28Pandion_haliaetus%29_on_nest%2C_Loch_of_the_Lowes_-_geograph.org.uk_-_80123.jpg"
+  }
+ ],
+ "nightingale": [
+  {
+   "src": "assets/field-guide/photos/nightingale-1.webp",
+   "label": "Singing",
+   "caption": "",
+   "alt": "A nightingale singing on a bare twig",
+   "artist": "Bernard DUPONT from FRANCE",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACommon_Nightingale_%28Luscinia_megarhynchos%29_%2825936816473%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/nightingale-2.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A nightingale singing from a wire",
+   "artist": "Carlos Delgado",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALuscinia_megarhynchos_-_01.jpg"
+  }
+ ],
+ "chough": [
+  {
+   "src": "assets/field-guide/photos/chough-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A chough with a red bill on a cliff top in Cornwall",
+   "artist": "Echo Severs",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALizard_Chough.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/chough-2.webp",
+   "label": "With young",
+   "caption": "",
+   "alt": "A chough feeding its young on short clifftop grass",
+   "artist": "Joanne Goldby",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APyrrhocorax_pyrrhocorax_fledglings.jpg"
+  }
+ ],
+ "marsh-fritillary": [
+  {
+   "src": "assets/field-guide/photos/marsh-fritillary-1.webp",
+   "label": "Male",
+   "caption": "Marsh fritillary, photographed at Lydlinch in Dorset",
+   "alt": "A marsh fritillary with its wings open on a purple flower",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMarsh_fritillary_%28Euphydryas_aurinia%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/marsh-fritillary-2.webp",
+   "label": "Pair",
+   "caption": "",
+   "alt": "A pair of marsh fritillaries mating on a leaf",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMarsh_fritillaries_%28Euphydryas_aurinia%29_mating.jpg"
+  }
+ ],
+ "pearl-bordered-fritillary": [
+  {
+   "src": "assets/field-guide/photos/pearl-bordered-fritillary-1.webp",
+   "label": "Upper wings",
+   "caption": "",
+   "alt": "A pearl-bordered fritillary with its wings open on dry bracken",
+   "artist": "Janet Graham",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABoloria_auphrosyne%2C_Pearl-bordered_Fritillary%2C_Eyarth_Rocks%2C_North_Wales%2C_May_2012_-_Flickr_-_janetgraham84.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/pearl-bordered-fritillary-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "A pearl-bordered fritillary on a yellow flower, showing its underwings",
+   "artist": "Dylan Findlay",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABoloria_euphrosyne_681100852.jpg"
+  }
+ ],
+ "glow-worm": [
+  {
+   "src": "assets/field-guide/photos/glow-worm-1.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "A female glow-worm on bracken with the tip of her tail glowing green",
+   "artist": "David Evans",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGlow-Worm_-_Lampyris_noctiluca%2C_Wales_%285956914091%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/glow-worm-2.webp",
+   "label": "Glowing",
+   "caption": "",
+   "alt": "A female glow-worm climbing a stem and shining bright green",
+   "artist": "Wofl~commonswiki",
+   "license": "CC BY-SA 2.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALampyris_noctiluca.jpg"
+  }
+ ],
+ "black-poplar": [
+  {
+   "src": "assets/field-guide/photos/black-poplar-1.webp",
+   "label": "Tree",
+   "caption": "",
+   "alt": "A tall black poplar above dense undergrowth",
+   "artist": "Dudley Miles",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABlack_Poplar_in_The_Chase_Nature_Reserve%2C_Barking.JPG"
+  },
+  {
+   "src": "assets/field-guide/photos/black-poplar-2.webp",
+   "label": "Catkin",
+   "caption": "",
+   "alt": "A red male catkin of a black poplar",
+   "artist": "Bob Embleton",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABlack_Poplar_-_Male_Flower_-_geograph.org.uk_-_742986.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/black-poplar-3.webp",
+   "label": "Bark",
+   "caption": "",
+   "alt": "The deeply cracked bark of a black poplar trunk",
+   "artist": "Debbie Turner",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Rough_Bark_of_the_Black_Poplar_Tree_-_geograph.org.uk_-_528027.jpg"
+  }
  ]
 };

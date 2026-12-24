@@ -2,7 +2,7 @@
 // Species are added by the files beside this one (birds.js, mammals.js and so on).
 //
 // Each species can carry:
-//   id, commonName, scientificName, group, range ("hooke" or "further")
+//   id, commonName, scientificName, group, range ("hooke", "further" or "lost")
 //   notes            what it is and where to look at Hooke
 //   identification   { label, text } the key features to recognise it
 //   watchFor         short field cues
@@ -11,6 +11,7 @@
 //   features         ids of wilding features on the Explore map
 //   confusedWith     [{ id, tip }] how to tell it from a similar species in the guide
 //   recorded         { text, url, title } evidence that it has been found at Hooke
+//   returning        { status, lost, now, needs } for the Lost and returning collection; see lost-returning.js
 //   photos           photographs; the first leads. More are merged in from photos.js
 //   seasonality, conservation, sources
 window.__FIELD_GUIDE__ = {
