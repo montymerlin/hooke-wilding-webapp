@@ -38,7 +38,7 @@ window.HOOKE_PROJECTS = [
   {
     slug: "tv-app",
     title: "The farm on the TV",
-    stage: "idea",
+    stage: "making",
     updated: "2026-12-24"
   }
 ];

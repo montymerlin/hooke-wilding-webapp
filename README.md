@@ -121,7 +121,7 @@ After editing, run `node tools/check_nature_news.js` and change the `?v=` date o
 
 ## The TV page
 
-`tv/` is a full-screen page to leave on a television. It isn't linked from the site, and `robots.txt` and a `noindex` tag keep it out of search. Left alone, it shows a painted branch that follows the real sunrise and sunset at Hooke, and about every five minutes another bird is painted and lands on it. Any button opens a menu with the farm map, the field guide, some imagined camera views and an example day of birdsong. After three quiet minutes it goes back to the painting.
+`tv/` is a full-screen page to leave on a television. The only link to it is on its project page, `projects/tv-app.html`, and `robots.txt` and a `noindex` tag keep it out of search. Left alone, it shows a painted branch that follows the real sunrise and sunset at Hooke, and about every five minutes another bird is painted and lands on it. Any button opens a menu with the farm map, the field guide, some imagined camera views and an example day of birdsong. After three quiet minutes it goes back to the painting.
 
 - **Nothing is listening or watching yet.** The birds that arrive are examples and the camera views are photographs, and the page says so. When there is a real feed, call `arrive(id)` in `tv/tv.js` with what was heard, instead of `nextBird()`.
 - **Controls:** arrow keys, Enter and Back (or Escape), which is what a remote sends to an app, and a pointer, which is how the Fire Stick's own browser treats its remote. Every step in is a browser history entry, so Back always goes one step out.

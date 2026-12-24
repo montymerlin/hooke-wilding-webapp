@@ -1,4 +1,4 @@
-/* global window */
+/* global window, document, IntersectionObserver */
 /* The TV changes picture as the day goes by. */
 (function () {
   const { scene, clamp, ramp } = window.HookeStory;
@@ -27,4 +27,15 @@
       stage.style.setProperty("--standin", (ramp(p, .775, .79) - ramp(p, .885, .9)).toFixed(3));
     }
   });
+})();
+
+// The owl is painted once, when it comes into view. With reduced motion it's already finished.
+(function () {
+  const film = document.querySelector("[data-owl]");
+  if (!film || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  new IntersectionObserver(([entry]) => {
+    if (film.ended) return;
+    if (entry.isIntersecting) film.play().catch(() => {});
+    else film.pause();
+  }, { threshold: .5 }).observe(film);
 })();
