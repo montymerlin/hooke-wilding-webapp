@@ -41,7 +41,8 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 [data-time="dusk"] #painting { background-image: url("img/sky-dusk.webp"); }
 [data-time="night"] #painting { background: #26374a url("img/sky-night.webp") center / cover; color: #f3eedd; }
 /* A small move every few minutes, so that nothing marks the screen. */
-.drift { position: absolute; top: 0; right: 0; bottom: 0; left: 0; transition: transform 4s ease-in-out; }
+.drift { position: absolute; top: 0; right: 0; bottom: 0; left: 0; transition: transform 4s ease-in-out, opacity .7s; }
+.is-painting .drift { opacity: 0; } /* the branch gives way to the bird, on the same sky */
 .rig { position: absolute; left: 0; bottom: -42px; width: 1920px; height: 1080px; transform-origin: 0 100%; transform: translateY(var(--lift, 0px)) scale(var(--rig, 1)); transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
 .menu-on .rig { --lift: -130px; }
 [data-time="night"] .rig { opacity: .88; }
@@ -57,6 +58,9 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 .greeting { position: absolute; left: 90px; top: 58px; }
 .greeting h1 { font-size: 156px; line-height: .95; letter-spacing: -.022em; }
 .greeting p { margin: 14px 0 0 6px; font: 600 60px/1 var(--hand); }
+.now { position: absolute; right: 90px; top: 58px; text-align: right; }
+#clock { font-size: 156px; line-height: .95; letter-spacing: -.022em; }
+#today { margin: 14px 4px 0 0; font: 600 60px/1 var(--hand); }
 .aside { position: absolute; right: 90px; bottom: 52px; text-align: right; font: 500 46px/1.05 var(--hand); transition: opacity .4s; }
 .hint { font-size: 60px; font-weight: 600; opacity: 0; transition: opacity 1s; }
 .hint.is-on { opacity: 1; }
@@ -64,15 +68,25 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 
 /* A bird arrives. The film is a whole sheet of paper, wider than the screen, with room for a note on the left. */
 #arrival { background: #f3ede6; z-index: 5; color: var(--pencil); }
+#arrival[data-light="dawn"] { background: #f5ecdf; }
+#arrival[data-light="dusk"] { background: #f0e2d2; }
+#arrival[data-light="night"] { background: #26374a; color: #efe9d6; }
 #film, #still { position: absolute; left: 0; top: 50%; width: 100%; height: 1080px; margin-top: -540px; object-fit: cover; }
 #still { left: 440px; width: 1440px; animation: fade 1.6s; }
 .fact { position: absolute; left: 90px; top: 590px; width: 420px; font: 600 78px/.94 var(--hand); text-wrap: balance; transform: translateY(-50%) rotate(-3deg); opacity: 0; }
 .fact.is-on { opacity: 1; }
-.fact i { font-style: normal; }
+.fact i { font-style: normal; white-space: nowrap; }
 .fact span { display: block; width: max-content; }
 .fact.is-on span { animation: write var(--long) linear var(--wait) both; }
 @keyframes write { from { clip-path: inset(-20% 100% -30% -4%); } to { clip-path: inset(-20% -4% -30% -4%); } }
 @keyframes fade { from { opacity: 0; } }
+
+/* The time, on every screen: in the corner of the sketch, on a scrap of paper on the map, and small elsewhere. */
+.time { position: absolute; right: 90px; bottom: 192px; font-size: 58px; line-height: 1; text-shadow: 0 0 18px #141a15; }
+#arrival .time { left: 96px; right: auto; top: 70px; bottom: auto; font: 600 78px/1 var(--hand); transform: rotate(-3deg); text-shadow: none; }
+#farm .time { left: 60px; right: auto; top: 54px; bottom: auto; padding: 12px 26px 16px; border-radius: 6px; background: #f6f1e8 url("img/paper.webp") center / cover; box-shadow: 0 6px 20px #1e2d1959; text-shadow: none; pointer-events: none; }
+#day .time { top: 76px; bottom: auto; text-shadow: none; }
+#alert .time { bottom: 78px; }
 
 /* Menu */
 .menu { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 60px 90px 60px; background: linear-gradient(#1b2a1f00, #1b2a1fd9 36%, #1b2a1f); transform: translateY(102%); visibility: hidden; transition: transform .5s cubic-bezier(.2, .75, .2, 1), visibility 0s .5s; }
@@ -149,6 +163,8 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 .back { position: absolute; right: 64px; top: 34px; z-index: 6; display: none; box-shadow: 0 4px 18px #0000004d; }
 .pointer.is-away .back { display: block; }
 .pointer #place { top: 128px; }
+.pointer #day .time { right: 270px; }
+.pointer .tabs { gap: 27px; font-size: 34px; } /* leaves the corner for Back */
 
 @media (prefers-reduced-motion: reduce) {
   .tv *, .tv *::before { animation: none !important; transition-duration: .01s !important; }

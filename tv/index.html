@@ -19,17 +19,20 @@
         <div id="drift" class="drift">
           <div class="rig"><img class="branch" src="/heard-a-birdy/assets/hawthorn-perch.webp" alt="" /><div id="perches"></div></div>
           <div class="greeting"><h1 id="greeting"></h1><p id="sun"></p></div>
+          <div class="now"><p id="clock"></p><p id="today"></p></div>
           <div class="aside"><p id="hint" class="hint">Press OK to look around</p><p>Example birds. Nothing is listening yet.</p></div>
         </div>
       </section>
 
       <section id="arrival" class="screen" hidden>
         <video id="film" muted playsinline preload="auto"></video><img id="still" alt="" hidden />
+        <p class="time"></p>
         <p id="fact" class="fact"></p>
       </section>
 
       <section id="farm" class="screen" hidden>
         <div id="world" class="world"><img alt="The painted map of Hooke Farm" data-src="img/map.webp" /><div id="pins"></div></div>
+        <p class="time"></p>
         <article id="place" class="place" aria-live="polite"></article>
       </section>
 
@@ -42,6 +45,7 @@
           <button type="button" id="hear" class="ok" tabindex="-1"><b>OK</b>Hear it</button>
         </div>
         <div id="strip" class="strip"></div>
+        <p class="time"></p>
         <p id="credit" class="credit"></p>
       </section>
 
@@ -53,17 +57,20 @@
           <button type="button" id="visit" class="ok" tabindex="-1"><b>OK</b>See a visit</button>
         </div>
         <div id="views" class="strip"></div>
+        <p class="time"></p>
         <p id="camCredit" class="credit"></p>
       </section>
 
       <section id="day" class="screen" hidden>
         <h2>Heard today</h2>
+        <p class="time"></p>
         <div id="heard"></div>
       </section>
 
       <section id="alert" class="screen" hidden>
         <img data-src="img/badger-night.webp" alt="A badger at the water’s edge, as an infrared camera might see it" />
         <div class="words"><h2>Badger</h2><p class="note">By the water. This is an example of what a visit could look like.</p></div>
+        <p class="time"></p>
       </section>
 
       <nav id="menu" class="menu" aria-label="Main menu">

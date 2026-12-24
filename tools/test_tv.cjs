@@ -37,6 +37,7 @@ const shots = process.env.TV_SCREENSHOTS;
         wanted.push(`/${(item.leadWithExtraPhotos ? [...more, ...own] : [...own, ...more])[0].src}`);
       }
       for (const id of ["robin", "wren", "blue-tit", "blackbird", "jay", "chaffinch", "song-thrush", "bullfinch", "great-tit", "long-tailed-tit", "tawny-owl", "goldfinch"]) wanted.push(`films/${id}.mp4`, `/heard-a-birdy/assets/kat/${id}.webp`, `/assets/field-guide/paintings/${id}.webp`, `/assets/field-guide/sounds/${id}.mp3`);
+      wanted.push(...["song-thrush-dawn", "wren-dawn", "great-tit-dawn", "chaffinch-dawn", "blackbird-dusk", "wren-dusk", "tawny-owl-dusk", "tawny-owl-night"].map((name) => `films/${name}.mp4`));
       wanted.push("img/paper.webp", ...["dawn", "day", "dusk", "night"].map((time) => `img/sky-${time}.webp`));
       const found = await Promise.all(wanted.map(async (src) => [(await fetch(src, { method: "HEAD" })).ok, src]));
       return found.filter(([ok]) => !ok).map(([, src]) => src);
@@ -117,6 +118,7 @@ const shots = process.env.TV_SCREENSHOTS;
     const { page, settled, on, shot, close } = await open({ width: 960, height: 470 });
     await page.mouse.move(400, 100); await page.mouse.click(400, 100); await settled("tiles");
     await page.locator("#tiles button").nth(1).click(); await settled("farm");
+    await page.waitForFunction(() => getComputedStyle(document.getElementById("menu")).visibility === "hidden"); // it takes half a second to slide away
     const place = () => page.evaluate(() => document.querySelector(".pin.is-on").dataset.place);
     const seen = new Set([await place()]), queue = [...seen];
     while (queue.length) {
@@ -134,6 +136,8 @@ const shots = process.env.TV_SCREENSHOTS;
     assert.equal(seen.size, 22, `A pointer can reach every place (${22 - seen.size} missing)`);
     await shot("pointer"); assert.ok(await on("back")); await page.locator("#back").click(); await page.waitForFunction(() => document.getElementById("farm").hidden);
     await page.locator("#tiles button").nth(2).click(); await settled("guide");
+    await page.setViewportSize({ width: 960, height: 540 }); // Silk, once its address bar has gone
+    assert.ok(await page.evaluate(() => document.querySelector("#tabs").lastElementChild.getBoundingClientRect().right < document.getElementById("back").getBoundingClientRect().left), "Back stays clear of the groups");
     await page.locator("#tabs button").nth(1).click(); const first = await page.locator("#species").innerText();
     await page.locator("#strip button").nth(3).click(); assert.notEqual(await page.locator("#species").innerText(), first);
     await page.locator("#hear").click();
@@ -145,23 +149,30 @@ const shots = process.env.TV_SCREENSHOTS;
 
   // Birds arrive, land, and give way to anyone holding the remote. Owls come after dark.
   async function arrivals() {
+    // The note as it is really written: every word of it, in the bare paper beside the bird.
+    const noteFits = (page) => page.evaluate(() => {
+      const note = document.getElementById("fact"), scale = document.getElementById("tv").getBoundingClientRect().width / 1920;
+      const facts = Object.values(window.__FIELD_GUIDE_BIRDSONG__).map((bird) => bird.fact && bird.fact.text), lines = [...note.children];
+      return facts.includes(lines.map((line) => line.textContent).join(" ")) && lines.every((line) => line.getBoundingClientRect().right < 560 * scale);
+    });
     const { page, press, on, settled, shot, close } = await open({ at: "2026-12-24T22:00:00Z", reducedMotion: "no-preference" });
     assert.equal(await page.locator("#greeting").innerText(), "After dark"); assert.equal(await page.locator(".perch").count(), 0);
     assert.equal(await page.locator("#sun").innerText(), "Sunrise at 8:12 am");
-    await page.clock.runFor(4200); await settled("arrival");
-    assert.match(await page.locator("#film").getAttribute("src"), /tawny-owl/); assert.ok(await on("film"));
+    assert.equal(await page.locator("#clock").innerText(), "10:00"); assert.equal(await page.locator("#today").innerText(), "Thursday 24 December");
+    await page.clock.runFor(4200); await page.clock.runFor(800); await settled("arrival");
+    assert.match(await page.locator("#film").getAttribute("src"), /tawny-owl-night/); assert.ok(await on("film"));
     await page.clock.runFor(9000);
-    assert.equal((await page.locator("#fact").textContent()).trim(), await page.evaluate(() => window.__FIELD_GUIDE_BIRDSONG__["tawny-owl"].fact.text), "The fact is written beside the bird, word for word");
+    assert.ok(await noteFits(page), "The fact is written beside the bird, word for word");
     await page.clock.runFor(11000); await page.waitForFunction(() => document.getElementById("arrival").hidden);
     assert.equal(await page.locator(".perch b").innerText(), "Tawny owl"); await shot("night");
     await press("Enter"); await settled("tiles"); await page.clock.runFor(120000); assert.equal(await on("arrival"), false, "No bird interrupts the menu");
-    await press("ArrowLeft", "ArrowLeft", "Enter"); await page.waitForFunction(() => !document.querySelector(".menu-on")); await page.clock.runFor(400); await settled("arrival");
+    await press("ArrowLeft", "ArrowLeft", "Enter"); await page.waitForFunction(() => !document.querySelector(".menu-on")); await page.clock.runFor(1200); await settled("arrival");
     await press("Escape"); assert.equal(await on("arrival"), false, "Any button skips the film"); assert.ok(await on("painting"));
     await close();
 
     const day = await open({ at: "2026-05-06T10:00:00+01:00" });
     assert.equal(await day.page.locator(".perch").count(), 3);
-    await day.page.clock.runFor(4200); await day.settled("arrival"); await day.page.waitForFunction(() => { const film = document.getElementById("film"); return film.paused && film.currentTime > 14; }); // with reduced motion, the finished painting
+    await day.page.clock.runFor(4200); await day.page.clock.runFor(800); await day.settled("arrival"); await day.page.waitForFunction(() => { const film = document.getElementById("film"); return film.paused && film.currentTime > 14; }); // with reduced motion, the finished painting
     const facts = await day.page.evaluate(() => { // every fact stays clear of the painting beside it, and of the top and bottom of the screen
       const note = document.getElementById("fact"), scale = document.getElementById("tv").getBoundingClientRect().width / 1920;
       return Object.entries(window.__FIELD_GUIDE_BIRDSONG__).filter(([, bird]) => bird.fact).map(([id, bird]) => { note.textContent = bird.fact.text; const box = note.getBoundingClientRect(); return [id, note.scrollWidth <= note.clientWidth && box.top > 60 * scale && box.bottom < 1020 * scale]; }).filter(([, fits]) => !fits);
@@ -170,6 +181,31 @@ const shots = process.env.TV_SCREENSHOTS;
     await day.page.clock.runFor(12000); await day.page.waitForFunction(() => document.querySelectorAll(".perch").length === 4);
     await day.page.clock.runFor(6 * 60000); await day.page.waitForFunction(() => document.querySelectorAll(".perch").length === 5); // about five minutes later, another
     await day.close();
+
+    // The birds, and the sky they are painted on, change with the light. A window taller than a TV has plain paper.
+    for (const [at, greeting, film, height] of [["2026-12-24T07:50:00Z", "First light", /(song-thrush|wren|great-tit|chaffinch)-dawn\.mp4$/], ["2026-12-24T16:20:00Z", "Going to roost", /(blackbird|wren|tawny-owl)-dusk\.mp4$/], ["2026-12-24T12:00:00Z", "A quiet afternoon", /films\/[a-z-]+\.mp4$/], ["2026-12-24T22:00:00Z", "After dark", /tawny-owl\.mp4$/, 1440]]) {
+      const low = await open({ at, height, reducedMotion: "no-preference" });
+      assert.equal(await low.page.locator("#greeting").innerText(), greeting);
+      await low.page.clock.runFor(4200); await low.page.clock.runFor(800); await low.settled("arrival");
+      assert.match(await low.page.locator("#film").getAttribute("src"), film);
+      await low.page.clock.runFor(9000); assert.ok(await noteFits(low.page), `The fact fits (${greeting})`);
+      await low.close();
+    }
+  }
+
+  // The time is right on every screen, and changes on the minute.
+  async function time() {
+    const { page, press, settled, close } = await open({ at: "2026-05-06T10:00:40+01:00" });
+    const told = () => page.evaluate(() => [...document.querySelectorAll("#clock, .time")].filter((el) => el.getClientRects().length).map((el) => el.textContent));
+    assert.deepEqual(await told(), ["10:00"]);
+    await page.clock.runFor(21000); assert.deepEqual(await told(), ["10:01"]);
+    await press("Enter"); await settled("tiles");
+    for (const id of ["farm", "guide", "cams", "day"]) {
+      await press(...(id === "farm" ? [] : ["ArrowRight"]), "Enter"); await settled(id); assert.deepEqual(await told(), ["10:01 am"], id);
+      if (id === "cams") { await press("Enter"); await settled("alert"); assert.deepEqual(await told(), ["10:01 am", "10:01 am"], "a visit, over its camera"); await press("Escape"); await page.waitForFunction(() => document.getElementById("alert").hidden); }
+      await press("Escape"); await page.waitForFunction((name) => document.getElementById(name).hidden, id); await settled("tiles");
+    }
+    await close();
   }
 
   // The stage fills any window without scrolling.
@@ -184,7 +220,7 @@ const shots = process.env.TV_SCREENSHOTS;
 
   try {
     const named = process.argv.slice(2);
-    const tests = [files, remote, pointer, arrivals, sizes].filter((test) => !named.length || named.includes(test.name));
+    const tests = [files, remote, pointer, arrivals, time, sizes].filter((test) => !named.length || named.includes(test.name));
     const results = await Promise.allSettled(tests.map((test) => test().then(() => console.log("ok", test.name), (error) => { console.error("FAILED", test.name, error.stack); throw error; })));
     assert.deepEqual(errors, [], "No errors on the page");
     if (results.some((result) => result.status === "rejected")) process.exitCode = 1;
