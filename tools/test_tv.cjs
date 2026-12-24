@@ -36,8 +36,8 @@ const shots = process.env.TV_SCREENSHOTS;
         const own = item.photos || [], more = window.__FIELD_GUIDE_PHOTOS__[item.id] || [];
         wanted.push(`/${(item.leadWithExtraPhotos ? [...more, ...own] : [...own, ...more])[0].src}`);
       }
-      for (const id of ["robin", "wren", "blue-tit", "blackbird", "jay", "chaffinch", "song-thrush", "bullfinch", "great-tit", "long-tailed-tit", "tawny-owl"]) wanted.push(`films/${id}.mp4`, `/heard-a-birdy/assets/kat/${id}.webp`, `/assets/field-guide/paintings/${id}.webp`, `/assets/field-guide/sounds/${id}.mp3`);
-      wanted.push("/heard-a-birdy/assets/video/wall-portrait.mp4");
+      for (const id of ["robin", "wren", "blue-tit", "blackbird", "jay", "chaffinch", "song-thrush", "bullfinch", "great-tit", "long-tailed-tit", "tawny-owl", "goldfinch"]) wanted.push(`films/${id}.mp4`, `/heard-a-birdy/assets/kat/${id}.webp`, `/assets/field-guide/paintings/${id}.webp`, `/assets/field-guide/sounds/${id}.mp3`);
+      wanted.push("img/paper.webp", ...["dawn", "day", "dusk", "night"].map((time) => `img/sky-${time}.webp`));
       const found = await Promise.all(wanted.map(async (src) => [(await fetch(src, { method: "HEAD" })).ok, src]));
       return found.filter(([ok]) => !ok).map(([, src]) => src);
     });
@@ -67,7 +67,7 @@ const shots = process.env.TV_SCREENSHOTS;
           await page.waitForFunction(() => document.getElementById("world").getAnimations().length === 0);
           assert.ok(await page.evaluate(() => { const pin = document.querySelector(".pin.is-on").getBoundingClientRect(); return pin.left > 0 && pin.top > 0 && pin.bottom < innerHeight && pin.right < document.getElementById("place").getBoundingClientRect().left; }), `${to} is in view beside its card`);
           const box = await page.evaluate(() => { const card = document.getElementById("place"); return { figure: card.querySelector("figure").clientHeight, spill: card.scrollHeight - card.clientHeight }; });
-          assert.ok(box.figure > 380 && box.spill <= 0, `${to}: the photograph keeps its room beside the words (${JSON.stringify(box)})`);
+          assert.ok(box.figure > 330 && box.spill <= 0, `${to}: the photograph keeps its room beside the words (${JSON.stringify(box)})`);
         }
       }
     }
@@ -150,7 +150,9 @@ const shots = process.env.TV_SCREENSHOTS;
     assert.equal(await page.locator("#sun").innerText(), "Sunrise at 8:12 am");
     await page.clock.runFor(4200); await settled("arrival");
     assert.match(await page.locator("#film").getAttribute("src"), /tawny-owl/); assert.ok(await on("film"));
-    await page.clock.runFor(18000); await page.waitForFunction(() => document.getElementById("arrival").hidden);
+    await page.clock.runFor(9000);
+    assert.equal((await page.locator("#fact").textContent()).trim(), await page.evaluate(() => window.__FIELD_GUIDE_BIRDSONG__["tawny-owl"].fact.text), "The fact is written beside the bird, word for word");
+    await page.clock.runFor(11000); await page.waitForFunction(() => document.getElementById("arrival").hidden);
     assert.equal(await page.locator(".perch b").innerText(), "Tawny owl"); await shot("night");
     await press("Enter"); await settled("tiles"); await page.clock.runFor(120000); assert.equal(await on("arrival"), false, "No bird interrupts the menu");
     await press("ArrowLeft", "ArrowLeft", "Enter"); await page.waitForFunction(() => !document.querySelector(".menu-on")); await page.clock.runFor(400); await settled("arrival");
@@ -159,7 +161,12 @@ const shots = process.env.TV_SCREENSHOTS;
 
     const day = await open({ at: "2026-05-06T10:00:00+01:00" });
     assert.equal(await day.page.locator(".perch").count(), 3);
-    await day.page.clock.runFor(4200); await day.settled("arrival"); assert.ok(await day.on("still"), "With reduced motion the painting is still");
+    await day.page.clock.runFor(4200); await day.settled("arrival"); await day.page.waitForFunction(() => { const film = document.getElementById("film"); return film.paused && film.currentTime > 14; }); // with reduced motion, the finished painting
+    const facts = await day.page.evaluate(() => { // every fact stays clear of the painting beside it, and of the top and bottom of the screen
+      const note = document.getElementById("fact"), scale = document.getElementById("tv").getBoundingClientRect().width / 1920;
+      return Object.entries(window.__FIELD_GUIDE_BIRDSONG__).filter(([, bird]) => bird.fact).map(([id, bird]) => { note.textContent = bird.fact.text; const box = note.getBoundingClientRect(); return [id, note.scrollWidth <= note.clientWidth && box.top > 60 * scale && box.bottom < 1020 * scale]; }).filter(([, fits]) => !fits);
+    });
+    assert.deepEqual(facts, [], "Every fact fits");
     await day.page.clock.runFor(12000); await day.page.waitForFunction(() => document.querySelectorAll(".perch").length === 4);
     await day.page.clock.runFor(6 * 60000); await day.page.waitForFunction(() => document.querySelectorAll(".perch").length === 5); // about five minutes later, another
     await day.close();

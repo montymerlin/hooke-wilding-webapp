@@ -91,7 +91,7 @@
       const bird = BIRDS[id], [x, y] = PERCHES[i], aside = [0, -72, 26, 26, 0][i]; // names keep clear of the leaves and of each other
       const name = make("b", { textContent: bird.name }), perch = make("div", { className: `perch${fresh === i ? " is-new" : ""}` }, make("img", { src: `/heard-a-birdy/assets/kat/${id}.webp`, alt: "", width: bird.w, height: bird.h }), name);
       perch.style.cssText = `left:${x - bird.w * bird.x}px;top:${y - bird.h * bird.y}px;width:${bird.w}px`;
-      name.style.cssText = `left:${bird.w * bird.x + aside}px;top:${bird.h * bird.y + [62, 84, 62, 76, 62][i]}px${i === 1 ? ";width:190px;margin-left:-95px" : ""}`;
+      name.style.cssText = `left:${bird.w * bird.x + aside}px;top:${bird.h * bird.y + [60, 82, 60, 74, 60][i]}px${i === 1 ? ";width:210px;margin-left:-105px" : ""}`;
       if (calling === id) { const ring = make("i"); ring.style.cssText = `left:${bird.bill[0] * 100}%;top:${bird.bill[1] * 100}%`; perch.append(ring); }
       return [perch];
     }));
@@ -128,28 +128,45 @@
   async function arrive(id, asked) {
     if (arrival) return;
     const mine = arrival = { id, timers: [] };
-    const film = $("film"), still = $("still"), goldfinch = id === "goldfinch";
+    const film = $("film"), still = $("still");
     const later = (run, seconds) => mine.timers.push(setTimeout(run, seconds * 1000));
-    let moving = false;
-    if (!calm.matches) {
-      film.src = goldfinch ? "/heard-a-birdy/assets/video/wall-portrait.mp4" : `films/${id}.mp4`;
-      moving = await new Promise((done) => { film.oncanplay = () => done(true); film.onerror = () => done(false); setTimeout(() => done(false), 8000); film.load(); });
-      if (arrival !== mine) return;
-      if (!asked && now.depth > 0) { arrival = null; return; } // someone picked up the remote while it loaded
-      film.playbackRate = goldfinch ? 1.5 : 1;
-      if (moving) moving = await film.play().then(() => true, () => false);
-      if (arrival !== mine) return;
-    }
-    film.hidden = !moving; still.hidden = moving;
-    if (!moving) still.src = `/assets/field-guide/paintings/${id}.webp`;
+    let source = `films/${id}.mp4`, whole = "";
+    // Skipping to the end only works everywhere if the whole film is already here.
+    if (calm.matches) source = whole = await fetch(source).then((file) => file.blob()).then(URL.createObjectURL).catch(() => "");
+    if (arrival !== mine) return;
+    let ready = await new Promise((done) => { film.oncanplay = () => done(true); film.onerror = () => done(false); setTimeout(() => done(false), 8000); film.src = source; film.load(); });
+    if (whole) URL.revokeObjectURL(whole);
+    if (arrival !== mine) return;
+    if (!asked && now.depth > 0) { arrival = null; return; } // someone picked up the remote while it loaded
+    const moving = ready && !calm.matches;
+    if (moving) ready = await film.play().then(() => true, () => false);
+    else if (ready) film.currentTime = film.duration - 0.1; // the finished painting, for anyone who prefers less motion
+    if (arrival !== mine) return;
+    film.hidden = !ready; still.hidden = ready;
+    if (!ready) still.src = `/assets/field-guide/paintings/${id}.webp`;
     const fact = (window.__FIELD_GUIDE_BIRDSONG__[id] || {}).fact;
-    $("fact").textContent = fact ? fact.text : "";
     $("fact").classList.remove("is-on");
     $("arrival").hidden = false;
     // Nobody wants an owl from an empty kitchen at two in the morning, so after dark a bird only sings when asked for.
     if (songOn && (asked || light !== "night")) sing(id);
-    later(() => $("fact").classList.add("is-on"), moving ? 8.5 : 0.5);
-    later(land, moving ? 17 : 11);
+    if (fact) later(() => writeNote(fact.text), ready && moving ? 8.5 : 0.5);
+    later(land, ready && moving ? 19 : 12);
+  }
+  // Writes the fact on the paper one line after another, at about the speed of a quick hand.
+  function writeNote(text) {
+    const note = $("fact"), words = text.split(" ").map((word) => make("i", { textContent: `${word} ` })), lines = [];
+    note.replaceChildren(...words);
+    for (const word of words) {
+      const last = lines[lines.length - 1];
+      if (last && last.top === word.offsetTop) last.text += word.textContent; else lines.push({ top: word.offsetTop, text: word.textContent });
+    }
+    let wait = 0;
+    note.replaceChildren(...lines.map((line) => {
+      const long = line.text.length / 24, span = make("span", { textContent: line.text });
+      span.style.setProperty("--long", `${long}s`); span.style.setProperty("--wait", `${wait}s`); wait += long + 0.12;
+      return span;
+    }));
+    note.classList.add("is-on");
   }
   function land() {
     if (!arrival) return;
@@ -274,7 +291,7 @@
     // Keep the place in the middle of the space beside the card. On the right, the map's edge may slide in behind the card.
     const grow = Math.max(1, (stage.w + 36) / MAP.w, (stage.h + 36) / MAP.h), w = MAP.w * grow, h = MAP.h * grow;
     const edge = 18; // the scan's own edge stays out of sight
-    const x = Math.min(-edge, Math.max(stage.w - w - 640, (stage.w - 750) / 2 - w * px / 100)), y = Math.min(-edge, Math.max(stage.h - h + edge, stage.h / 2 - h * py / 100));
+    const x = Math.min(-edge, Math.max(stage.w - w - 640, (stage.w - 784) / 2 - w * px / 100)), y = Math.min(-edge, Math.max(stage.h - h + edge, stage.h / 2 - h * py / 100));
     world.style.cssText = `width:${w}px;height:${h}px;transform:translate(${Math.round(x)}px,${Math.round(y)}px)`;
     for (const pin of $("pins").children) pin.classList.toggle("is-on", pin.dataset.place === pick.place);
 
@@ -284,7 +301,7 @@
     const month = new Date().getMonth() + 1;
     const look = (window.__FIELD_GUIDE_BY_FEATURE__[pick.place] || []).map((item) => byId.get(item.id)).filter((item) => item && inMonth(item.months, month)).slice(0, 4).map((item) => inSentence(item.commonName));
     const text = make("div", {}, make("h2", { textContent: name }), make("p", { textContent: words }));
-    if (look.length) text.append(make("p", { textContent: `In ${MONTH[month - 1]}, look for ${look.join(", ").replace(/, ([^,]*)$/, " and $1")}.` }));
+    if (look.length) text.append(make("p", { className: "season", textContent: `In ${MONTH[month - 1]}, look for ${look.join(", ").replace(/, ([^,]*)$/, " and $1")}.` }));
     if ($("place").dataset.place !== pick.place) { $("place").dataset.place = pick.place; $("place").replaceChildren(figure, text); }
   }
   // The nearest place in the direction of the arrow.
