@@ -5,7 +5,7 @@
  * assets/field-guide/sounds/ and credited in data/field-guide/birdsong.js. Each one is shortened, and
  * levelled so that no bird drowns out the others. No sound is fetched or played until someone presses something.
  *
- * HeardToday.mount(element) returns { key(name), stop() } for pages that pass on a TV remote's buttons.
+ * HeardToday.mount(element) returns { key(name), stop(), focus() } for pages that pass on a TV remote's buttons.
  */
 (function () {
   "use strict";
@@ -19,13 +19,13 @@
   // times: hours after midnight, in the order the birds start.
   const ROWS = [
     { id: "tawny-owl", name: "Tawny owl", colour: "#b98a55", from: 0.05, gain: 1.1, times: [0.6, 1.9, 3.35, 3.9, 21.7, 22.4, 23.4],
-      fact: "Established pairs usually stay in their territory throughout the year." },
+      fact: "The famous \"twit-twoo\" is two birds: a female's \"ke-wick\" and a male's hoot." },
     { id: "robin", name: "Robin", colour: "#e4552a", from: 2.1, gain: 0.55, times: [4.4, 4.7, 5, 5.35, 6, 7.1, 10.3, 13.2, 17.5, 19.9, 20.5, 20.95, 21.2],
-      fact: "Often the first to start in the morning, and one of the last to stop." },
+      fact: "Robins hold territories all year, and sing right through the winter." },
     { id: "blackbird", name: "Blackbird", colour: "#33363f", from: 1.15, gain: 1.6, times: [4.55, 4.85, 5.1, 5.45, 5.95, 6.6, 9.2, 14.1, 18.8, 19.6, 20.2, 20.7, 21],
       fact: "The name fits the male. Female blackbirds are brown, often with a streaked breast." },
     { id: "song-thrush", name: "Song thrush", colour: "#a56b34", from: 1.15, gain: 1.6, times: [4.65, 4.95, 5.25, 5.65, 6.25, 8.3, 18.2, 19.3, 20.05, 20.6],
-      fact: "Sings each phrase two or three times over before it tries another." },
+      fact: "Song thrushes repeat each phrase two or three times." },
     { id: "wren", name: "Wren", colour: "#96481f", from: 3.05, gain: 2.1, times: [5.05, 5.4, 5.75, 6.3, 7.4, 9.8, 12.6, 15.3, 18, 19.5],
       fact: "A tiny bird with a remarkably loud voice." },
     { id: "chaffinch", name: "Chaffinch", colour: "#cf6f58", from: 0.6, gain: 1.5, times: [5.6, 5.9, 6.4, 7, 8.1, 9.5, 11.1, 13.6, 16.2, 17.9],
@@ -87,7 +87,6 @@
 
   function mount(root) {
     if (root.heardToday) return root.heardToday;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let minute = 5 * 60 + 5, playing = false, frame = 0, before = 0, chosen = null, turn = 0;
     const nodes = new Map(); // row -> its button and its track
     const live = new Map(); // bird id -> the clip that is sounding
@@ -234,7 +233,8 @@
     /* ---- The song, drawn from its mark as it plays ---- */
     const pen = canvas.getContext("2d");
     function draw() {
-      const w = plot.clientWidth, h = plot.clientHeight, dots = Math.min(2, window.devicePixelRatio || 1);
+      const w = plot.clientWidth, h = plot.clientHeight;
+      const dots = Math.min(2, (window.devicePixelRatio || 1) * plot.getBoundingClientRect().width / w); // the TV page is scaled to fit
       if (canvas.width !== Math.round(w * dots) || canvas.height !== Math.round(h * dots)) { canvas.width = Math.round(w * dots); canvas.height = Math.round(h * dots); }
       pen.setTransform(dots, 0, 0, dots, 0, 0); pen.clearRect(0, 0, w, h); pen.lineCap = "round";
       if (!audio) return;

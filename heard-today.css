@@ -31,7 +31,7 @@
 .ht-hours span:last-child { transform: translateX(-100%); }
 
 /* The sun is a slider. Its track runs half a sun past each end, so that its middle sits on the time. */
-.ht-sun { position: absolute; left: -1.25em; right: -1.25em; bottom: 0; width: calc(100% + 2.5em); height: 2.5em; margin: 0; background: none; cursor: grab; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+.ht-sun { position: absolute; left: -1.25em; right: -1.25em; bottom: 0; width: calc(100% + 2.5em); height: 2.5em; margin: 0; font-size: inherit; background: none; cursor: grab; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
 .ht-sun:active { cursor: grabbing; }
 .ht-sun::-webkit-slider-runnable-track { height: 2.5em; background: none; }
 .ht-sun::-moz-range-track { height: 2.5em; background: none; }
