@@ -9,6 +9,11 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "water-vole",
   "commonName": "Water vole",
   "scientificName": "Arvicola amphibius",
+  "painting": {
+   "src": "assets/field-guide/paintings/water-vole.webp",
+   "alt": "A painted illustration of a water vole nibbling a green rush, on a turquoise brushstroke",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "mammals",
   "range": "lost",
   "returning": {
@@ -58,6 +63,11 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "hazel-dormouse",
   "commonName": "Hazel dormouse",
   "scientificName": "Muscardinus avellanarius",
+  "painting": {
+   "src": "assets/field-guide/paintings/hazel-dormouse.webp",
+   "alt": "A painted illustration of a golden hazel dormouse climbing a hazel twig, on a dusk-blue brushstroke",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "mammals",
   "range": "lost",
   "returning": {
@@ -140,6 +150,11 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "beaver",
   "commonName": "Eurasian beaver",
   "scientificName": "Castor fiber",
+  "painting": {
+   "src": "assets/field-guide/paintings/beaver.webp",
+   "alt": "A painted illustration of a beaver holding a willow twig, on an ochre brushstroke",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "mammals",
   "range": "lost",
   "returning": {
@@ -262,6 +277,11 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "common-crane",
   "commonName": "Common crane",
   "scientificName": "Grus grus",
+  "painting": {
+   "src": "assets/field-guide/paintings/common-crane.webp",
+   "alt": "A painted illustration of a common crane walking in front of a coral circle",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "birds",
   "range": "lost",
   "returning": {
@@ -494,6 +514,11 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "marsh-fritillary",
   "commonName": "Marsh fritillary",
   "scientificName": "Euphydryas aurinia",
+  "painting": {
+   "src": "assets/field-guide/paintings/marsh-fritillary.webp",
+   "alt": "A painted illustration of a marsh fritillary with open wings on a devil's-bit scabious flower",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "butterflies-moths",
   "kind": "butterfly",
   "range": "lost",
@@ -592,6 +617,11 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "glow-worm",
   "commonName": "Glow-worm",
   "scientificName": "Lampyris noctiluca",
+  "painting": {
+   "src": "assets/field-guide/paintings/glow-worm.webp",
+   "alt": "A painted illustration of a glow-worm on a grass stem at night, with the tip of its tail glowing green",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "insects",
   "range": "lost",
   "returning": {

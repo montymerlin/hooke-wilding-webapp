@@ -147,6 +147,7 @@ The gallery grid and the Explore feature cards show small WebP copies from `asse
 
 - `tools/fetch_field_guide_photos.py` downloads the Commons photos listed in `tools/field_guide_photos.json`, saves resized copies to `assets/field-guide/photos/` and writes `data/field-guide/photos.js` with each author and licence. Name species ids to fetch only those. Choose photos by hand: open-licensed, of the right species, ideally wild and in Britain.
 - `tools/import_heard_a_bird.py /path/to/heard-a-bird` copies bird paintings, song clips and facts from a Heard a Bird checkout and writes `data/field-guide/birdsong.js`.
+- Species without a Heard a Bird painting can have their own illustration: add a `painting` (`src`, `alt`, `artist` for the credit line) to the species record, as in `data/field-guide/lost-returning.js`.
 - `node tools/build_field_guide_links.cjs` rebuilds `data/field-guide/by-feature.js` after species, features or photos change.
 
 ```bash

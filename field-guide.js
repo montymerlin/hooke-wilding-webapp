@@ -57,7 +57,8 @@
     const extra = extraPhotos[item.id] || [];
     // Farm photos lead; then Commons photos. A few legacy covers (such as a shed larval skin) sit after them.
     const photos = (item.leadWithExtraPhotos ? [...extra, ...own] : [...own, ...extra]).map((photo) => ({ kind: "photo", ...photo }));
-    if (song.painting) photos.push({ kind: "painting", ...song.painting });
+    const painting = song.painting || item.painting;
+    if (painting) photos.push({ kind: "painting", ...painting });
     const months = parseMonths(item.months);
     const best = item.best ? parseMonths(item.best) : months;
     return { ...item, photos, sound: song.sound, fact: song.fact, monthSet: months, bestSet: best };
@@ -457,7 +458,7 @@
 
   function creditFor(photo) {
     const parts = [];
-    if (photo.kind === "painting") parts.push(document.createTextNode("Painting from Heard a Bird"));
+    if (photo.kind === "painting") parts.push(document.createTextNode(!photo.artist || photo.artist === "Heard a Bird" ? "Painting from Heard a Bird" : photo.artist));
     else if (photo.artist) parts.push(document.createTextNode(photo.artist));
     if (photo.license) parts.push(sourceLink(photo.license, photo.licenseUrl));
     if (photo.sourceUrl) parts.push(sourceLink(photo.kind === "painting" ? "Source" : "Original photograph", photo.sourceUrl));
