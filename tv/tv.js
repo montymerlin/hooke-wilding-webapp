@@ -60,6 +60,15 @@
     if (next !== light) { light = tv.dataset.time = next; settleIn(); }
   }
 
+  /* ---- The time, on every screen ---- */
+  function tellTime() {
+    const date = new Date();
+    $("clock").textContent = clock(date).split(" ")[0];
+    $("today").textContent = date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    for (const el of tv.querySelectorAll(".time")) el.textContent = clock(date);
+  }
+  function everyMinute() { tellTime(); setTimeout(everyMinute, 60000 - (Date.now() % 60000)); } // on the minute, not a minute from now
+
   /* ---- The painted branch. x and y are where a bird's feet are in its picture, from 0 to 1. ---- */
   const BIRDS = {
     robin: { name: "Robin", w: 270, h: 201, x: 0.73, y: 0.94, bill: [0.97, 0.08] },
@@ -77,12 +86,14 @@
   };
   const PERCHES = [[470, 846], [712, 826], [968, 768], [1238, 692], [1470, 664]];
   const FIRST = { dawn: ["robin", null, "blackbird", null, null], day: ["robin", null, "blackbird", "chaffinch", null], dusk: ["robin", null, "song-thrush", null, null], night: [null, null, null, null, null] };
+  // The birds that are heard while the light is low. Each has a film of itself painted on that sky; the rest of the
+  // time, and in a window taller than a TV, the paper is plain. tools/build_tv_films.py has the same list.
+  const LOW_LIGHT = { dawn: ["song-thrush", "wren", "great-tit", "chaffinch"], dusk: ["blackbird", "wren", "tawny-owl"], night: ["tawny-owl"] };
   let perched = [], waiting = [], oldest = 1, calling = null, callingTimer;
 
-  // Birds change over with the light: small birds by day, an owl after dark.
   function settleIn() {
     perched = FIRST[light].slice(); oldest = 1; calling = null;
-    waiting = light === "night" ? ["tawny-owl"] : shuffled(Object.keys(BIRDS).filter((id) => id !== "tawny-owl" && !perched.includes(id)));
+    waiting = LOW_LIGHT[light] ? shuffled(LOW_LIGHT[light]) : shuffled(Object.keys(BIRDS).filter((id) => id !== "tawny-owl" && !perched.includes(id)));
     drawPerches();
   }
   function drawPerches(fresh = -1) {
@@ -91,7 +102,7 @@
       const bird = BIRDS[id], [x, y] = PERCHES[i], aside = [0, -72, 26, 26, 0][i]; // names keep clear of the leaves and of each other
       const name = make("b", { textContent: bird.name }), perch = make("div", { className: `perch${fresh === i ? " is-new" : ""}` }, make("img", { src: `/heard-a-birdy/assets/kat/${id}.webp`, alt: "", width: bird.w, height: bird.h }), name);
       perch.style.cssText = `left:${x - bird.w * bird.x}px;top:${y - bird.h * bird.y}px;width:${bird.w}px`;
-      name.style.cssText = `left:${bird.w * bird.x + aside}px;top:${bird.h * bird.y + [62, 84, 62, 76, 62][i]}px${i === 1 ? ";width:190px;margin-left:-95px" : ""}`;
+      name.style.cssText = `left:${bird.w * bird.x + aside}px;top:${bird.h * bird.y + [60, 82, 60, 74, 60][i]}px${i === 1 ? ";width:210px;margin-left:-105px" : ""}`;
       if (calling === id) { const ring = make("i"); ring.style.cssText = `left:${bird.bill[0] * 100}%;top:${bird.bill[1] * 100}%`; perch.append(ring); }
       return [perch];
     }));
@@ -128,35 +139,59 @@
   async function arrive(id, asked) {
     if (arrival) return;
     const mine = arrival = { id, timers: [] };
-    const film = $("film"), still = $("still"), goldfinch = id === "goldfinch";
+    const film = $("film"), still = $("still");
     const later = (run, seconds) => mine.timers.push(setTimeout(run, seconds * 1000));
-    let moving = false;
-    if (!calm.matches) {
-      film.src = goldfinch ? "/heard-a-birdy/assets/video/wall-portrait.mp4" : `films/${id}.mp4`;
-      moving = await new Promise((done) => { film.oncanplay = () => done(true); film.onerror = () => done(false); setTimeout(() => done(false), 8000); film.load(); });
-      if (arrival !== mine) return;
-      if (!asked && now.depth > 0) { arrival = null; return; } // someone picked up the remote while it loaded
-      film.playbackRate = goldfinch ? 1.5 : 1;
-      if (moving) moving = await film.play().then(() => true, () => false);
-      if (arrival !== mine) return;
-    }
-    film.hidden = !moving; still.hidden = moving;
-    if (!moving) still.src = `/assets/field-guide/paintings/${id}.webp`;
+    tv.classList.add("is-painting");
+    const cleared = new Promise((done) => { setTimeout(done, 700); });
+    let paper = stage.h < 1100 && (LOW_LIGHT[light] || []).includes(id) ? light : "day";
+    let source = `films/${id}${paper === "day" ? "" : `-${paper}`}.mp4`, whole = "";
+    // Skipping to the end only works everywhere if the whole film is already here.
+    if (calm.matches) source = whole = await fetch(source).then((file) => file.blob()).then(URL.createObjectURL).catch(() => "");
+    if (arrival !== mine) return;
+    let ready = await new Promise((done) => { film.oncanplay = () => done(true); film.onerror = () => done(false); setTimeout(() => done(false), 8000); film.src = source; film.load(); });
+    if (whole) URL.revokeObjectURL(whole);
+    await cleared;
+    if (arrival !== mine) return;
+    const moving = ready && !calm.matches;
+    if (moving) ready = await film.play().then(() => true, () => false);
+    else if (ready) film.currentTime = film.duration - 0.1; // the finished painting, for anyone who prefers less motion
+    if (arrival !== mine) return;
+    film.hidden = !ready; still.hidden = ready;
+    if (!ready) { still.src = `/assets/field-guide/paintings/${id}.webp`; paper = "day"; }
+    $("arrival").dataset.light = paper;
     const fact = (window.__FIELD_GUIDE_BIRDSONG__[id] || {}).fact;
-    $("fact").textContent = fact ? fact.text : "";
     $("fact").classList.remove("is-on");
     $("arrival").hidden = false;
     // Nobody wants an owl from an empty kitchen at two in the morning, so after dark a bird only sings when asked for.
     if (songOn && (asked || light !== "night")) sing(id);
-    later(() => $("fact").classList.add("is-on"), moving ? 8.5 : 0.5);
-    later(land, moving ? 17 : 11);
+    if (fact) later(() => writeNote(fact.text), ready && moving ? 8.5 : 0.5);
+    later(land, ready && moving ? 19 : 12);
+  }
+  // Writes the fact on the paper one line after another, at about the speed of a quick hand.
+  function writeNote(text) {
+    const note = $("fact"), words = text.split(" ").map((word) => make("i", { textContent: word })), lines = [];
+    note.replaceChildren(...words.flatMap((word) => [word, " "]));
+    for (const word of words) {
+      const last = lines[lines.length - 1];
+      if (last && last.top === word.offsetTop) last.text += ` ${word.textContent}`; else lines.push({ top: word.offsetTop, text: word.textContent });
+    }
+    let wait = 0;
+    note.replaceChildren(...lines.map((line) => {
+      const long = line.text.length / 24, span = make("span", { textContent: line.text });
+      span.style.setProperty("--long", `${long}s`); span.style.setProperty("--wait", `${wait}s`); wait += long + 0.12;
+      return span;
+    }));
+    note.classList.add("is-on");
+  }
+  function endFilm() {
+    tv.classList.remove("is-painting");
+    $("film").removeAttribute("src"); $("film").load(); // gives the memory back
   }
   function land() {
     if (!arrival) return;
     const { id, timers } = arrival;
     timers.forEach(clearTimeout); arrival = null; lastSeen = Date.now();
-    $("arrival").hidden = true;
-    $("film").removeAttribute("src"); $("film").load(); // gives the memory back
+    $("arrival").hidden = true; endFilm();
     let spot = perched.indexOf(id);
     if (spot < 0) spot = id === "tawny-owl" ? 2 : perched.indexOf(null);
     if (spot < 0) { spot = oldest; oldest = (oldest + 2) % PERCHES.length; }
@@ -174,6 +209,7 @@
   function show(depth, at) {
     const from = now.at;
     now.depth = depth; now.at = depth > 1 ? at : "painting";
+    if (depth > 0 && arrival && $("arrival").hidden) { arrival = null; endFilm(); } // someone picked up the remote while a bird was on its way
     if (from !== now.at) { hush(); if (from === "day" && heard) heard.stop(); }
     for (const name of Object.keys(SCREENS)) $(name).hidden = name !== now.at;
     tv.classList.toggle("menu-on", depth === 1);
@@ -274,7 +310,7 @@
     // Keep the place in the middle of the space beside the card. On the right, the map's edge may slide in behind the card.
     const grow = Math.max(1, (stage.w + 36) / MAP.w, (stage.h + 36) / MAP.h), w = MAP.w * grow, h = MAP.h * grow;
     const edge = 18; // the scan's own edge stays out of sight
-    const x = Math.min(-edge, Math.max(stage.w - w - 640, (stage.w - 750) / 2 - w * px / 100)), y = Math.min(-edge, Math.max(stage.h - h + edge, stage.h / 2 - h * py / 100));
+    const x = Math.min(-edge, Math.max(stage.w - w - 640, (stage.w - 784) / 2 - w * px / 100)), y = Math.min(-edge, Math.max(stage.h - h + edge, stage.h / 2 - h * py / 100));
     world.style.cssText = `width:${w}px;height:${h}px;transform:translate(${Math.round(x)}px,${Math.round(y)}px)`;
     for (const pin of $("pins").children) pin.classList.toggle("is-on", pin.dataset.place === pick.place);
 
@@ -284,7 +320,7 @@
     const month = new Date().getMonth() + 1;
     const look = (window.__FIELD_GUIDE_BY_FEATURE__[pick.place] || []).map((item) => byId.get(item.id)).filter((item) => item && inMonth(item.months, month)).slice(0, 4).map((item) => inSentence(item.commonName));
     const text = make("div", {}, make("h2", { textContent: name }), make("p", { textContent: words }));
-    if (look.length) text.append(make("p", { textContent: `In ${MONTH[month - 1]}, look for ${look.join(", ").replace(/, ([^,]*)$/, " and $1")}.` }));
+    if (look.length) text.append(make("p", { className: "season", textContent: `In ${MONTH[month - 1]}, look for ${look.join(", ").replace(/, ([^,]*)$/, " and $1")}.` }));
     if ($("place").dataset.place !== pick.place) { $("place").dataset.place = pick.place; $("place").replaceChildren(figure, text); }
   }
   // The nearest place in the direction of the arrow.
@@ -426,7 +462,7 @@
     if (document.hidden || !navigator.wakeLock || (lock && !lock.released)) return;
     try { lock = await navigator.wakeLock.request("screen"); } catch (_) { /* not allowed here */ }
   }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) hush(); else { stayAwake(); followSun(); } });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hush(); else { stayAwake(); tellTime(); followSun(); } });
 
   let minutes = 0, version;
   const versionNow = () => fetch("tv.js", { method: "HEAD", cache: "no-store" }).then((answer) => (answer.ok ? answer.headers.get("etag") : version), () => version);
@@ -438,7 +474,7 @@
   }, 60000);
   versionNow().then((tag) => { version = tag; });
 
-  followSun();
+  everyMinute(); followSun();
   window.addEventListener("resize", fit); fit();
   hint(); stayAwake();
   const start = history.state || {};
