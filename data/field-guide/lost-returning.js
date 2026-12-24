@@ -4,6 +4,7 @@
 //   lost    when and why it went
 //   now     where the nearest ones are today
 //   needs   what it would take at Hooke
+// `onFarmMap` links the page to the animal's place on the farm map (missing.js).
 window.__FIELD_GUIDE__.species.push(...[
  {
   "id": "water-vole",
@@ -16,6 +17,7 @@ window.__FIELD_GUIDE__.species.push(...[
   },
   "group": "mammals",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Britain has lost around 90% of its water voles since the 1970s, to American mink and to the loss of soft, plant-filled banks.",
@@ -70,6 +72,7 @@ window.__FIELD_GUIDE__.species.push(...[
   },
   "group": "mammals",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Numbers in Britain fell by 70% between 2000 and 2022, as hedges were cut hard and woods grew dark and cut off from each other.",
@@ -157,6 +160,7 @@ window.__FIELD_GUIDE__.species.push(...[
   },
   "group": "mammals",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "returning",
    "lost": "Hunted to extinction in Britain by the 16th century, for its fur, meat and scent glands.",
@@ -284,6 +288,7 @@ window.__FIELD_GUIDE__.species.push(...[
   },
   "group": "birds",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "returning",
    "lost": "Stopped breeding in Britain about 400 years ago, after the marshes were drained and the birds were hunted for feasts.",
@@ -522,6 +527,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "group": "butterflies-moths",
   "kind": "butterfly",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Its numbers in England have fallen by more than half since 1982, as flower-rich damp grassland was ploughed, drained or left ungrazed.",
@@ -624,6 +630,7 @@ window.__FIELD_GUIDE__.species.push(...[
   },
   "group": "insects",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Fading from the countryside as grass is mown too often and night-time lights hide the females' glow.",

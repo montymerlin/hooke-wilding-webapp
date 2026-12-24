@@ -41,6 +41,8 @@
     <script src="./arrival.js?v=atlas-controls"></script>
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <script defer src="./wildlife.js?v=verge-2"></script>
+    <link rel="stylesheet" href="./missing.css?v=1" />
+    <script defer src="./missing.js?v=1"></script>
   </head>
   <body class="page-map">
     <div class="atlas-arrival" id="meadowEntrance">
@@ -128,8 +130,17 @@
               <button type="button" id="atlasZoom" aria-pressed="false">Zoom in</button>
               <button type="button" id="btnTour">Tour</button>
               <button type="button" id="togglePins">Hide pins</button>
+              <button type="button" id="toggleMissing" aria-pressed="false">Show who’s missing</button>
             </div>
           </div>
+          <p class="missing-note" id="missingNote" hidden>In pencil: animals missing from Hooke, or not seen here yet. <span class="hint-hover">Point at one to see it in colour.</span><span class="hint-touch">Tap one to see it in colour.</span></p>
+          <section class="missing-card" id="missingCard" aria-labelledby="missingName" tabindex="-1" hidden>
+            <button class="missing-card__close" id="missingClose" type="button" aria-label="Close">×</button>
+            <span class="missing-card__status" id="missingStatus"></span>
+            <h2 class="missing-card__name" id="missingName"></h2>
+            <p class="missing-card__text" id="missingText"></p>
+            <a class="missing-card__link" id="missingLink">Read its page in the field guide</a>
+          </section>
           <aside class="tour-panel" id="tourPanel" aria-label="Tour" hidden>
             <div class="tour-panel__header">
               <div class="tour-panel__kicker">Map mini-tour</div>

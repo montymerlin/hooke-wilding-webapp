@@ -624,6 +624,8 @@
     if (!story) return;
     const rows = [["What happened", story.lost], ["Where it is now", story.now], ["What it would take at Hooke", story.needs]];
     wrap.replaceChildren(...rows.map(([label, text]) => make("div", {}, make("dt", { text: label }), make("dd", { text }))));
+    if (selected.onFarmMap) wrap.lastElementChild.append(make("dd", {},
+      make("a", { className: "guide-map-link", href: "./index.html?missing=" + selected.id + "#farm-map", text: "Find it on the farm map" })));
   }
 
   function renderMonths() {

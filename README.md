@@ -29,6 +29,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - Click map pins or cards to open a feature.
   - Search and tag filters sit in the Wilding features header above the full-width card grid.
   - The farm map opens full screen with pins, zoom and tour controls. Portrait screens open on a pannable view, with Fit map available to show the whole painting.
+  - "Show who's missing" puts six lost or returning animals on the farm map, in pencil. They are listed in `missing.js`, with pictures in `assets/explore/missing/` (`<id>.webp` in colour and `<id>-pencil.webp`). When one comes back to Hooke, add `back: true` to it and it stays painted.
   - “Tour” mode steps through pinned features.
   - Opening or reloading Explore directly plays a full-window meadow entrance. Internal navigation, feature links and reduced motion open straight on the map. “Replay meadow entrance” and `?entrance=replay` also work with reduced motion, showing a still meadow that visitors can dismiss.
   - Feature readers support enlargement, the original board and transcript, seasonal notes and photos. Link directly to a feature with `?feature=the-bat-egg`. Browser Back returns to Explore.
