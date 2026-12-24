@@ -8,8 +8,11 @@ stick can play a film smoothly where it would struggle to paint in the browser.
 A film fills the whole screen. Its paper carries on past the edges of the painting, wide enough for a
 browser window that is short because of its address bar, and leaves room on the left for a note.
 
-    python3 tools/build_tv_films.py            # every bird
-    python3 tools/build_tv_films.py robin jay  # just these
+By day the paper is plain. At dawn, at dusk and after dark the bird is painted straight on to the sky that
+the TV page shows behind the branch (tv/img/sky-*.webp, so run build_tv_images.py first if a sky changes).
+
+    python3 tools/build_tv_films.py                  # every film
+    python3 tools/build_tv_films.py robin wren-dusk  # just these
 
 Needs numpy, opencv-python-headless and ffmpeg. The goldfinch is Kat's own film of the painting, from
 heard-a-birdy/assets/video/, laid on the same wide paper and played a little faster.
@@ -28,6 +31,7 @@ FPS, SECONDS, SIZE = 25, 14.6, (1536, 720)
 PAGE, LEFT = (1440, 675), 395  # the whole sheet, and where the 900 by 675 painting starts on it
 PAPER = np.array([243, 237, 230], np.float32)
 PENCIL = np.array([92, 88, 86], np.float32)
+CHALK = np.array([226, 220, 200], np.float32)  # for drawing on a night sky
 
 # Where the cut-out bird in heard-a-birdy/assets/kat/ sits on the full painting (scale, x, y), which
 # way its head points, and the box around its handwritten name (x0, y0, x1, y1).
@@ -44,6 +48,10 @@ BIRDS = {
     "great-tit": ((1.374, 196, 66), "left", (348, 570, 552, 638)),
     "long-tailed-tit": ((1.518, 31, 99), "right", (332, 548, 615, 618)),
 }
+
+
+# The birds that are about when the light is low. tv/tv.js has the same list.
+LOW_LIGHT = {"dawn": ["song-thrush", "wren", "great-tit", "chaffinch"], "dusk": ["blackbird", "wren", "tawny-owl"], "night": ["tawny-owl"]}
 
 
 def smooth(x, low, high):
@@ -122,6 +130,23 @@ def inside(h, w, soft=46):
     return smooth(np.minimum(y[:, None], x[None]).astype(np.float32), 0, soft)
 
 
+def sky_page(light):
+    """The page's sky at the size of the sheet. A 16 by 9 screen shows the middle of it, so the two line up."""
+    sky = cv2.cvtColor(cv2.imread(str(ROOT / f"tv/img/sky-{light}.webp")), cv2.COLOR_BGR2RGB)
+    w, h = PAGE
+    half = h * 8 / 9
+    sky = cv2.resize(sky, (round(half * 2), h), interpolation=cv2.INTER_AREA)
+    away = np.arange(w, dtype=np.float32) + 0.5 - w / 2  # the last of it is drawn out sideways to reach the edge of the sheet
+    away = np.sign(away) * np.interp(np.abs(away), [0, half * 0.6, w / 2], [0, half * 0.6, half - 1])
+    x, y = np.meshgrid((away + half - 0.5).astype(np.float32), np.arange(h, dtype=np.float32))
+    return cv2.remap(sky, x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+
+
+def lay(under, over, amount):
+    amount = amount[..., None]
+    return under * (1 - amount) + over * amount
+
+
 def encoder(name):
     OUT.mkdir(parents=True, exist_ok=True)
     return subprocess.Popen(
@@ -159,9 +184,10 @@ def finish(name, out):
     return name, (OUT / f"{name}.mp4").stat().st_size // 1024
 
 
-def film(name):
-    if name == "goldfinch":
+def film(title):
+    if title == "goldfinch":
         return goldfinch()
+    name, light = next(((title[:-len(light) - 1], light) for light in LOW_LIGHT if title.endswith(f"-{light}")), (title, "day"))
     (scale, x, y), head, box = BIRDS[name]
     picture = cv2.cvtColor(cv2.imread(str(ROOT / f"assets/field-guide/paintings/{name}.webp")), cv2.COLOR_BGR2RGB).astype(np.float32)
     h, w = picture.shape[:2]
@@ -173,6 +199,7 @@ def film(name):
     bird = np.zeros((h, w), np.uint8)
     ch, cw = min(cut.shape[0], h - y), min(cut.shape[1], w - x)
     bird[y:y + ch, x:x + cw] = cut[:ch, :cw]
+    body = cv2.GaussianBlur(cv2.erode(bird, np.ones((3, 3), np.uint8)), (0, 0), 0.7).astype(np.float32) / 255
     bird = cv2.GaussianBlur(cv2.dilate(bird, np.ones((7, 7), np.uint8)), (0, 0), 1.5).astype(np.float32) / 255
 
     grey = cv2.cvtColor(picture.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
@@ -210,11 +237,25 @@ def film(name):
     picture = picture * keep + under * (1 - keep)
     hidden = cv2.GaussianBlur(cv2.dilate(covered, np.ones((13, 13), np.uint8)), (0, 0), 3)[..., None]
     blank = picture * (1 - hidden) + under * hidden
-    out = encoder(name)
-
-    def lay(under, over, amount):
-        amount = amount[..., None]
-        return under * (1 - amount) + over * amount
+    pencil = PENCIL
+    if light != "day":
+        page = sky_page(light)
+        sky = page[:, LEFT:LEFT + w].copy()
+    if light in ("dawn", "dusk"):  # watercolour lets the sky through; the bird is thicker paint, so it keeps more of its colour
+        through = (1 - 0.6 * bird)[..., None]
+        wet = sky / PAPER * through + 1 - through
+        picture, soft, blank = picture * wet, soft * wet, blank / PAPER * sky
+    if light == "night":  # moonlit paint, with chalk for whatever was drawn in ink
+        pencil, blank = CHALK, sky
+        moon = smooth(cv2.GaussianBlur(sky.min(2), (0, 0), 1), 140, 180)  # it shines in front of the colour, and behind the bird
+        around = painted * (1 - body) * (1 - words) * (1 - moon)
+        ink = np.maximum(around * dark, smooth(-grey, -205, -110) * words)
+        moonlit = lay(sky, picture * np.array([0.56, 0.62, 0.72], np.float32), around * (1 - dark) * 0.9)
+        moonlit = lay(moonlit, CHALK, ink * 0.92)
+        picture = lay(moonlit, picture * np.array([0.9, 0.92, 0.97], np.float32), body)
+        soft = soft * np.array([0.66, 0.7, 0.8], np.float32)
+        colour, lines = colour * (1 - bird), lines * smooth(body, 0.2, 0.6)
+    out = encoder(title)
 
     for n in range(int(FPS * SECONDS)):
         t = n / FPS
@@ -223,7 +264,7 @@ def film(name):
             frame = lay(frame, picture, colour * np.clip((t - t_colour) / 0.22, 0, 1))
         if t > 4.5:
             frame = lay(frame, soft, bird * 0.88 * np.clip((t - t_wash) / 0.5, 0, 1))
-        frame = lay(frame, PENCIL, lines * (0.8 - 0.45 * smooth(t, 5, 8)) * np.clip((t - t_pencil) / 0.12, 0, 1))
+        frame = lay(frame, pencil, lines * (0.8 - 0.45 * smooth(t, 5, 8)) * np.clip((t - t_pencil) / 0.12, 0, 1))
         if t > 4.9:
             frame = lay(frame, picture, twig * np.clip((t - t_twig) / 0.1, 0, 1))
         if t > 7:
@@ -235,11 +276,11 @@ def film(name):
             frame = frame * (1 - a) + picture * a
         page[:, LEFT:LEFT + w] = frame
         out.stdin.write(cv2.resize(np.clip(page, 0, 255).astype(np.uint8), SIZE, interpolation=cv2.INTER_CUBIC).tobytes())
-    return finish(name, out)
+    return finish(title, out)
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or [*BIRDS, "goldfinch"]
+    names = sys.argv[1:] or [*BIRDS, "goldfinch", *(f"{bird}-{light}" for light, birds in LOW_LIGHT.items() for bird in birds)]
     cv2.setNumThreads(1)
     with ProcessPoolExecutor(4) as pool:
         for name, size in pool.map(film, names):

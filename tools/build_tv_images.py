@@ -125,7 +125,7 @@ def paper_and_skies():
             sky *= wash(size, colour, centre, reach, strength, seed, stretch, edge)
         if name == "night":  # a full moon left as bare paper, with its light bleeding into the damp sky
             y, x = np.mgrid[0:1080, 0:1920].astype(np.float32)
-            far = np.hypot(x - 1530 + noise(size, 60, 131) * 2.5, y - 215 + noise(size, 60, 132) * 2.5)
+            far = np.hypot(x - 870 + noise(size, 60, 131) * 2.5, y - 225 + noise(size, 60, 132) * 2.5)
             glow = (0.34 * np.exp(-far / 120) + 0.10 * np.exp(-far / 330))[..., None]
             sky = sky * (1 - glow) + np.array([236, 228, 200]) * glow
             disc = np.clip((62 - far) / 3, 0, 1)[..., None]
