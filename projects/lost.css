@@ -1,0 +1,128 @@
+/* Lost and returning: a naturalist's page where the paint drains away and comes back. */
+.story--lost {
+  --ground: #f6f1e4;
+  --text: #22372c;
+  --quiet: #5b6a5e;
+  --line: #cfccb8;
+  --mark: #a8432b;
+}
+.story--lost .topbar { background: var(--ground); border-color: var(--line); }
+
+/* Opening */
+.story--lost .opening h1 .pencil { color: transparent; -webkit-text-stroke: 1.5px #7d8a80; }
+.story--lost .opening h1 i { display: block; }
+.opening__art { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.opening__crane { position: absolute; right: max(2vw, calc(50vw - 660px)); bottom: -1vh; height: min(92%, 78vw); aspect-ratio: 640 / 972; }
+.opening__crane img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening__branch { position: absolute; top: -9vh; left: 41%; width: min(17vw, 260px); }
+.opening__branch img { display: block; width: 100%; height: auto; opacity: .8; }
+
+/* Paint over pencil. --k is how much paint is left: it drains down the page and rises again. */
+.beast__paint {
+  --edge: calc(var(--k, 1) * 128% - 28%);
+  -webkit-mask-image: linear-gradient(to top, #000 var(--edge), transparent calc(var(--edge) + 28%));
+  mask-image: linear-gradient(to top, #000 var(--edge), transparent calc(var(--edge) + 28%));
+}
+.has-story .opening__crane .beast__paint { animation: fill-up 3.4s .5s cubic-bezier(.4, 0, .3, 1) both; }
+@property --k { syntax: "<number>"; inherits: true; initial-value: 1; }
+@keyframes fill-up { from { --k: 0; } to { --k: 1; } }
+
+/* The valley */
+.valley .scene__stage { background: var(--ground); }
+.valley__land, .valley__land img, .valley__river, .valley__beasts, .valley__hush { position: absolute; inset: 0; width: 100%; height: 100%; }
+.valley__land img { object-fit: cover; object-position: 50% 100%; }
+.valley__copy { position: absolute; z-index: 3; top: calc(var(--bar) + clamp(8px, 2.4vh, 26px)); left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); width: min(33vw, 460px); transition: opacity .4s; }
+.valley__copy::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -90px -400px; background: radial-gradient(closest-side, #f6f1e4 45%, #f6f1e4d9 62%, #f6f1e400); }
+.valley__year { font: 400 clamp(76px, 11vw, 176px)/.82 var(--display); letter-spacing: -.045em; color: var(--mark); }
+.valley__copy .steps { margin-top: clamp(14px, 2.4vh, 26px); min-height: 190px; }
+.valley__copy h3 { font-size: clamp(29px, 2.7vw, 42px); line-height: 1.02; letter-spacing: -.015em; }
+.valley__copy li p { max-width: 36ch; margin-top: 10px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
+
+.beast { position: absolute; left: var(--x); right: var(--r); top: var(--t); bottom: var(--b); width: var(--w); }
+.beast__art { position: relative; }
+.beast__art img { display: block; width: 100%; height: auto; }
+.beast__art .beast__paint { position: absolute; inset: 0; height: 100%; }
+.has-story .beast__pencil { opacity: calc(.55 + .45 * (1 - var(--k, 1))); }
+.beast figcaption { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: max-content; max-width: 220px; padding: 3px 10px; border-radius: 4px; background: #f6f1e4e6; color: var(--text); font-size: 13px; line-height: 1.35; text-align: center; }
+.beast figcaption b { display: block; font: italic 400 19px/1.1 var(--display); }
+.beast--nightingale { --x: 45%; --t: calc(var(--bar) - 5vh); --w: min(15.5vw, 34vh); }
+.beast--crane { --r: 1.5%; --b: 9%; --w: min(27vw, 47vh); }
+.beast--beaver { --x: 2.5%; --b: 7%; --w: min(27vw, 50vh); }
+.beast--vole { --x: 33%; --b: 6%; --w: min(16.5vw, 31vh); }
+.beast--otter { --x: 55%; --b: 6%; --w: min(21vw, 41vh); }
+.beast--fritillary { --x: 37.5%; --t: 47%; --w: min(8vw, 16vh); }
+.beast--nightingale figcaption { top: auto; bottom: 2%; left: 82%; }
+.beast--fritillary .beast__art { rotate: -14deg; }
+
+/* The quiet in the middle */
+.valley__hush { z-index: 4; pointer-events: none; }
+.hush { display: grid; place-content: center; justify-items: center; height: 100%; padding: var(--bar) var(--gutter) 0; text-align: center; opacity: var(--hush, 0); background: radial-gradient(75% 65% at 50% 46%, #f6f1e4 35%, #f6f1e4e0 62%, #f6f1e499); }
+html:not(.has-story) .hush { opacity: 1; }
+.hush h2 { max-width: 13ch; font-size: clamp(54px, 9vw, 148px); line-height: .92; letter-spacing: -.035em; }
+.hush p { max-width: 36ch; margin-top: 24px; font-size: clamp(18px, 1.5vw, 22px); }
+
+/* What a vole needs */
+.needs { padding-top: clamp(110px, 20vh, 220px); }
+.needs__intro { max-width: 52ch; margin-top: 24px !important; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; }
+.need { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(26px, 6vw, 110px); padding-block: clamp(56px, 11vh, 120px); }
+.need__figure { font: 400 clamp(46px, 5.6vw, 88px)/.95 var(--display); letter-spacing: -.03em; }
+.need__figure + p { max-width: 38ch; margin-top: 16px; font-size: 18px; line-height: 1.55; }
+.need svg { display: block; width: 100%; height: auto; }
+.need__herd image { opacity: var(--on, 1); }
+.need text { font: 500 17px var(--sans); fill: var(--text); }
+.reach__line { fill: none; stroke: #5f9ab2; stroke-width: 13; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--d, 1)); }
+.reach__farm { fill: none; stroke: var(--mark); stroke-width: 13; stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--f, 1)); }
+.need__ring { max-height: 72vh; }
+.ring__fill { fill: #dfe3c8; opacity: var(--d, 1); }
+.ring__line { fill: none; stroke: #74845f; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--d, 1)); }
+.ring__radius { stroke: #74845f; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--d, 1)); }
+.ring__farm { fill: var(--mark); }
+
+/* What we can do */
+.routes { padding-block: clamp(40px, 8vh, 90px) 0; }
+.route { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 5vw, 90px); margin-top: clamp(56px, 10vh, 110px); }
+.route__head { position: sticky; top: calc(var(--bar) + 30px); align-self: start; }
+.route__head h3 { font-size: clamp(36px, 3.6vw, 56px); line-height: 1; letter-spacing: -.02em; }
+.route__head p { max-width: 26ch; margin-top: 12px; color: var(--quiet); }
+.route dl { margin: 0; border-bottom: 1px solid var(--line); }
+.route dl > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 8px 30px; align-items: baseline; padding: 20px 0 22px; border-top: 1px solid var(--line); }
+.route dt { font: 400 clamp(29px, 2.8vw, 44px)/1 var(--display); letter-spacing: -.015em; }
+.route dd { margin: 0; max-width: 44ch; line-height: 1.55; }
+.next-project--sky { background: #c6dbe2; color: #1c3440; }
+
+@media (max-width: 900px) {
+  .route { grid-template-columns: 1fr; }
+  .route__head { position: static; }
+  .need { grid-template-columns: 1fr; }
+  .need__ring { max-width: 420px; margin-inline: auto; }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .opening__crane { right: -16vw; bottom: 25%; height: 66%; }
+  .opening__branch { left: 4%; top: -7vh; width: 33vw; }
+  .story--lost .opening .wrap { position: relative; }
+  .story--lost .opening .wrap::before { content: ""; position: absolute; z-index: -1; inset: -12% 0 -30%; background: linear-gradient(#f6f1e400, #f6f1e4 34%); }
+  .valley__copy { width: calc(100% - 2 * var(--gutter)); top: calc(var(--bar) + 10px); }
+  .valley__copy::before { inset: -80px -30px -30px; background: linear-gradient(#f6f1e4 80%, #f6f1e400); }
+  .valley__year { font-size: 82px; }
+  .valley__copy .steps { margin-top: 8px; min-height: 128px; }
+  .valley__copy h3 { font-size: 29px; }
+  .valley__copy li p { margin-top: 6px; font-size: 16px; line-height: 1.42; }
+  .beast figcaption { padding: 2px 6px; font-size: 12px; }
+  .beast figcaption b { font-size: 16px; }
+  .beast--nightingale { --x: 5%; --t: 39%; --w: min(27vw, 17vh); }
+  .beast--crane { --r: -2%; --b: 26%; --w: min(47vw, 27vh); }
+  .beast--beaver { --x: -3%; --b: 19%; --w: min(58vw, 36vh); }
+  .beast--vole { --x: 5%; --b: 5%; --w: min(38vw, 24vh); }
+  .beast--otter { --x: auto; --r: -4%; --b: 5%; --w: min(52vw, 33vh); }
+  .beast--fritillary { --x: 40%; --t: 45%; --w: 18vw; }
+  .beast--nightingale figcaption { bottom: -4%; left: 60%; }
+  .route dl > div { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .has-story .opening__crane .beast__paint { animation: none; }
+}
+
+/* Small phones: names only, so the labels don't sit on each other. */
+@media (max-width: 740px) and (max-height: 700px) { .beast figcaption span { display: none; } }
+/* A phone on its side has room for the animals or their labels, not both. */
+@media (max-height: 519px) and (min-width: 560px) { .beast figcaption { display: none; } }

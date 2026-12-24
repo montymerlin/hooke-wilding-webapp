@@ -1,0 +1,96 @@
+/* The Hooke wilding agent: a barn owl, a lamp and a lot of paper. */
+.story--night {
+  --ground: #131f2d;
+  --text: #f3ecd8;
+  --quiet: #b3bdb9;
+  --line: #3d4d5a;
+  --mark: #efbf62;
+  --leaf: #86a56a;
+  --paper-slip: #f1e8d0;
+  --slip-ink: #2b3a40;
+}
+.story--night .topbar { border-color: #31414f; background: rgb(19 31 45 / .985); color: var(--text); }
+.story--night .topbar .farm-brand, .story--night .topbar__actions a { color: var(--text); }
+.story--night .topbar__actions a:hover, .story--night .topbar__actions a[aria-current] { background: #2b3c4c; color: #fff; }
+.story--night .crumb a { color: inherit; }
+
+.dusk { background: radial-gradient(44vw 62vh at 78% 40%, rgb(239 199 118 / .26), transparent 72%), linear-gradient(#0f1a27, #1a2b3a 70%, #131f2d); }
+.dusk h1 { max-width: 8ch; font-size: clamp(66px, 11vw, 178px); }
+.dusk__owl { position: absolute; z-index: -1; right: max(3vw, calc(50vw - var(--page-width) / 2)); bottom: 6vh; width: min(42vw, 620px, 62vh); }
+.dusk__owl img { position: relative; z-index: 1; display: block; width: 100%; height: auto; margin-bottom: -13.5%; translate: calc(var(--p, 0) * 10px) 0; rotate: calc(var(--p, 0) * -2deg); transform-origin: 62% 96%; }
+.dusk__owl svg { display: block; width: 100%; height: auto; }
+
+/* The papers */
+.papers .scene__stage { background: linear-gradient(#131f2d, #18283a 60%, #131f2d); }
+.papers .scene__stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(42vw 60vh at 70% 50%, rgb(239 199 118 / .3), transparent 74%); opacity: var(--lamp, 0); }
+.papers__air { position: absolute; inset: 0; width: 100%; height: 100%; }
+.papers__copy { position: absolute; z-index: 2; top: 0; bottom: 0; left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); width: min(31vw, 440px); display: grid; align-content: center; padding-top: var(--bar); }
+.papers__copy .steps { min-height: 42vh; }
+.papers__copy h2 { font-size: clamp(42px, 4.6vw, 72px); line-height: .96; letter-spacing: -.028em; }
+.papers__copy li p { max-width: 34ch; margin-top: 20px; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.55; }
+
+.sheet { position: absolute; z-index: 3; left: 47%; top: calc(var(--bar) + (100svh - var(--bar)) * .5); width: min(43vw, 600px); translate: 0 -50%; }
+.has-story .sheet { visibility: hidden; opacity: 0; }
+.has-story .is-reading .sheet { visibility: visible; opacity: var(--shown, 0); transform: translate(var(--off, 0), var(--lift, 0)) rotate(var(--tip, 0deg)); }
+.sheet__page { position: relative; padding: clamp(22px, 2.6vw, 40px); background: var(--paper-slip); color: var(--slip-ink); box-shadow: 0 30px 80px rgb(0 0 0 / .38); }
+.sheet__label { font-weight: 600; color: #7a4a14; }
+.sheet h3 { margin: 8px 0 16px; font-size: clamp(27px, 2.5vw, 38px); line-height: 1.02; letter-spacing: -.015em; }
+.sheet__page > p:not(.sheet__label, .sheet__note) { margin-top: 11px; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.45; }
+.sheet b { display: block; font-weight: 600; }
+.sheet a { color: inherit; text-underline-offset: 3px; }
+.sheet__sources b { display: inline; margin-right: 4px; }
+.sheet__mark, .sheet__sign { position: absolute; overflow: visible; fill: none; stroke: #a8432b; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.sheet__mark { left: calc(100% - 46px); top: 46%; width: 60px; }
+.sheet__sign { right: 7%; bottom: 3.5%; width: 118px; }
+.sheet__mark path, .sheet__sign path { stroke-dasharray: 1; }
+.has-story .sheet__mark path { opacity: min(1, var(--pencil, 0) * 20); stroke-dashoffset: calc(1 - var(--pencil, 0)); }
+.has-story .sheet__sign path { opacity: min(1, var(--signed, 0) * 20); stroke-dashoffset: calc(1 - var(--signed, 0)); }
+.sheet__owl { position: absolute; right: 7%; bottom: calc(100% - 13px); width: 160px; height: auto; opacity: var(--owl, 1); }
+.sheet__note { position: absolute; left: calc(100% + 22px); top: 46%; width: 118px; color: #f0a27f; font: italic 400 23px/1 var(--display); rotate: -5deg; opacity: var(--pencil, 1); }
+
+@media (min-width: 741px) and (min-height: 800px) { .sheet { top: calc(var(--bar) + (100svh - var(--bar)) * .56); } }
+@media (max-width: 1240px), (max-height: 799px) { .sheet__owl, .sheet__mark, .sheet__note { display: none; } }
+
+/* Two parts */
+.apart { padding-top: clamp(100px, 18vh, 200px); }
+.apart__halves { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(34px, 6vh, 70px); }
+.apart__half { display: grid; align-content: end; gap: 16px; min-height: min(62vh, 560px); padding: clamp(26px, 4.4vw, 70px); }
+.apart__half h3 { max-width: 12ch; font-size: clamp(42px, 4.8vw, 78px); line-height: .95; letter-spacing: -.03em; }
+.apart__half p { max-width: 36ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; }
+.apart__half--known { background: #f1e8d0; color: #1f3036; padding-left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); }
+.apart__half--case { background: #35563f; color: #f5efdc; }
+
+.rules { padding-block: clamp(100px, 18vh, 200px); }
+.rules h2 { font: 600 19px/1.3 var(--sans); }
+.rules ul { display: grid; gap: clamp(24px, 4.4vh, 46px); margin: clamp(26px, 4vh, 44px) 0 0; padding: 0; list-style: none; }
+.rules li { max-width: 25ch; font: 400 clamp(36px, 5vw, 80px)/1 var(--display); letter-spacing: -.022em; text-wrap: balance; }
+
+.first ul { display: grid; margin: clamp(34px, 6vh, 64px) 0 0; padding: 0; list-style: none; }
+.first li { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 60px; padding-block: clamp(20px, 3.4vh, 36px); border-top: 1px solid var(--line); }
+.first h3 { font-size: clamp(30px, 3.4vw, 52px); line-height: 1; letter-spacing: -.015em; }
+.first li p { max-width: 46ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; }
+.first__note { max-width: 56ch; margin-top: 22px !important; color: var(--quiet); }
+.story--night main a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.story--night main a:not(.next-project) { color: inherit; }
+.next-project--lost { background: #f6f1e4; color: #22372c; }
+
+/* Not enough height to centre the page: hang it from the top, and the script slides it up to be read. */
+@media (min-width: 741px) and (min-aspect-ratio: 4/5) and (max-height: 680px) { .sheet { top: calc(var(--bar) + 16px); translate: none; } }
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .dusk { align-content: end; }
+  .dusk__owl { right: -4vw; bottom: auto; top: 3vh; width: min(74vw, 42svh); }
+  .dusk h1 { font-size: clamp(58px, 17vw, 110px); }
+  .papers .scene__stage::before { background: radial-gradient(90vw 46vh at 50% 68%, rgb(239 199 118 / .3), transparent 74%); }
+  .papers__copy { top: calc(var(--bar) + 18px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
+  .papers__copy .steps { min-height: 0; }
+  .papers__copy h2 { font-size: 36px; }
+  .papers__copy li p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .sheet { left: 0; right: 0; top: calc(var(--bar) + 205px); width: min(100% - 2 * var(--gutter), 560px); margin-inline: auto; translate: none; }
+  .sheet__page { padding: 18px 18px 46px; }
+  .sheet h3 { font-size: 24px; margin: 4px 0 10px; }
+  .sheet__page > p:not(.sheet__label, .sheet__note) { margin-top: 8px; font-size: 13.5px; line-height: 1.38; }
+  .sheet__label { font-size: 14px; }
+  .sheet__sign { width: 84px; }
+  .apart__halves, .first li { grid-template-columns: 1fr; }
+  .apart__half { min-height: 0; padding: 60px var(--gutter); }
+}

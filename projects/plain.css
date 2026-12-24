@@ -1,0 +1,13 @@
+/* Loaded only when scripts are off: each scene becomes an ordinary list of its steps. */
+.scene { height: auto; margin-top: 0 !important; }
+.scene .scene__stage { position: relative; height: auto; min-height: 0; overflow: visible; padding: 60px max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); }
+.scene .scene__stage::before, .scene .scene__stage::after, .scene canvas, .valley__land, .valley__river, .valley__beasts, .valley__still { display: none !important; }
+.scene .steps { display: grid; gap: 34px; min-height: 0 !important; }
+.scene .steps h2, .scene .steps h3 { font-size: clamp(30px, 3.4vw, 46px); }
+.swarm__copy, .valley__copy, .papers__copy, .valley__title, .valley__hush, .sheet { position: static; width: auto; height: auto; max-width: 620px; padding: 0; translate: none; }
+.valley__copy::before { display: none; }
+.valley__title, .valley__hush, .sheet { margin-block: 40px; }
+.valley__hush { background: none; }
+[data-year], .valley__year, .bed__key, .news, .log, .ladder, .standing h3 + .log { display: none; }
+.standing__grid > div:first-child, .standing__next { display: none; }
+.valley__title.wrap { margin-inline: 0; }

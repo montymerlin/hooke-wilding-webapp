@@ -1,0 +1,88 @@
+/* Counting butterflies: open sky, then a notebook, then night. */
+.story--sky {
+  --ground: #c9dde4;
+  --text: #17303c;
+  --quiet: #3f5a66;
+  --line: #9fbac4;
+  --mark: #c2410c;
+  --leaf: #7f9a5e;
+}
+.story--sky .topbar { background: #c9dde4; border-color: #aac4cd; }
+.story--sky .topbar__actions a:hover, .story--sky .topbar__actions a[aria-current] { background: #e4eff2; }
+
+/* A cut-out butterfly with a wing on each side of its body. */
+.fly { position: absolute; display: flex; width: var(--w); aspect-ratio: var(--ratio); perspective: 700px; rotate: var(--turn, 0deg); translate: 0 calc(var(--p, .35) * var(--rise, -60) * 1vh); }
+.fly i { flex: 1; background: var(--pic) 0 0 / 200% 100% no-repeat; transform-origin: 100% 50%; animation: wing-l var(--beat, 3.4s) var(--wait, 0s) ease-in-out infinite; }
+.fly i + i { background-position: 100% 0; transform-origin: 0 50%; animation-name: wing-r; }
+@keyframes wing-l { 0%, 58%, 100% { transform: rotateY(6deg); } 66%, 82% { transform: rotateY(66deg); } 74%, 90% { transform: rotateY(8deg); } }
+@keyframes wing-r { 0%, 58%, 100% { transform: rotateY(-6deg); } 66%, 82% { transform: rotateY(-66deg); } 74%, 90% { transform: rotateY(-8deg); } }
+.opening__flight { position: absolute; inset: 0; z-index: -1; overflow-x: clip; pointer-events: none; }
+.fly--0 { --w: min(36vw, 560px); right: 4%; top: 12%; --turn: -22deg; --rise: -34; --beat: 5.1s; }
+.fly--1 { --w: min(23vw, 350px); left: 38%; top: 5%; --turn: 24deg; --rise: -70; --beat: 4.3s; --wait: -1.2s; }
+.fly--2 { --w: min(10vw, 150px); left: 62%; top: 47%; --turn: -48deg; --rise: -110; --beat: 2.9s; --wait: -.7s; }
+.fly--3 { --w: min(16vw, 240px); right: 3%; bottom: 7%; --turn: 14deg; --rise: -90; --beat: 3.7s; --wait: -2s; }
+.fly--4 { --w: min(19vw, 290px); left: 4%; top: 9%; --turn: -12deg; --rise: -50; --beat: 4.6s; --wait: -3s; }
+.fly--5 { --w: min(9vw, 130px); left: 29%; top: 33%; --turn: 40deg; --rise: -130; --beat: 2.6s; --wait: -1.6s; }
+.fly--6 { --w: min(14vw, 210px); left: 49%; top: 42%; --turn: 8deg; --rise: -80; --beat: 3.9s; --wait: -.3s; }
+
+/* The swarm */
+.swarm .scene__stage { background: linear-gradient(#c9dde4, #dbe8e4 70%, #e3ebd8); }
+.swarm__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.swarm__copy { position: absolute; z-index: 2; top: 0; bottom: 0; left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); width: min(29vw, 410px); display: grid; align-content: center; padding-top: var(--bar); pointer-events: none; }
+.swarm__copy .steps { min-height: 46vh; }
+.swarm__copy h2 { font-size: clamp(38px, 4vw, 62px); line-height: .98; letter-spacing: -.025em; }
+.swarm__copy li p { max-width: 34ch; margin-top: 18px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; }
+.swarm__tip { position: absolute; z-index: 3; left: 0; top: 0; padding: 7px 12px; border-radius: 5px; background: #17303c; color: #fff; font-size: 14px; line-height: 1.35; pointer-events: none; white-space: nowrap; }
+
+.figures { max-width: none; padding-block: 40px 0; background: linear-gradient(#e3ebd8, #c9dde4 340px); }
+.figures details { max-width: calc(var(--page-width) - 2 * var(--gutter)); margin-inline: auto; }
+.figures summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer; }
+.figures__scroll { overflow-x: auto; margin-top: 14px; }
+.figures table { width: 100%; max-width: 860px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.figures th, .figures td { padding: 9px 18px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.figures thead th { font-weight: 600; }
+.figures tbody th { font: 400 21px/1.2 var(--display); }
+.figures details p { max-width: 62ch; margin-top: 16px; font-size: 15px; }
+
+/* The notebook */
+.walk { padding-top: clamp(100px, 18vh, 200px); }
+.walk__intro, .night__intro { max-width: 50ch; margin-top: 24px !important; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; }
+.book { position: relative; margin-top: clamp(40px, 7vh, 80px); }
+.book__row, .book__months { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; align-items: center; border-bottom: 1px solid #8eabb7; }
+.book__months { grid-template-columns: minmax(150px, 230px) repeat(6, 1fr); padding-bottom: 8px; }
+.book__months b { font: 400 21px/1 var(--display); }
+.book__row span { padding: 9px 0; font: 400 21px/1.2 var(--display); }
+.book__row i { height: 28px; background: radial-gradient(circle at 50% 50%, #fff 0 7px, #8eabb7 7.5px 8.3px, transparent 9px) 0 50% / calc(100% / 26) 100% repeat-x; clip-path: inset(0 calc(100% - var(--d, 1) * 100%) 0 0); }
+.book__empty { margin-top: 22px !important; font: italic 400 clamp(26px, 2.6vw, 38px)/1.15 var(--display); }
+
+/* Night */
+.night { margin-top: clamp(90px, 16vh, 180px); padding-block: clamp(140px, 30vh, 320px) clamp(110px, 22vh, 240px); color: #f3ead2; background: radial-gradient(46vw 60vh at 76% 62%, rgb(247 205 112 / calc(.42 * var(--lamp, 1))), transparent 72%), linear-gradient(#c9dde4, #6f8fa3 12%, #24384c 26%, #101c2b 42% 80%, #24384c 90%, #c9dde4); }
+.night__names { max-width: 24ch; margin-top: clamp(50px, 10vh, 110px) !important; font: 400 clamp(40px, 6.2vw, 100px)/1.02 var(--display); letter-spacing: -.02em; }
+.night__close { max-width: 46ch; margin-top: clamp(40px, 8vh, 90px) !important; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; }
+.next-project--valley { background: #b9cf8f; color: #203e31; }
+
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .fly--0 { --w: 74vw; right: -18%; top: 9%; }
+  .fly--1 { --w: 44vw; left: -8%; top: 28%; }
+  .fly--2 { --w: 24vw; left: 58%; top: 42%; }
+  .fly--3 { --w: 30vw; left: 8%; right: auto; top: 44%; bottom: auto; }
+  .fly--4 { --w: 40vw; left: -12%; top: 3%; }
+  .fly--5 { --w: 18vw; left: 44%; top: 4%; }
+  .fly--6 { display: none; }
+  .swarm__copy { top: calc(var(--bar) + 18px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
+  .swarm__copy .steps { min-height: 0; }
+  .swarm__copy h2 { font-size: 34px; }
+  .swarm__copy li p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .book__row { grid-template-columns: 1fr; padding-bottom: 8px; }
+  .book__row span { padding: 9px 0 2px; }
+  .book__row i { height: 16px; background-image: radial-gradient(circle at 50% 50%, #fff 0 4px, #8eabb7 4.4px 5.2px, transparent 5.8px); }
+  .book__months { grid-template-columns: repeat(6, 1fr); }
+  .book__months span { display: none; }
+  .book__months b { overflow: hidden; font-size: 16px; }
+  .figures th, .figures td { padding-right: 12px; font-size: 15px; }
+  .figures tbody th { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fly { translate: none; }
+  .fly i { animation: none; }
+}

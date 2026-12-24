@@ -107,6 +107,15 @@ body:not(.is-admin) .tag-pill__x{ display: none; }
   font-size: 22px;
   line-height: 1;
 }
+/* Eight links beside the farm's name are a squeeze on a small tablet. */
+@media (min-width: 741px) and (max-width: 900px) {
+  .topbar__inner { gap: 14px; }
+  .topbar__actions { gap: 0; }
+  .topbar__actions a { padding-inline: 6.5px; white-space: nowrap; }
+  .topbar__actions .nav-gift { min-width: 36px; padding-inline: 4px; }
+  .topbar .farm-brand { gap: 6px; font-size: 20px; white-space: nowrap; }
+  .topbar .farm-brand img { width: 30px; height: 30px; }
+}
 .topbar__menuBtn { display: none; margin-left: auto; }
 .menu-icon { display: inline-block; width: 15px; height: 8px; border-block: 1.5px solid; margin-right: 5px; }
 .btn, .chip {
