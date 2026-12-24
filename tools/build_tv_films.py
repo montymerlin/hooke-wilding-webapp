@@ -5,11 +5,14 @@ Each film reveals one of the Heard a Bird paintings in assets/field-guide/painti
 painter might work: pencil, the colour behind, a loose wash, the feathers, then the name. A small TV
 stick can play a film smoothly where it would struggle to paint in the browser.
 
+A film fills the whole screen. Its paper carries on past the edges of the painting, wide enough for a
+browser window that is short because of its address bar, and leaves room on the left for a note.
+
     python3 tools/build_tv_films.py            # every bird
     python3 tools/build_tv_films.py robin jay  # just these
 
-Needs numpy, opencv-python-headless and ffmpeg. The goldfinch isn't here: the TV uses Kat's own film
-of it from heard-a-birdy/assets/video/.
+Needs numpy, opencv-python-headless and ffmpeg. The goldfinch is Kat's own film of the painting, from
+heard-a-birdy/assets/video/, laid on the same wide paper and played a little faster.
 """
 import subprocess
 import sys
@@ -21,8 +24,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tv" / "films"
-FPS, SECONDS, SIZE = 25, 14.6, (960, 720)
-PAPER = np.array([243, 237, 230], np.float32)  # the same colour as the TV page behind the film
+FPS, SECONDS, SIZE = 25, 14.6, (1536, 720)
+PAGE, LEFT = (1440, 675), 395  # the whole sheet, and where the 900 by 675 painting starts on it
+PAPER = np.array([243, 237, 230], np.float32)
 PENCIL = np.array([92, 88, 86], np.float32)
 
 # Where the cut-out bird in heard-a-birdy/assets/kat/ sits on the full painting (scale, x, y), which
@@ -90,7 +94,74 @@ def brush(mask, start, end, *, order, count, width, length, angle, stroke=0.45, 
     return cv2.GaussianBlur(when, (0, 0), 1.2) + grain / grain.std() * 0.05
 
 
+def sheet(picture, bare, size, seed=1, patch=72):
+    """More of the same paper: scraps from the bare parts of a painting, overlapped until they fill the size."""
+    rng = np.random.default_rng(seed)
+    w, h = size
+    for patch in (patch, 48, 36, 24):  # smaller scraps, if the painting leaves little paper bare
+        whole = cv2.erode(bare.astype(np.uint8), np.ones((patch, patch), np.uint8), anchor=(0, 0), borderType=cv2.BORDER_CONSTANT, borderValue=0)
+        ys, xs = np.nonzero(whole)
+        if len(xs) > 200:
+            break
+    bare = bare.astype(np.float32)  # the paper's own shade, taken from bare paper only, so no colour leaks in
+    shade = cv2.GaussianBlur(picture * bare[..., None], (0, 0), 20) / (cv2.GaussianBlur(bare, (0, 0), 20)[..., None] + 1e-3)
+    texture = picture - shade
+    window = np.outer(*[np.sin(np.pi * (np.arange(patch) + 0.5) / patch)] * 2)[..., None].astype(np.float32)
+    total, weight = np.zeros((h + 2 * patch, w + 2 * patch, 3), np.float32), np.zeros((h + 2 * patch, w + 2 * patch, 1), np.float32)
+    for y in range(0, h + patch, patch // 3):
+        for x in range(0, w + patch, patch // 3):
+            i = rng.integers(len(xs))
+            total[y:y + patch, x:x + patch] += texture[ys[i]:ys[i] + patch, xs[i]:xs[i] + patch] * window
+            weight[y:y + patch, x:x + patch] += window ** 2
+    return (PAPER + total / np.sqrt(weight + 1e-3))[patch:patch + h, patch:patch + w]
+
+
+def inside(h, w, soft=46):
+    """1 in the middle of a painting, falling to 0 at its edges."""
+    y, x = np.minimum(np.arange(h), np.arange(h)[::-1]), np.minimum(np.arange(w), np.arange(w)[::-1])
+    return smooth(np.minimum(y[:, None], x[None]).astype(np.float32), 0, soft)
+
+
+def encoder(name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    return subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SIZE[0]}x{SIZE[1]}", "-r", str(FPS), "-i", "-",
+         "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-threads", "1", "-preset", "slow", "-tune", "animation", "-crf", "27",
+         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", str(OUT / f"{name}.mp4")],
+        stdin=subprocess.PIPE)
+
+
+def goldfinch():
+    source = cv2.VideoCapture(str(ROOT / "heard-a-birdy/assets/video/wall-portrait.mp4"))
+    rate, page, near = source.get(cv2.CAP_PROP_FPS) * 1.5, None, inside(675, 900)[..., None]
+    near[560:, 780:] = 0  # the film's own "Singing now" label, which belongs to the wall display
+    near = cv2.GaussianBlur(near, (0, 0), 9)[..., None]
+    out, shown, ok = encoder("goldfinch"), -1, True
+    for n in range(int(FPS * SECONDS)):
+        while ok and shown < n / FPS * rate:
+            ok, next_frame = source.read()
+            shown += 1
+            if ok:
+                frame = cv2.cvtColor(cv2.resize(next_frame, (900, 675), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2RGB).astype(np.float32)
+        if page is None:
+            tint = PAPER / np.median(frame.reshape(-1, 3), 0)
+            page = sheet(frame * tint, np.ones((675, 900)), PAGE)
+        whole = page.copy()
+        whole[:, LEFT:LEFT + 900] = whole[:, LEFT:LEFT + 900] * (1 - near) + frame * tint * near
+        out.stdin.write(cv2.resize(np.clip(whole, 0, 255).astype(np.uint8), SIZE, interpolation=cv2.INTER_CUBIC).tobytes())
+    return finish("goldfinch", out)
+
+
+def finish(name, out):
+    out.stdin.close()
+    if out.wait():
+        raise SystemExit(f"ffmpeg failed for {name}")
+    return name, (OUT / f"{name}.mp4").stat().st_size // 1024
+
+
 def film(name):
+    if name == "goldfinch":
+        return goldfinch()
     (scale, x, y), head, box = BIRDS[name]
     picture = cv2.cvtColor(cv2.imread(str(ROOT / f"assets/field-guide/paintings/{name}.webp")), cv2.COLOR_BGR2RGB).astype(np.float32)
     h, w = picture.shape[:2]
@@ -131,13 +202,15 @@ def film(name):
     across = np.clip((np.arange(w) - box[0]) / (box[2] - box[0]), 0, 1)[None] * np.ones((h, 1))
     t_words = (12.2 + across * 1.4).astype(np.float32)
 
-    blank = picture * (1 - np.maximum(painted, np.maximum(bird, 0)))[..., None] + PAPER * np.maximum(painted, bird)[..., None]
-    OUT.mkdir(parents=True, exist_ok=True)
-    out = subprocess.Popen(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SIZE[0]}x{SIZE[1]}", "-r", str(FPS), "-i", "-",
-         "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-threads", "1", "-preset", "slow", "-tune", "animation", "-crf", "27",
-         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", str(OUT / f"{name}.mp4")],
-        stdin=subprocess.PIPE)
+    # The painting's paper runs on into the rest of the sheet, so no edge shows.
+    covered = np.maximum(painted, bird)
+    page = sheet(picture, (covered < 0.02) & (words == 0), PAGE, seed)
+    under = page[:, LEFT:LEFT + w].copy()
+    keep = np.maximum(inside(h, w), covered)[..., None]
+    picture = picture * keep + under * (1 - keep)
+    hidden = cv2.GaussianBlur(cv2.dilate(covered, np.ones((13, 13), np.uint8)), (0, 0), 3)[..., None]
+    blank = picture * (1 - hidden) + under * hidden
+    out = encoder(name)
 
     def lay(under, over, amount):
         amount = amount[..., None]
@@ -160,15 +233,13 @@ def film(name):
         if t > 12.6:  # settle on the painting exactly as it is
             a = float(np.clip((t - 12.6) / 1.2, 0, 1))
             frame = frame * (1 - a) + picture * a
-        out.stdin.write(cv2.resize(np.clip(frame, 0, 255).astype(np.uint8), SIZE, interpolation=cv2.INTER_CUBIC).tobytes())
-    out.stdin.close()
-    if out.wait():
-        raise SystemExit(f"ffmpeg failed for {name}")
-    return name, (OUT / f"{name}.mp4").stat().st_size // 1024
+        page[:, LEFT:LEFT + w] = frame
+        out.stdin.write(cv2.resize(np.clip(page, 0, 255).astype(np.uint8), SIZE, interpolation=cv2.INTER_CUBIC).tobytes())
+    return finish(name, out)
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(BIRDS)
+    names = sys.argv[1:] or [*BIRDS, "goldfinch"]
     cv2.setNumThreads(1)
     with ProcessPoolExecutor(4) as pool:
         for name, size in pool.map(film, names):
