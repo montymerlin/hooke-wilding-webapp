@@ -7,6 +7,8 @@ import vm from "node:vm";
 
 const TOPICS = ["Rivers", "Wildlife", "Farming", "Council"];
 const FIELDS = ["id", "date", "topic", "title", "summary", "source", "url"];
+const PHOTO_FIELDS = ["src", "alt", "caption", "artist"];
+const LICENCE_FIELDS = ["license", "licenseUrl", "sourceUrl"];
 const MAX_TITLE = 80;
 const MAX_SUMMARY = 300;
 
@@ -26,7 +28,15 @@ entries.forEach((entry, index) => {
   FIELDS.forEach(field => {
     if (typeof entry[field] !== "string" || !entry[field].trim()) problem("missing " + field);
   });
-  Object.keys(entry).forEach(field => { if (!FIELDS.includes(field)) problem("unknown field " + field); });
+  Object.keys(entry).forEach(field => { if (field !== "photo" && !FIELDS.includes(field)) problem("unknown field " + field); });
+
+  // Every story has a photo. Ours carry the first four fields; borrowed ones need the licence fields too.
+  const photo = entry.photo || {};
+  const borrowed = LICENCE_FIELDS.some(field => photo[field]);
+  [...PHOTO_FIELDS, ...(borrowed ? LICENCE_FIELDS : [])].forEach(field => {
+    if (typeof photo[field] !== "string" || !photo[field].trim()) problem("missing photo " + field);
+  });
+  if (photo.src && !fs.existsSync(new URL("../" + photo.src, import.meta.url))) problem("photo file not found: " + photo.src);
   if (!FIELDS.every(field => typeof entry[field] === "string")) return;
 
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.id)) problem("id should be lowercase words joined by hyphens");
