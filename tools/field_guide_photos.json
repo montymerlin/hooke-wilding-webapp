@@ -756,5 +756,187 @@
    "title": "File:CoronellaAustriaca1.jpg",
    "label": "Adult"
   }
+ ],
+ "water-vole": [
+  {
+   "title": "File:Water vole - Arvicola amphibius 2b.jpg",
+   "label": "Adult",
+   "alt": "A water vole sitting at the edge of the water beside a yellow leaf"
+  },
+  {
+   "title": "File:Water Vole on Boot Hill (5592665124).jpg",
+   "label": "Feeding",
+   "alt": "A water vole among lush green plants at the water's edge"
+  }
+ ],
+ "hazel-dormouse": [
+  {
+   "title": "File:Hazel dormouse (Muscardinus avellanarius), Skole, Lviv Oblast, Ukraine (50540055351).jpg",
+   "label": "Adult",
+   "alt": "A hazel dormouse climbing a green stem"
+  },
+  {
+   "title": "File:Dormouse1.jpg",
+   "label": "Hibernating",
+   "alt": "A hazel dormouse curled up asleep in a woven nest"
+  }
+ ],
+ "otter": [
+  {
+   "title": "File:Fischotter, Lutra Lutra.JPG",
+   "label": "Adult",
+   "alt": "An otter with a pale throat, seen from the side"
+  },
+  {
+   "title": "File:Otter (Lutra lutra) at Toft pier - geograph.org.uk - 7094503.jpg",
+   "label": "Swimming",
+   "alt": "An otter's head above grey water"
+  }
+ ],
+ "beaver": [
+  {
+   "title": "File:Beaver - Eurasian beaver - Castor fiber.jpg",
+   "label": "Adult",
+   "alt": "A wet, dark-brown beaver walking across dry grass beside a lake"
+  },
+  {
+   "title": "File:Beaver was here (49603759051).jpg",
+   "label": "Gnawed tree",
+   "alt": "A tree trunk gnawed almost through, with wood chips at its foot",
+   "caption": "A tree gnawed by a beaver"
+  }
+ ],
+ "pine-marten": [
+  {
+   "title": "File:Pine Marten (48173751702).jpg",
+   "label": "Adult",
+   "alt": "A pine marten with a creamy-yellow bib standing on a branch"
+  }
+ ],
+ "wildcat": [
+  {
+   "title": "File:Felis silvestris silvestris Luc Viatour.jpg",
+   "label": "Adult",
+   "alt": "A wildcat sitting on a rock with its thick banded tail curled round"
+  },
+  {
+   "title": "File:Die Wildkatze in der Wildnis.jpg",
+   "label": "In woodland",
+   "alt": "A wildcat walking through green undergrowth"
+  }
+ ],
+ "common-crane": [
+  {
+   "title": "File:Kraanvogel - common crane - Grus grus 3.jpg",
+   "label": "In flight",
+   "alt": "A common crane flying with its neck stretched out"
+  },
+  {
+   "title": "File:Common Crane, Spain.jpg",
+   "label": "Flock",
+   "alt": "A flock of cranes flying across a blue sky"
+  }
+ ],
+ "white-stork": [
+  {
+   "title": "File:2025-05-01 115145 Langenhagen LSG Ellernbruch Ciconia ciconia.jpg",
+   "label": "In flight",
+   "alt": "A white stork flying, with black wing tips and a red bill"
+  },
+  {
+   "title": "File:Ciconia ciconia - White Stork 04.jpg",
+   "label": "Adult",
+   "alt": "A white stork standing on a post"
+  }
+ ],
+ "osprey": [
+  {
+   "title": "File:A7R07326 (52054678164).jpg",
+   "label": "In flight",
+   "alt": "An osprey in flight seen from below"
+  },
+  {
+   "title": "File:Osprey (Pandion haliaetus) on nest, Loch of the Lowes - geograph.org.uk - 80123.jpg",
+   "label": "On the nest",
+   "alt": "An osprey standing on its large stick nest in a pine"
+  }
+ ],
+ "nightingale": [
+  {
+   "title": "File:Common Nightingale (Luscinia megarhynchos) (25936816473).jpg",
+   "label": "Singing",
+   "alt": "A nightingale singing on a bare twig"
+  },
+  {
+   "title": "File:Luscinia megarhynchos - 01.jpg",
+   "label": "Adult",
+   "alt": "A nightingale singing from a wire"
+  }
+ ],
+ "chough": [
+  {
+   "title": "File:Lizard Chough.jpg",
+   "label": "Adult",
+   "alt": "A chough with a red bill on a cliff top in Cornwall"
+  },
+  {
+   "title": "File:Pyrrhocorax pyrrhocorax fledglings.jpg",
+   "label": "With young",
+   "alt": "A chough feeding its young on short clifftop grass"
+  }
+ ],
+ "marsh-fritillary": [
+  {
+   "title": "File:Marsh fritillary (Euphydryas aurinia) male.jpg",
+   "label": "Male",
+   "alt": "A marsh fritillary with its wings open on a purple flower",
+   "caption": "Marsh fritillary, photographed at Lydlinch in Dorset"
+  },
+  {
+   "title": "File:Marsh fritillaries (Euphydryas aurinia) mating.jpg",
+   "label": "Pair",
+   "alt": "A pair of marsh fritillaries mating on a leaf"
+  }
+ ],
+ "pearl-bordered-fritillary": [
+  {
+   "title": "File:Boloria auphrosyne, Pearl-bordered Fritillary, Eyarth Rocks, North Wales, May 2012 - Flickr - janetgraham84.jpg",
+   "label": "Upper wings",
+   "alt": "A pearl-bordered fritillary with its wings open on dry bracken"
+  },
+  {
+   "title": "File:Boloria euphrosyne 681100852.jpg",
+   "label": "Underside",
+   "alt": "A pearl-bordered fritillary on a yellow flower, showing its underwings"
+  }
+ ],
+ "glow-worm": [
+  {
+   "title": "File:Glow-Worm - Lampyris noctiluca, Wales (5956914091).jpg",
+   "label": "Female",
+   "alt": "A female glow-worm on bracken with the tip of her tail glowing green"
+  },
+  {
+   "title": "File:Lampyris noctiluca.jpg",
+   "label": "Glowing",
+   "alt": "A female glow-worm climbing a stem and shining bright green"
+  }
+ ],
+ "black-poplar": [
+  {
+   "title": "File:Black Poplar in The Chase Nature Reserve, Barking.JPG",
+   "label": "Tree",
+   "alt": "A tall black poplar above dense undergrowth"
+  },
+  {
+   "title": "File:Black Poplar - Male Flower - geograph.org.uk - 742986.jpg",
+   "label": "Catkin",
+   "alt": "A red male catkin of a black poplar"
+  },
+  {
+   "title": "File:The Rough Bark of the Black Poplar Tree - geograph.org.uk - 528027.jpg",
+   "label": "Bark",
+   "alt": "The deeply cracked bark of a black poplar trunk"
+  }
  ]
 }
