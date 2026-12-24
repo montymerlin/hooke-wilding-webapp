@@ -3,7 +3,7 @@
 // POST carries out the choice. Opening the link changes nothing, so email
 // link scanners can't approve anything by visiting it.
 import { store, entryPath, readApproved, updateApproved } from "./_lib/store.js";
-import { SPOTS, escapeHtml, isId, publicEntry, verify } from "./_lib/guestbook.js";
+import { SPOTS, escapeHtml, isId, publicEntry, reviewPage as page, verify } from "./_lib/guestbook.js";
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -104,17 +104,4 @@ function reviewBody(entry, sig, listed = true) {
   ${entry.email ? `<p class="private">Their email (private, never shown): <a href="mailto:${escapeHtml(entry.email)}">${escapeHtml(entry.email)}</a></p>` : ""}
 </article>
 ${actions}`;
-}
-
-function page(title, body, status = 200) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>${escapeHtml(title)} · Hooke Farm guestbook</title>
-<link rel="icon" type="image/webp" href="/assets/sunflower.webp"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/guestbook.css">
-</head><body class="page-review"><main class="review">
-<a class="farm-brand" href="/guestbook.html"><img src="/assets/sunflower.webp" width="34" height="34" alt=""><span>Hooke Farm <i>Guestbook</i></span></a>
-<h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
-  return new Response(html, {
-    status,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" },
-  });
 }

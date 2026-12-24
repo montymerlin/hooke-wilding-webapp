@@ -104,7 +104,12 @@ Feature fields used by the UI include:
 
 ### Nature news
 
-Stories live in `data/nature-news.js`, newest first; the comment at the top explains each field. An AI assistant can gather them, but a person approves every batch by merging its pull request, and the page tells readers so.
+An AI assistant can gather stories, but a person approves every one, and the page tells readers so. They reach the site in two ways:
+
+- **The weekly email** (see [below](#the-weekly-email)). Someone in the family ticks the stories they want, and the page reads them from `/api/news`.
+- **By hand**, in `data/nature-news.js`, newest first. The comment at the top explains each field.
+
+The same rules cover both, and `api/_lib/news.js` checks the ones a computer can:
 
 - **What belongs:** rivers, wildlife, farming and council decisions that affect land around Hooke or across Dorset. National news counts when it changes something here. Add up to five stories a week, and none in a quiet week.
 - **Sources:** open the page you link to and check every fact against it. Prefer whoever made the decision, then a local news report. An AI-written summary is a lead, never a source.
@@ -113,7 +118,21 @@ Stories live in `data/nature-news.js`, newest first; the comment at the top expl
 - **Leave out:** private individuals, named farms and households, single planning applications, prosecutions and allegations, party politics, and anything behind a paywall. Don't copy passages.
 - **Corrections:** fix the entry and say what changed in the pull request.
 
-After editing, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `content.html`, so returning visitors get the new list.
+After editing the file, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `content.html`, so returning visitors get the new list.
+
+### The weekly email
+
+The email offers up to five stories and suggests up to three things the family could do. Its button opens a page (`/api/news-review`) with a tick box beside each story. Ticked stories go on the site, and the same link takes them off again. Opening the link changes nothing by itself. The suggested actions appear only in the email: they are never stored or published.
+
+- **Sending one:** write the content as JSON and run `python3 tools/send_weekly_email.py brief.json`; the top of that file explains the format. Keep the JSON out of this repository, which is public. A second email for the same week is refused unless you add `--again`.
+- **Functions:** `api/news.js` (list approved stories; send the email) and `api/news-review.js` (the tick-box page). They share the guestbook's storage, sender and `GUESTBOOK_SECRET`.
+- **Storage:** `news/briefs/<id>.json` holds the stories offered each week, `news/approved.json` the ones on the site, and `news/photos/` any photos sent with them.
+- **Environment variables** (Production), on top of the guestbook's:
+  - `NEWS_BRIEF_KEY`: a long random string that lets its holder send the email.
+  - `NEWS_NOTIFY_EMAIL`: who receives it. Separate several addresses with commas.
+  - `NEWS_REPLY_TO` (optional): where replies go.
+  - `NEWS_FROM_EMAIL` (optional): the sender, such as `Hooke Wilding Agent <news@hooke.farm>`.
+- **Testing:** `node tools/test_nature_news.mjs` runs the whole flow in memory. To see the email and page, start `npm run guestbook:dev`, then send a brief with `NEWS_BRIEF_KEY=local-dev-key` and `--site http://localhost:8000`.
 
 ## Guestbook
 

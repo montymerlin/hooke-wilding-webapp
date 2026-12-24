@@ -48,13 +48,14 @@ export function missingConfig(storeConfigured) {
   return missing;
 }
 
-export function sign(id) {
-  return createHmac("sha256", config().secret).update(`guestbook:${id}`).digest("base64url");
+// `kind` keeps a link signed for one review page from working on another.
+export function sign(id, kind = "guestbook") {
+  return createHmac("sha256", config().secret).update(`${kind}:${id}`).digest("base64url");
 }
 
-export function verify(id, sig) {
+export function verify(id, sig, kind = "guestbook") {
   if (!id || !sig || !config().secret) return false;
-  const a = Buffer.from(sign(id));
+  const a = Buffer.from(sign(id, kind));
   const b = Buffer.from(String(sig));
   return a.length === b.length && timingSafeEqual(a, b);
 }
@@ -119,15 +120,29 @@ export function jpegSize(buf) {
   return null;
 }
 
-export async function sendEmail({ to, subject, html, text, replyTo }) {
+export async function sendEmail({ from, to, subject, html, text, replyTo }) {
   if (globalThis.__GUESTBOOK_MAILER__) return globalThis.__GUESTBOOK_MAILER__({ to, subject, html, text, replyTo });
   const c = config();
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${c.resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: c.from, to, subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    body: JSON.stringify({ from: from || c.from, to, subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
   if (!res.ok) throw new Error(`Email failed: ${res.status} ${await res.text()}`);
+}
+
+// The plain page that approval links open. `section` is the part of the site it belongs to.
+export function reviewPage(title, body, status = 200, section = { name: "Guestbook", href: "/guestbook.html" }) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>${escapeHtml(title)} · Hooke Farm ${escapeHtml(section.name)}</title>
+<link rel="icon" type="image/webp" href="/assets/sunflower.webp"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/guestbook.css">
+</head><body class="page-review"><main class="review">
+<a class="farm-brand" href="${section.href}"><img src="/assets/sunflower.webp" width="34" height="34" alt=""><span>Hooke Farm <i>${escapeHtml(section.name)}</i></span></a>
+<h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
+  return new Response(html, {
+    status,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" },
+  });
 }
 
 export function json(data, status = 200, headers = {}) {

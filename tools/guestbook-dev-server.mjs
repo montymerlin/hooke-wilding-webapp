@@ -1,4 +1,4 @@
-// Runs the site and the guestbook API locally without Vercel or any accounts.
+// Runs the site, the guestbook and the nature news email locally without Vercel or any accounts.
 //   npm run guestbook:dev   →  http://localhost:8000/guestbook.html
 // Notes and photos are kept in .guestbook-dev/. Instead of sending email, the
 // approval email is saved to .guestbook-dev/emails/ and its review link is
@@ -15,6 +15,8 @@ const port = Number(process.env.PORT || 8000);
 
 process.env.GUESTBOOK_SECRET ||= "local-dev-secret";
 process.env.GUESTBOOK_NOTIFY_EMAIL ||= "moderator@example.com";
+process.env.NEWS_BRIEF_KEY ||= "local-dev-key";
+process.env.NEWS_NOTIFY_EMAIL ||= "moderator@example.com";
 
 const filePath = (pathname) => path.join(dataDir, "files", pathname);
 
@@ -48,12 +50,14 @@ globalThis.__GUESTBOOK_MAILER__ = async ({ to, subject, html, text }) => {
   await fs.mkdir(dir, { recursive: true });
   const file = path.join(dir, `${Date.now()}.html`);
   await fs.writeFile(file, html);
-  console.log(`\n✉  "${subject}" to ${to.join(", ")}\n   saved: ${path.relative(root, file)}\n   ${text.split("\n").pop()}\n`);
+  console.log(`\n✉  "${subject}" to ${to.join(", ")}\n   saved: ${path.relative(root, file)}\n   ${text.match(/https?:\S+-review\S+/)?.[0]}\n`);
 };
 
 const routes = {
   "/api/guestbook": await import("../api/guestbook.js"),
   "/api/guestbook-review": await import("../api/guestbook-review.js"),
+  "/api/news": await import("../api/news.js"),
+  "/api/news-review": await import("../api/news-review.js"),
 };
 
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
