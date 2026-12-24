@@ -47,6 +47,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
 - **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
+- **On the TV**: `tv/` (`hooke.farm/tv`), for a television and its remote. See [The TV page](#the-tv-page) below.
 
 The five public pages share a continuous flowering meadow footer photographed at Hooke. The planting rises once as it comes into view, with a comma butterfly and bumblebee in front. Visitors come from Hooke Farm photographs in `assets/hookewildingmisc/`, `assets/features/wildflower-meadow/` and `assets/features/toad-pond/`. The cutout details are served locally from `assets/wildlife/` and `assets/arrival/`. Tapping a visitor or activating it with the keyboard reveals its name. Reduced motion keeps the animals still.
 
@@ -114,6 +115,17 @@ Stories live in `data/nature-news.js`, newest first; the comment at the top expl
 - **Corrections:** fix the entry and say what changed in the pull request.
 
 After editing, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `content.html`, so returning visitors get the new list.
+
+## The TV page
+
+`tv/` is a full-screen page to leave on a television. It isn't linked from the site, and `robots.txt` and a `noindex` tag keep it out of search. Left alone, it shows a painted branch that follows the real sunrise and sunset at Hooke, and about every five minutes another bird is painted and lands on it. Any button opens a menu with the farm map, the field guide, some imagined camera views and an example day of birdsong. After three quiet minutes it goes back to the painting.
+
+- **Nothing is listening or watching yet.** The birds that arrive are examples and the camera views are photographs, and the page says so. When there is a real feed, call `arrive(id)` in `tv/tv.js` with what was heard, instead of `nextBird()`.
+- **Controls:** arrow keys, Enter and Back (or Escape), which is what a remote sends to an app, and a pointer, which is how the Fire Stick's own browser treats its remote. Every step in is a browser history entry, so Back always goes one step out.
+- **Content:** the field guide comes from `data/field-guide/`, so new species appear by themselves. The places and their words are in `PLACES` in `tv/tv.js`; if a default pin moves in `app.js`, move it there too.
+- **Pictures and films:** `python3 tools/build_tv_images.py` makes `tv/img/`, including a small picture of each species, so run it after adding one. `python3 tools/build_tv_films.py` makes `tv/films/`, which show each painting being made. They are films because a small TV stick can't draw the effect smoothly.
+- **Heard today** is `heard-today.js` and `heard-today.css` at the top of the repository. Any page can use it by loading both and adding `<div data-heard-today></div>`.
+- **Checks:** serve the repository, then run `node tools/test_tv.cjs` (needs Playwright).
 
 ## Guestbook
 
@@ -189,7 +201,8 @@ python3 tools/build_content_youtube_dates.py --write
 ## Repo layout (high-level)
 
 - **Pages**: `index.html`, `field-guide.html`, `content.html`, `gallery.html`, `about.html`
-- **Logic**: `app.js`, `field-guide.js`
+- **Logic**: `app.js`, `field-guide.js`, `heard-today.js`
+- **TV page**: `tv/`
 - **Styles**: `styles.css` (shared), `arrival.css`, `feature-view.css`, `field-guide.css`
 - **Data**: `data/`
 - **Images & PDFs**: `assets/`
