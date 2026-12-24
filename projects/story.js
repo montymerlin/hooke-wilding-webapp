@@ -30,10 +30,10 @@
   };
 
   const stages = [
-    { id: "idea", name: "Idea", note: "A thought worth writing down." },
-    { id: "exploring", name: "Exploring", note: "Reading, asking and sketching. Nothing is promised." },
-    { id: "making", name: "Making", note: "Being built, planted or tried out." },
-    { id: "living", name: "Living", note: "Out in the world and looked after." }
+    { id: "idea", name: "Idea" },
+    { id: "exploring", name: "Exploring" },
+    { id: "making", name: "Making" },
+    { id: "living", name: "Living" }
   ];
   const ground = '<path d="M4 70h40" fill="none" stroke="currentColor" stroke-width="1.5"/>';
   const stem = d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`;
@@ -47,7 +47,6 @@
       + '<circle cx="24" cy="17" r="5" fill="#6d4a2c" stroke="currentColor" stroke-width="1"/>'
   };
   const plant = id => `<svg class="plant-${id}" viewBox="0 0 48 84" aria-hidden="true">${plants[id]}</svg>`;
-  const day = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   function stageMark(id) {
     const stage = stages.find(s => s.id === id);
@@ -59,27 +58,6 @@
     const project = (window.HOOKE_PROJECTS || []).find(p => p.slug === slug);
     if (!project) return;
     document.querySelectorAll("[data-stage-mark]").forEach(n => { n.innerHTML = stageMark(project.stage); });
-    document.querySelectorAll("[data-ladder]").forEach(list => {
-      list.innerHTML = stages.map(s => `<li${s.id === project.stage ? ' aria-current="step"' : ""}>${plant(s.id)}<strong>${s.name}</strong></li>`).join("");
-    });
-    document.querySelectorAll("[data-stage-note]").forEach(n => { n.textContent = stages.find(s => s.id === project.stage).note; });
-    document.querySelectorAll("[data-next-step]").forEach(n => { n.textContent = project.next || ""; });
-    document.querySelectorAll("[data-log]").forEach(list => {
-      list.replaceChildren(...project.updates.map(u => {
-        const li = document.createElement("li");
-        const time = document.createElement("time");
-        time.dateTime = u.date;
-        time.textContent = day(u.date);
-        li.append(time, u.text);
-        if (u.link) {
-          const a = document.createElement("a");
-          a.href = u.link.href;
-          a.textContent = u.link.label;
-          li.append(" ", a);
-        }
-        return li;
-      }));
-    });
   }
 
   function splitWords() {
@@ -190,7 +168,7 @@
     queue();
   }
 
-  window.HookeStory = { scene: (name, handler) => { handlers[name] = handler; }, clamp, lerp, ramp, stages, plant, stageMark, day, queue };
+  window.HookeStory = { scene: (name, handler) => { handlers[name] = handler; }, clamp, lerp, ramp, stages, plant, stageMark, queue };
   // Deferred scripts run before DOMContentLoaded, so every story has registered its scenes by then.
   if (document.readyState === "complete") start();
   else document.addEventListener("DOMContentLoaded", start);

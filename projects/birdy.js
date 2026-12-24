@@ -82,4 +82,41 @@
       });
     }
   });
+
+  // Press a portrait to hear that bird. One sings at a time, and pressing it again stops it.
+  const song = new Audio();
+  song.preload = "none";
+  let singer = null;
+  const quiet = () => { if (singer) { singer.classList.remove("is-singing"); singer.setAttribute("aria-pressed", "false"); } singer = null; };
+  song.addEventListener("ended", quiet);
+  document.querySelectorAll("[data-song]").forEach(item => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-pressed", "false");
+    button.append(...item.childNodes);
+    item.append(button);
+    button.addEventListener("click", () => {
+      const again = singer === button;
+      song.pause();
+      quiet();
+      if (again) return;
+      singer = button;
+      button.classList.add("is-singing");
+      button.setAttribute("aria-pressed", "true");
+      song.src = `/assets/field-guide/sounds/${item.dataset.song}.mp3`;
+      song.play().catch(() => { if (singer === button) quiet(); });
+    });
+    // The ends of each branch run off the window, so bring a bird back in when the keyboard reaches it.
+    const row = item.parentElement;
+    // Reaching it can scroll the page, which slides the branch too, so keep checking for a second.
+    const reach = until => {
+      if (!button.matches(":focus-visible")) return;
+      const { left, right } = item.getBoundingClientRect();
+      const over = Math.max(0, 24 - left) - Math.max(0, right + 24 - window.innerWidth);
+      if (over) row.style.setProperty("--nudge", `${(parseFloat(row.style.getPropertyValue("--nudge")) || 0) + over}px`);
+      if (performance.now() < until) requestAnimationFrame(() => reach(until));
+    };
+    button.addEventListener("focus", () => reach(performance.now() + 1000));
+    row.addEventListener("focusout", event => { if (!row.contains(event.relatedTarget)) row.style.setProperty("--nudge", "0px"); });
+  });
 })();

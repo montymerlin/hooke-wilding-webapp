@@ -1,4 +1,4 @@
-/* Counting butterflies: open sky, then a notebook, then night. */
+/* Counting butterflies: open sky, a year, a walk, then night. */
 .story--sky {
   --ground: #c9dde4;
   --text: #17303c;
@@ -43,16 +43,9 @@
 .figures tbody th { font: 400 21px/1.2 var(--display); }
 .figures details p { max-width: 62ch; margin-top: 16px; font-size: 15px; }
 
-/* The notebook */
+/* The walk */
 .walk { padding-top: clamp(100px, 18vh, 200px); }
 .walk__intro, .night__intro { max-width: 50ch; margin-top: 24px !important; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; }
-.book { position: relative; margin-top: clamp(40px, 7vh, 80px); }
-.book__row, .book__months { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; align-items: center; border-bottom: 1px solid #8eabb7; }
-.book__months { grid-template-columns: minmax(150px, 230px) repeat(6, 1fr); padding-bottom: 8px; }
-.book__months b { font: 400 21px/1 var(--display); }
-.book__row span { padding: 9px 0; font: 400 21px/1.2 var(--display); }
-.book__row i { height: 28px; background: radial-gradient(circle at 50% 50%, #fff 0 7px, #8eabb7 7.5px 8.3px, transparent 9px) 0 50% / calc(100% / 26) 100% repeat-x; clip-path: inset(0 calc(100% - var(--d, 1) * 100%) 0 0); }
-.book__empty { margin-top: 22px !important; font: italic 400 clamp(26px, 2.6vw, 38px)/1.15 var(--display); }
 
 /* One butterfly cut from the sheet they were all painted on */
 .bug { display: inline-block; width: var(--size, 60px); aspect-ratio: var(--w) / var(--h); background: url("/assets/projects/butterflies/swarm.webp") var(--x) var(--y) / calc(1920 / var(--w) * 100%) auto no-repeat; }
@@ -97,9 +90,6 @@
 .beat__box em { position: absolute; left: 8px; top: 6px; font: 600 14px/1 var(--sans); }
 .beat__tally { position: absolute; right: 16px; bottom: 10px; font-weight: 600; }
 .beat__tally b { font: 400 44px/1 var(--display); font-variant-numeric: tabular-nums; }
-.beat__rules { display: grid; grid-template-columns: 1fr 1fr; gap: 22px clamp(28px, 5vw, 90px); margin: 34px 0 0; padding: 0; list-style: none; }
-.beat__rules li { max-width: 48ch; line-height: 1.55; }
-.beat__rules b { display: block; font: 400 clamp(24px, 2vw, 30px)/1.15 var(--display); }
 
 /* Night */
 .night { margin-top: clamp(90px, 16vh, 180px); padding-block: clamp(140px, 30vh, 320px) clamp(110px, 22vh, 240px); color: #f3ead2; background: radial-gradient(46vw 60vh at 76% 62%, rgb(247 205 112 / calc(.42 * var(--lamp, 1))), transparent 72%), linear-gradient(#c9dde4, #6f8fa3 12%, #24384c 26%, #101c2b 42% 80%, #24384c 90%, #c9dde4); }
@@ -139,13 +129,6 @@
   .year__bar { right: var(--gutter); left: var(--gutter); bottom: 18px; width: auto; }
   .menu li, .lamp li { grid-template-columns: 1fr; }
   .menu li { gap: 12px; padding-block: 24px; }
-  .beat__rules { grid-template-columns: 1fr; }
-  .book__row { grid-template-columns: 1fr; padding-bottom: 8px; }
-  .book__row span { padding: 9px 0 2px; }
-  .book__row i { height: 16px; background-image: radial-gradient(circle at 50% 50%, #fff 0 4px, #8eabb7 4.4px 5.2px, transparent 5.8px); }
-  .book__months { grid-template-columns: repeat(6, 1fr); }
-  .book__months span { display: none; }
-  .book__months b { overflow: hidden; font-size: 16px; }
   .figures th, .figures td { padding-right: 12px; font-size: 15px; }
   .figures tbody th { font-size: 19px; }
 }

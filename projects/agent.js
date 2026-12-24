@@ -127,15 +127,4 @@
       set("--tip", `${(sent * 7).toFixed(2)}deg`);
     }
   });
-
-  // The jobs light up in turn as they pass the middle of the window.
-  scene("hands", {
-    setup(el) { el.jobs = [...el.querySelectorAll("li")]; el.list = el.querySelector("ol"); },
-    draw(p, { el }) {
-      const list = el.list.getBoundingClientRect();
-      const line = window.innerHeight * .72;
-      el.list.style.setProperty("--passed", Math.min(1, Math.max(0, (line - list.top) / list.height)).toFixed(3));
-      el.jobs.forEach(job => job.classList.toggle("is-past", job.getBoundingClientRect().top < line));
-    }
-  });
 })();

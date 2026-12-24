@@ -301,7 +301,7 @@
     }
   });
 
-  // The counting box. Only what it passes over goes in the notebook.
+  // The counting box. Only what it passes over is counted.
   scene("beat", {
     setup(el) {
       el.bugs = [...el.querySelectorAll(".beat__bug")].map(node => ({ node, x: +node.dataset.x, counts: node.dataset.in === "1" }));
@@ -323,9 +323,5 @@
     }
   });
 
-  scene("book", {
-    setup(el) { el.rows = [...el.querySelectorAll(".book__row i")]; },
-    draw(p, { el }) { el.rows.forEach((row, i) => row.style.setProperty("--d", ramp(p, .14 + i * .018, .42 + i * .018).toFixed(3))); }
-  });
   scene("night", { draw(p, { el }) { el.style.setProperty("--lamp", (ramp(p, .3, .46) * (1 - ramp(p, .8, .95))).toFixed(3)); } });
 })();

@@ -43,27 +43,13 @@
 .heard__head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 22px 60px; }
 .heard__head p { max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; }
 .heard__head p + p { margin-top: 12px; }
-.heard figure { margin-block: clamp(30px, 6vh, 64px) 0; }
-.heard__frame { overflow-x: auto; border-radius: 6px; }
-.heard__frame img { display: block; width: 100%; height: auto; }
-.heard figcaption { padding-top: 12px; color: var(--quiet); font-size: 15px; }
+.heard-today { --ht-row: 3.7em; --ht-button: #42583f; --ht-focus: #b5522b; --ht-moon-cut: var(--ground); margin-top: clamp(30px, 6vh, 64px); }
 
-.kinds { padding-top: clamp(100px, 18vh, 200px); }
-.kinds__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: clamp(34px, 6vh, 70px); }
-.kinds__pair > div { display: grid; align-content: end; gap: 14px; min-height: min(46vh, 400px); padding: clamp(24px, 3vw, 46px); border-radius: 8px; background: #22301f; color: #f8f2e0; }
-.kinds__pair > div + div { background: #dfe4c6; color: var(--text); }
-.kinds h3 { font-size: clamp(40px, 4.4vw, 70px); line-height: .96; letter-spacing: -.026em; }
-.kinds__pair p { max-width: 38ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }
-.kinds__both { margin-top: 24px !important; font: 400 clamp(26px, 2.8vw, 40px)/1.14 var(--display); }
 
-.awake { padding-top: clamp(100px, 18vh, 200px); }
-.awake ul { display: grid; margin: clamp(34px, 6vh, 70px) 0 0; padding: 0; list-style: none; }
-.awake li { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 60px; padding-block: clamp(20px, 3.4vh, 36px); border-top: 1px solid var(--line); }
-.awake h3 { font-size: clamp(30px, 3.3vw, 50px); line-height: 1; letter-spacing: -.015em; }
-.awake li p { max-width: 46ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; }
 .next-project--lost { background: #b5522b; color: #fdf3e2; }
 
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .heard__head { grid-template-columns: 1fr; }
   .story--tv .opening { padding-bottom: calc(11vh + 24px); }
   .shelf { height: 11vh; }
   .telly { right: -9%; top: 5%; bottom: auto; width: 104vw; }
@@ -74,9 +60,6 @@
   .set { right: 3vw; top: 54%; width: 94vw; }
   .set__remote { width: 21%; right: 5%; bottom: -82%; }
   .day__note { right: var(--gutter); left: var(--gutter); bottom: 16px; }
-  .heard__head, .kinds__pair, .awake li { grid-template-columns: 1fr; }
-  .kinds__pair > div { min-height: 260px; }
-  .heard__frame img { width: 190vw; max-width: none; }
 }
 
 /* A phone on its side */

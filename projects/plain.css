@@ -8,8 +8,7 @@
 .valley__copy::before { display: none; }
 .valley__title, .valley__hush, .sheet { margin-block: 40px; }
 .valley__hush { background: none; }
-[data-year], .valley__year, .bed__key, .news, .log, .ladder, .standing h3 + .log { display: none; }
-.standing__grid > div:first-child, .standing__next { display: none; }
+[data-year], .valley__year { display: none; }
 .valley__title.wrap { margin-inline: 0; }
 .family__copy, .family__plan { position: static; width: auto; height: auto; max-width: 620px; padding: 0; }
 .family__plan { display: none; }
@@ -26,3 +25,4 @@
 .day .scene__stage { color: #f8f2e0; }
 .day__copy { position: static; width: auto; max-width: 620px; padding: 0; }
 .set, .day__note { display: none; }
+.flock__press { display: none; }

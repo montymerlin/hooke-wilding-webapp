@@ -44,7 +44,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - YouTube videos play in a modal; blog links open in a new tab.
   - The “Beyond the farm gate” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
 - **Projects**: `projects/index.html`, served at `/projects/`
-  - A showcase of the ideas being explored, each with its stage (idea, exploring, making or living), what has happened and what isn't known yet. Titles, stages and news come from `data/projects-data.js`, so posting an update means adding an entry there. See [Projects](#projects) below.
+  - A showcase of the ideas being explored, each with its stage (idea, exploring, making or living). Titles, stages and dates come from `data/projects-data.js`. See [Projects](#projects) below.
   - Each project has its own scrolling story in `projects/`: `lost-species.html`, `butterflies.html`, `valley-map.html`, `wilding-agent.html`, `heard-a-birdy.html` and `tv-app.html`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
@@ -177,7 +177,7 @@ python3 tools/build_content_youtube_dates.py --write
 
 ## Projects
 
-- **Post news**: add an entry to the top of a project's `updates` in `data/projects-data.js` and change its `updated` date. The news appears on the project's own page, and the date on its card at `/projects/`.
+- **Show a change**: set the project's `updated` date in `data/projects-data.js`. It appears on its card at `/projects/`.
 - **Move a project on**: change its `stage`. The plant beside its name changes with it, here and on the project's page. The stage words in the HTML are only what people see if scripts don't run.
 - **Add a project**: add it to `data/projects-data.js`, add a card to `projects/index.html` with a 960 × 720 picture in `assets/projects/cards/`, and give it a page in `projects/`. Point the page before it at the new one, so that “The next project” still runs through them all. Use root-absolute links (`/projects/…`), because `/projects` can be served without its trailing slash.
 - **Scroll engine**: `projects/story.js` and `projects/story.css` are shared by every story. The comment at the top of `story.js` explains how a scene works. Each story then has a stylesheet and script of its own.

@@ -1,0 +1,78 @@
+/* Heard today: see heard-today.js. A page can set these colours, and the font for the birds' names. */
+.heard-today {
+  --ht-night: #2b3a48;
+  --ht-dawn: #e9b491;
+  --ht-day: #fbf3da;
+  --ht-dusk: #e5926b;
+  --ht-ink: #203e31;       /* words on the page's own background */
+  --ht-button: #2d5234;
+  --ht-button-ink: #fffdf3;
+  --ht-focus: #d9552b;
+  --ht-names: var(--display, Georgia, serif);
+  --ht-label: 1.3em;       /* size of the birds' names */
+  --ht-left: 11.4em;       /* width of the names */
+  --ht-row: 3.4em;         /* height of one bird */
+  color: var(--ht-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.heard-today *, .heard-today *::before { box-sizing: border-box; }
+.heard-today p { margin: 0; }
+
+.ht-bar { display: flex; align-items: center; gap: 1.1em; min-height: 4.2em; margin-bottom: .6em; }
+.ht-play { flex: none; min-width: 8.6em; min-height: 3em; padding: 0 1.4em; border: 0; border-radius: 2em; background: var(--ht-button); color: var(--ht-button-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ht-play:hover { filter: brightness(1.14); }
+.ht-said { font-variant-numeric: tabular-nums; }
+
+.ht-chart { display: grid; grid-template-columns: var(--ht-left) minmax(0, 1fr); }
+.ht-rail { position: relative; grid-column: 2; height: 3.9em; }
+.ht-hours span { position: absolute; top: 0; transform: translateX(-50%); font-size: .875em; white-space: nowrap; }
+.ht-hours span:first-child { transform: none; }
+.ht-hours span:last-child { transform: translateX(-100%); }
+
+/* The sun is a slider. Its track runs half a sun past each end, so that its middle sits on the time. */
+.ht-sun { position: absolute; left: -1.25em; right: -1.25em; bottom: 0; width: calc(100% + 2.5em); height: 2.5em; margin: 0; background: none; cursor: grab; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+.ht-sun:active { cursor: grabbing; }
+.ht-sun::-webkit-slider-runnable-track { height: 2.5em; background: none; }
+.ht-sun::-moz-range-track { height: 2.5em; background: none; }
+.ht-sun::-webkit-slider-thumb { -webkit-appearance: none; width: 2.5em; height: 2.5em; border: 0; border-radius: 50%; background: radial-gradient(circle, #f6b93b 0 40%, #f6b93b4d 42% 54%, transparent 56%); }
+.ht-sun::-moz-range-thumb { width: 2.5em; height: 2.5em; border: 0; border-radius: 50%; background: radial-gradient(circle, #f6b93b 0 40%, #f6b93b4d 42% 54%, transparent 56%); }
+.is-dark .ht-sun::-webkit-slider-thumb { background: radial-gradient(circle at 63% 42%, var(--ht-moon-cut, #fffef8) 0 31%, transparent 33%), radial-gradient(circle, #6d7f8f 0 40%, transparent 42%); }
+.is-dark .ht-sun::-moz-range-thumb { background: radial-gradient(circle at 63% 42%, var(--ht-moon-cut, #fffef8) 0 31%, transparent 33%), radial-gradient(circle, #6d7f8f 0 40%, transparent 42%); }
+
+.ht-names { padding-right: .5em; }
+.ht-bird { display: flex; align-items: center; gap: .7em; width: 100%; height: var(--ht-row); padding: 0 .4em; border: 0; border-radius: .6em; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.ht-bird img { flex: none; width: 3.3em; height: calc(var(--ht-row) - .5em); object-fit: contain; transition: transform .25s; }
+.ht-bird span { font-family: var(--ht-names); font-size: var(--ht-label); line-height: 1.05; }
+.ht-bird:hover { background: color-mix(in srgb, var(--ht-button) 12%, transparent); }
+.ht-bird.is-chosen { background: var(--ht-button); color: var(--ht-button-ink); }
+.ht-bird.is-singing img { transform: scale(1.16) rotate(-3deg); }
+
+.ht-plot { position: relative; overflow: hidden; border-radius: .9em; cursor: pointer; touch-action: pan-y; }
+.ht-row { position: relative; height: var(--ht-row); }
+.ht-mark { position: absolute; top: 30%; bottom: 30%; width: .5em; margin-left: -.25em; border-radius: .25em; background: var(--bird); box-shadow: 0 0 0 .12em #fffdf2b8; transition: transform .2s; }
+.ht-row:hover .ht-mark { transform: scaleY(1.2); }
+.ht-mark.is-on { transform: scaleY(1.65); box-shadow: 0 0 0 .19em #fffdf2; }
+.ht-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ht-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #f6b93b; box-shadow: 0 0 0 1px #20303a40; pointer-events: none; }
+.is-dark .ht-line { background: #dfe7ea; }
+.ht-note { margin-top: .9em !important; font-size: .9375em; }
+
+.ht-play:focus-visible, .ht-bird:focus-visible { outline: 3px solid var(--ht-focus); outline-offset: 2px; }
+.ht-sun:focus-visible { outline: 3px solid var(--ht-focus); outline-offset: -2px; border-radius: 2em; }
+
+@media (max-width: 700px) {
+  .heard-today { --ht-left: 6.9em; --ht-row: 2.95em; --ht-label: 1.06em; }
+  .ht-bar { align-items: flex-start; flex-direction: column; gap: .7em; min-height: 8.2em; }
+  .ht-bird { gap: .4em; padding: 0 .2em; }
+  .ht-bird img { width: 2em; }
+  .ht-names { padding-right: .3em; }
+  .ht-hours span:nth-child(even) { visibility: hidden; }
+  .ht-mark { width: .3em; margin-left: -.15em; box-shadow: 0 0 0 .08em #fffdf2b8; }
+  .ht-sun { left: -1.1em; right: -1.1em; width: calc(100% + 2.2em); }
+  .ht-sun::-webkit-slider-thumb { width: 2.2em; height: 2.2em; margin-top: .15em; }
+  .ht-sun::-moz-range-thumb { width: 2.2em; height: 2.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ht-bird img, .ht-mark { transition: none; }
+}
