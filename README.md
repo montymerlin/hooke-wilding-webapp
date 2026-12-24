@@ -43,9 +43,9 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - A featured film and two editorial selections lead into a searchable archive. Films and articles share a newest-first publication order, with locally stored cover photographs.
   - YouTube videos play in a modal; blog links open in a new tab.
   - The “Beyond the farm gate” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
-- **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
+- **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
 
 The five public pages share a continuous flowering meadow footer photographed at Hooke. The planting rises once as it comes into view, with a comma butterfly and bumblebee in front. Visitors come from Hooke Farm photographs in `assets/hookewildingmisc/`, `assets/features/wildflower-meadow/` and `assets/features/toad-pond/`. The cutout details are served locally from `assets/wildlife/` and `assets/arrival/`. Tapping a visitor or activating it with the keyboard reveals its name. Reduced motion keeps the animals still.
