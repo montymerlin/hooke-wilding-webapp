@@ -9,13 +9,11 @@
 .story--lost .topbar { background: var(--ground); border-color: var(--line); }
 
 /* Opening */
-.story--lost .opening h1 .pencil { color: transparent; -webkit-text-stroke: 1.5px #7d8a80; }
-.story--lost .opening h1 i { display: block; }
-.opening__art { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
-.opening__crane { position: absolute; right: max(2vw, calc(50vw - 660px)); bottom: -1vh; height: min(92%, 78vw); aspect-ratio: 640 / 972; }
-.opening__crane img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.opening__branch { position: absolute; top: -9vh; left: 41%; width: min(17vw, 260px); }
-.opening__branch img { display: block; width: 100%; height: auto; opacity: .8; }
+.opening__valley { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: .8; -webkit-mask: linear-gradient(80deg, transparent 22%, #000 60%); mask: linear-gradient(80deg, transparent 22%, #000 60%); }
+.opening__crane, .opening__beaver { position: absolute; }
+.opening__crane img, .opening__beaver img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.opening__crane { right: 27%; bottom: 6%; height: 74vh; aspect-ratio: 640 / 972; translate: 0 calc((.5 - var(--p, .5)) * 90px); }
+.opening__beaver { right: 2%; bottom: 4%; width: min(32vw, 480px); aspect-ratio: 900 / 582; translate: calc((.5 - var(--p, .5)) * 160px) 0; }
 
 /* Paint over pencil. --k is how much paint is left: it drains down the page and rises again. */
 .beast__paint {
@@ -23,7 +21,8 @@
   -webkit-mask-image: linear-gradient(to top, #000 var(--edge), transparent calc(var(--edge) + 28%));
   mask-image: linear-gradient(to top, #000 var(--edge), transparent calc(var(--edge) + 28%));
 }
-.has-story .opening__crane .beast__paint { animation: fill-up 3.4s .5s cubic-bezier(.4, 0, .3, 1) both; }
+.has-story .opening .beast__paint { animation: fill-up 2.6s .3s cubic-bezier(.4, 0, .3, 1) both; }
+.has-story .opening__beaver .beast__paint { animation-delay: .9s; }
 @property --k { syntax: "<number>"; inherits: true; initial-value: 1; }
 @keyframes fill-up { from { --k: 0; } to { --k: 1; } }
 
@@ -97,10 +96,9 @@ html:not(.has-story) .hush { opacity: 1; }
   .need__ring { max-width: 420px; margin-inline: auto; }
 }
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
-  .opening__crane { right: -16vw; bottom: 25%; height: 66%; }
-  .opening__branch { left: 4%; top: -7vh; width: 33vw; }
-  .story--lost .opening .wrap { position: relative; }
-  .story--lost .opening .wrap::before { content: ""; position: absolute; z-index: -1; inset: -12% 0 -30%; background: linear-gradient(#f6f1e400, #f6f1e4 34%); }
+  .opening__valley { bottom: auto; height: 72%; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+  .opening__crane { right: 4%; top: 5%; bottom: auto; height: 46vh; }
+  .opening__beaver { right: auto; left: 2%; top: 28%; bottom: auto; width: 44vw; }
   .valley__copy { width: calc(100% - 2 * var(--gutter)); top: calc(var(--bar) + 10px); }
   .valley__copy::before { inset: -80px -30px -30px; background: linear-gradient(#f6f1e4 80%, #f6f1e400); }
   .valley__year { font-size: 82px; }
@@ -119,7 +117,7 @@ html:not(.has-story) .hush { opacity: 1; }
   .route dl > div { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .has-story .opening__crane .beast__paint { animation: none; }
+  .has-story .opening .beast__paint { animation: none; }
 }
 
 /* Small phones: names only, so the labels don't sit on each other. */

@@ -263,7 +263,6 @@
     draw
   });
 
-  scene("opening", { draw(p, { el }) { el.style.setProperty("--p", clamp((p - .5) * 2).toFixed(3)); } });
   scene("book", {
     setup(el) { el.rows = [...el.querySelectorAll(".book__row i")]; },
     draw(p, { el }) { el.rows.forEach((row, i) => row.style.setProperty("--d", ramp(p, .14 + i * .018, .42 + i * .018).toFixed(3))); }

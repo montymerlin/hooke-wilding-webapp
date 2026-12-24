@@ -14,11 +14,10 @@
 .story--night .topbar__actions a:hover, .story--night .topbar__actions a[aria-current] { background: #2b3c4c; color: #fff; }
 .story--night .crumb a { color: inherit; }
 
-.dusk { background: radial-gradient(44vw 62vh at 78% 40%, rgb(239 199 118 / .26), transparent 72%), linear-gradient(#0f1a27, #1a2b3a 70%, #131f2d); }
-.dusk h1 { max-width: 8ch; font-size: clamp(66px, 11vw, 178px); }
-.dusk__owl { position: absolute; z-index: -1; right: max(3vw, calc(50vw - var(--page-width) / 2)); bottom: 6vh; width: min(42vw, 620px, 62vh); }
-.dusk__owl img { position: relative; z-index: 1; display: block; width: 100%; height: auto; margin-bottom: -13.5%; translate: calc(var(--p, 0) * 10px) 0; rotate: calc(var(--p, 0) * -2deg); transform-origin: 62% 96%; }
-.dusk__owl svg { display: block; width: 100%; height: auto; }
+.story--night .opening { background: radial-gradient(44vw 66vh at 74% 48%, rgb(239 199 118 / .3), transparent 74%); }
+.opening__owl { position: absolute; right: max(6%, calc(50vw - var(--page-width) / 2)); bottom: 3vh; width: min(46vw, 70vh); translate: 0 calc((.5 - var(--p, .5)) * 130px); }
+.opening__owl img { position: relative; z-index: 1; display: block; width: 100%; height: auto; margin-bottom: -13.5%; }
+.opening__owl svg { display: block; width: 100%; height: auto; }
 
 /* The papers */
 .papers .scene__stage { background: linear-gradient(#131f2d, #18283a 60%, #131f2d); }
@@ -77,9 +76,7 @@
 /* Not enough height to centre the page: hang it from the top, and the script slides it up to be read. */
 @media (min-width: 741px) and (min-aspect-ratio: 4/5) and (max-height: 680px) { .sheet { top: calc(var(--bar) + 16px); translate: none; } }
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
-  .dusk { align-content: end; }
-  .dusk__owl { right: -4vw; bottom: auto; top: 3vh; width: min(74vw, 42svh); }
-  .dusk h1 { font-size: clamp(58px, 17vw, 110px); }
+  .opening__owl { right: 2%; top: 3%; bottom: auto; width: min(66vw, 38svh); }
   .papers .scene__stage::before { background: radial-gradient(90vw 46vh at 50% 68%, rgb(239 199 118 / .3), transparent 74%); }
   .papers__copy { top: calc(var(--bar) + 18px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
   .papers__copy .steps { min-height: 0; }

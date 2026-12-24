@@ -20,7 +20,7 @@
 .valley.is-painting .valley__still { visibility: hidden; }
 .valley__title { position: absolute; inset: auto 0 0; padding-bottom: clamp(34px, 6vh, 70px); opacity: calc(1 - var(--gone, 0)); translate: 0 calc(var(--gone, 0) * -60px); }
 .valley__title[hidden] { display: none; }
-.valley__title h1 { font-size: clamp(68px, 12.2vw, 196px); line-height: .86; letter-spacing: -.04em; }
+.valley__title h1 { max-width: 9ch; font-size: clamp(62px, 9.6vw, 158px); line-height: .87; letter-spacing: -.038em; }
 .valley__title .opening__lede { max-width: 25ch; }
 .valley__copy { position: absolute; top: 0; bottom: 0; left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); width: min(30vw, 430px); display: grid; align-content: center; padding-top: var(--bar); }
 .valley__copy .steps { min-height: 42vh; }
@@ -52,6 +52,7 @@
   .valley__copy .steps { min-height: 0; }
   .valley__title { inset: calc(var(--bar) + 6px) 0 auto; }
   .valley__title .crumb { margin-bottom: 8px; }
+  .valley__title h1 { font-size: clamp(56px, 16.5vw, 120px); }
   .valley__copy h2 { font-size: 38px; }
   .valley__copy p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
   .valley:not(.is-painting) .scene__stage::after { background: linear-gradient(var(--ground) 40%, rgb(243 241 226 / 0) 62%); }

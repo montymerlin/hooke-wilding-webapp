@@ -128,5 +128,4 @@
     }
   });
 
-  scene("dusk", { draw(p, { el }) { el.style.setProperty("--p", clamp((p - .5) * 2).toFixed(3)); } });
 })();

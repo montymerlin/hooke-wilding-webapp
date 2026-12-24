@@ -11,19 +11,18 @@
 .story--sky .topbar__actions a:hover, .story--sky .topbar__actions a[aria-current] { background: #e4eff2; }
 
 /* A cut-out butterfly with a wing on each side of its body. */
-.fly { position: absolute; display: flex; width: var(--w); aspect-ratio: var(--ratio); perspective: 700px; rotate: var(--turn, 0deg); translate: 0 calc(var(--p, .35) * var(--rise, -60) * 1vh); }
+.fly { position: absolute; display: flex; width: var(--w); aspect-ratio: var(--ratio); perspective: 700px; rotate: var(--turn, 0deg); translate: 0 calc((.5 - var(--p, .5)) * var(--rise)); }
 .fly i { flex: 1; background: var(--pic) 0 0 / 200% 100% no-repeat; transform-origin: 100% 50%; animation: wing-l var(--beat, 3.4s) var(--wait, 0s) ease-in-out infinite; }
 .fly i + i { background-position: 100% 0; transform-origin: 0 50%; animation-name: wing-r; }
 @keyframes wing-l { 0%, 58%, 100% { transform: rotateY(6deg); } 66%, 82% { transform: rotateY(66deg); } 74%, 90% { transform: rotateY(8deg); } }
 @keyframes wing-r { 0%, 58%, 100% { transform: rotateY(-6deg); } 66%, 82% { transform: rotateY(-66deg); } 74%, 90% { transform: rotateY(-8deg); } }
-.opening__flight { position: absolute; inset: 0; z-index: -1; overflow-x: clip; pointer-events: none; }
-.fly--0 { --w: min(36vw, 560px); right: 4%; top: 12%; --turn: -22deg; --rise: -34; --beat: 5.1s; }
-.fly--1 { --w: min(23vw, 350px); left: 38%; top: 5%; --turn: 24deg; --rise: -70; --beat: 4.3s; --wait: -1.2s; }
-.fly--2 { --w: min(10vw, 150px); left: 62%; top: 47%; --turn: -48deg; --rise: -110; --beat: 2.9s; --wait: -.7s; }
-.fly--3 { --w: min(16vw, 240px); right: 3%; bottom: 7%; --turn: 14deg; --rise: -90; --beat: 3.7s; --wait: -2s; }
-.fly--4 { --w: min(19vw, 290px); left: 4%; top: 9%; --turn: -12deg; --rise: -50; --beat: 4.6s; --wait: -3s; }
-.fly--5 { --w: min(9vw, 130px); left: 29%; top: 33%; --turn: 40deg; --rise: -130; --beat: 2.6s; --wait: -1.6s; }
-.fly--6 { --w: min(14vw, 210px); left: 49%; top: 42%; --turn: 8deg; --rise: -80; --beat: 3.9s; --wait: -.3s; }
+.fly--0 { --w: min(40vw, 620px); --turn: -14deg; --rise: 260px; right: 5%; top: 14%; --beat: 5.6s; }
+.fly--1 { --w: min(18vw, 270px); --turn: 20deg; --rise: 460px; left: 36%; top: 6%; --wait: -1s; }
+.fly--2 { --w: min(20vw, 300px); --turn: 11deg; --rise: 560px; right: 9%; bottom: 7%; --beat: 4.4s; }
+.fly--3 { --w: min(10vw, 150px); --turn: -30deg; --rise: 800px; right: 2%; bottom: 40%; --beat: 3s; }
+.fly--4 { --w: min(15vw, 220px); --turn: -16deg; --rise: 380px; left: 6%; top: 8%; --beat: 4.8s; --wait: -2s; }
+.fly--5 { --w: min(12vw, 170px); --turn: 34deg; --rise: 700px; right: 38%; top: 63%; --beat: 3.5s; }
+.fly--6 { --w: min(8vw, 110px); --turn: 18deg; --rise: 900px; left: 27%; top: 27%; --beat: 2.8s; }
 
 /* The swarm */
 .swarm .scene__stage { background: linear-gradient(#c9dde4, #dbe8e4 70%, #e3ebd8); }
@@ -62,13 +61,12 @@
 .next-project--valley { background: #b9cf8f; color: #203e31; }
 
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
-  .fly--0 { --w: 74vw; right: -18%; top: 9%; }
-  .fly--1 { --w: 44vw; left: -8%; top: 28%; }
-  .fly--2 { --w: 24vw; left: 58%; top: 42%; }
-  .fly--3 { --w: 30vw; left: 8%; right: auto; top: 44%; bottom: auto; }
-  .fly--4 { --w: 40vw; left: -12%; top: 3%; }
-  .fly--5 { --w: 18vw; left: 44%; top: 4%; }
-  .fly--6 { display: none; }
+  .fly--0 { --w: 76vw; right: -8%; top: 12%; }
+  .fly--1 { --w: 38vw; left: -6%; top: 5%; }
+  .fly--2 { --w: 40vw; right: -8%; top: 39%; bottom: auto; }
+  .fly--3 { --w: 22vw; left: 14%; right: auto; top: 41%; bottom: auto; }
+  .fly--4, .fly--6 { display: none; }
+  .fly--5 { --w: 22vw; right: 8%; top: 4%; }
   .swarm__copy { top: calc(var(--bar) + 18px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
   .swarm__copy .steps { min-height: 0; }
   .swarm__copy h2 { font-size: 34px; }

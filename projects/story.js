@@ -13,12 +13,15 @@
 (function () {
   const root = document.documentElement;
   const stillQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const handlers = {};
   const scenes = [];
   let words = [];
   let queued = false;
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  // Every story opens on its headline scene, whose pictures drift a little as it leaves.
+  const handlers = {
+    opening: { draw(p, { el, still }) { el.style.setProperty("--p", still ? .5 : clamp(p).toFixed(3)); } }
+  };
   const lerp = (a, b, t) => a + (b - a) * t;
   // How far v has travelled from a to b, eased at both ends.
   const ramp = (v, a, b) => {
