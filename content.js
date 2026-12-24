@@ -266,21 +266,6 @@ function main() {
     element.innerHTML = picks.map(item => storyLink(item, true)).join("");
   }
 
-  function renderInspiration(element, entries, action) {
-    element.innerHTML = entries.map(entry => {
-      const external = /^https?:/.test(entry.noteSource || "");
-      return `<li>
-        <a class="inspiration__link" href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer">
-          <span class="inspiration__title">${escapeHtml(entry.title)}</span>
-          <span class="inspiration__action">${escapeHtml(entry.action || action)} <span aria-hidden="true">↗</span></span>
-        </a>
-        <p class="inspiration__credit">${escapeHtml(entry.credit)}</p>
-        <p class="inspiration__summary">${escapeHtml(entry.summary)}</p>
-        ${entry.note ? `<p class="inspiration__note">“${escapeHtml(entry.note)}” <a href="${escapeHtml(entry.noteSource)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>Julia Hailes</a></p>` : ""}
-      </li>`;
-    }).join("");
-  }
-
   function renderFilters() {
     const typeDefs = [
       { id: "youtube", label: "Films & talks" },
@@ -377,8 +362,6 @@ function main() {
   $featuredCard.dataset.storyId = featured.id;
   renderPicks(el("talkPicks"), data.picks.talks);
   renderPicks(el("articlePicks"), data.picks.articles);
-  renderInspiration(el("inspirationWatch"), data.inspiration.watch, "Find the film");
-  renderInspiration(el("inspirationRead"), data.inspiration.read, "Find the book");
   renderFilters();
   renderGrid();
 
