@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Make the short films of birds being painted for the TV page (tv/films/).
+
+Each film reveals one of the Heard a Bird paintings in assets/field-guide/paintings/ in the order a
+painter might work: pencil, the colour behind, a loose wash, the feathers, then the name. A small TV
+stick can play a film smoothly where it would struggle to paint in the browser.
+
+    python3 tools/build_tv_films.py            # every bird
+    python3 tools/build_tv_films.py robin jay  # just these
+
+Needs numpy, opencv-python-headless and ffmpeg. The goldfinch isn't here: the TV uses Kat's own film
+of it from heard-a-birdy/assets/video/.
+"""
+import subprocess
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "tv" / "films"
+FPS, SECONDS, SIZE = 25, 14.6, (960, 720)
+PAPER = np.array([243, 237, 230], np.float32)  # the same colour as the TV page behind the film
+PENCIL = np.array([92, 88, 86], np.float32)
+
+# Where the cut-out bird in heard-a-birdy/assets/kat/ sits on the full painting (scale, x, y), which
+# way its head points, and the box around its handwritten name (x0, y0, x1, y1).
+BIRDS = {
+    "robin": ((1.266, 68, 79), "right", (375, 526, 520, 600)),
+    "wren": ((1.098, 183, 56), "left", (360, 533, 512, 600)),
+    "blue-tit": ((1.394, 93, 103), "right", (405, 494, 620, 562)),
+    "blackbird": ((1.486, 91, 65), "left", (240, 538, 465, 600)),
+    "jay": ((1.502, 141, 31), "left", (388, 564, 492, 636)),
+    "chaffinch": ((1.418, 72, 54), "right", (358, 564, 562, 630)),
+    "song-thrush": ((1.410, 147, 65), "left", (335, 574, 575, 642)),
+    "bullfinch": ((1.530, 128, 98), "left", (335, 562, 545, 634)),
+    "tawny-owl": ((1.242, 129, 45), "right", (335, 572, 570, 648)),
+    "great-tit": ((1.374, 196, 66), "left", (348, 570, 552, 638)),
+    "long-tailed-tit": ((1.518, 31, 99), "right", (332, 548, 615, 618)),
+}
+
+
+def smooth(x, low, high):
+    x = np.clip((x - low) / (high - low), 0, 1)
+    return x * x * (3 - 2 * x)
+
+
+def along_the_feathers(grey):
+    """The direction the brush should travel at each point: along the marks, not across them."""
+    grey = cv2.GaussianBlur(grey, (0, 0), 2)
+    gx, gy = cv2.Sobel(grey, cv2.CV_32F, 1, 0), cv2.Sobel(grey, cv2.CV_32F, 0, 1)
+    xx, yy, xy = (cv2.GaussianBlur(a, (0, 0), 9) for a in (gx * gx, gy * gy, gx * gy))
+    return 0.5 * np.arctan2(2 * xy, xx - yy) + np.pi / 2
+
+
+def brush(mask, start, end, *, order, count, width, length, angle, stroke=0.45, seed=1):
+    """When the brush first touches each pixel of the mask, in seconds."""
+    rng = np.random.default_rng(seed)
+    h, w = mask.shape
+    ys, xs = np.nonzero(mask > 0.3)
+    pick = rng.integers(0, len(xs), count)
+    px, py = xs[pick].astype(float), ys[pick].astype(float)
+    along = xs * order[0] + ys * order[1]
+    rank = (px * order[0] + py * order[1] - along.min()) / max(1, np.ptp(along))
+    rank = np.clip(rank + rng.normal(0, 0.09, count), 0, 1)
+    begin = start + rank * (end - start - stroke)
+    when = np.full((h, w), end, np.float32)
+    steps = 8
+    for i in np.argsort(-begin):  # latest first, so that earlier strokes end up on top
+        x, y, way = px[i], py[i], None
+        size = max(1, int(width * rng.uniform(0.6, 1.3)))
+        points = []
+        for _ in range(steps + 1):
+            points.append((int(x), int(y)))
+            a = angle if np.isscalar(angle) else angle[min(h - 1, max(0, int(y))), min(w - 1, max(0, int(x)))]
+            dx, dy = np.cos(a), np.sin(a)
+            if way is None:
+                way = 1 if dx * order[0] + dy * order[1] >= 0 else -1
+                last = (dx * way, dy * way)
+            if dx * last[0] + dy * last[1] < 0:
+                dx, dy = -dx, -dy
+            last = (dx, dy)
+            x, y = x + dx * length / steps, y + dy * length / steps
+        for s in range(steps - 1, -1, -1):
+            cv2.line(when, points[s], points[s + 1], float(begin[i] + stroke * s / steps), size)
+    # Bristles: the paint doesn't arrive in a clean edge.
+    grain = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 1.3)
+    return cv2.GaussianBlur(when, (0, 0), 1.2) + grain / grain.std() * 0.05
+
+
+def film(name):
+    (scale, x, y), head, box = BIRDS[name]
+    picture = cv2.cvtColor(cv2.imread(str(ROOT / f"assets/field-guide/paintings/{name}.webp")), cv2.COLOR_BGR2RGB).astype(np.float32)
+    h, w = picture.shape[:2]
+    edge = np.concatenate([picture[:14].reshape(-1, 3), picture[-14:].reshape(-1, 3), picture[:, :10].reshape(-1, 3)])
+    picture = np.clip(picture * (PAPER / np.median(edge, 0)), 0, 255)
+
+    cut = cv2.imread(str(ROOT / f"heard-a-birdy/assets/kat/{name}.webp"), cv2.IMREAD_UNCHANGED)[..., 3]
+    cut = cv2.resize(cut, None, fx=scale, fy=scale)
+    bird = np.zeros((h, w), np.uint8)
+    ch, cw = min(cut.shape[0], h - y), min(cut.shape[1], w - x)
+    bird[y:y + ch, x:x + cw] = cut[:ch, :cw]
+    bird = cv2.GaussianBlur(cv2.dilate(bird, np.ones((7, 7), np.uint8)), (0, 0), 1.5).astype(np.float32) / 255
+
+    grey = cv2.cvtColor(picture.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    words = np.zeros((h, w), np.float32)
+    words[box[1]:box[3], box[0]:box[2]] = 1
+    painted = smooth(np.abs(cv2.GaussianBlur(picture, (0, 0), 1) - PAPER).max(2), 7, 26)
+    outside = painted * (1 - bird) * (1 - words)
+    dark = smooth(-cv2.GaussianBlur(grey, (0, 0), 0.8), -150, -105)
+    twig, colour = outside * dark, outside * (1 - dark)
+
+    # Pencil: single thin lines on the dark side of each edge (a difference of Gaussians), then a little shading.
+    fine = cv2.GaussianBlur(grey, (0, 0), 0.9) - 0.985 * cv2.GaussianBlur(grey, (0, 0), 2.1)
+    rim = smooth(cv2.morphologyEx(bird, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)), 0.18, 0.5)
+    lines = np.maximum(smooth(-fine, 0.5, 9), rim * 0.55) * smooth(bird, 0.3, 0.6)
+    # A loose wash: the bird's colours, blurred within its outline and let down with water.
+    soft = cv2.GaussianBlur(picture * bird[..., None], (0, 0), 11) / (cv2.GaussianBlur(bird, (0, 0), 11)[..., None] + 1e-3)
+    soft = soft * 0.82 + PAPER * 0.18
+
+    order = (-1, 0.55) if head == "right" else (1, 0.55)
+    feathers = along_the_feathers(grey)
+    seed = sum(map(ord, name))
+    t_pencil = brush(bird, 0.3, 3.2, order=order, count=260, width=26, length=150, angle=feathers, stroke=0.7, seed=seed)
+    t_colour = brush(np.maximum(colour, 0), 2.6, 5.4, order=(0.15, 1), count=70, width=46, length=330, angle=-0.12, stroke=0.8, seed=seed + 1)
+    t_wash = brush(bird, 4.6, 8.2, order=order, count=170, width=34, length=130, angle=feathers, stroke=0.6, seed=seed + 2)
+    t_feather = brush(bird, 7.2, 12.2, order=order, count=1500, width=9, length=60, angle=feathers, stroke=0.35, seed=seed + 3)
+    t_twig = brush(np.maximum(twig, 0.31 * (outside > 0.3)), 5.0, 6.8, order=(1, 0.1), count=160, width=16, length=90, angle=0.1, seed=seed + 4)
+    across = np.clip((np.arange(w) - box[0]) / (box[2] - box[0]), 0, 1)[None] * np.ones((h, 1))
+    t_words = (12.2 + across * 1.4).astype(np.float32)
+
+    blank = picture * (1 - np.maximum(painted, np.maximum(bird, 0)))[..., None] + PAPER * np.maximum(painted, bird)[..., None]
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SIZE[0]}x{SIZE[1]}", "-r", str(FPS), "-i", "-",
+         "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-threads", "1", "-preset", "slow", "-tune", "animation", "-crf", "27",
+         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", str(OUT / f"{name}.mp4")],
+        stdin=subprocess.PIPE)
+
+    def lay(under, over, amount):
+        amount = amount[..., None]
+        return under * (1 - amount) + over * amount
+
+    for n in range(int(FPS * SECONDS)):
+        t = n / FPS
+        frame = blank
+        if t > 2.5:
+            frame = lay(frame, picture, colour * np.clip((t - t_colour) / 0.22, 0, 1))
+        if t > 4.5:
+            frame = lay(frame, soft, bird * 0.88 * np.clip((t - t_wash) / 0.5, 0, 1))
+        frame = lay(frame, PENCIL, lines * (0.8 - 0.45 * smooth(t, 5, 8)) * np.clip((t - t_pencil) / 0.12, 0, 1))
+        if t > 4.9:
+            frame = lay(frame, picture, twig * np.clip((t - t_twig) / 0.1, 0, 1))
+        if t > 7:
+            frame = lay(frame, picture, bird * np.clip((t - t_feather) / 0.16, 0, 1))
+        if t > 12:
+            frame = lay(frame, picture, words * np.clip((t - t_words) / 0.08, 0, 1))
+        if t > 12.6:  # settle on the painting exactly as it is
+            a = float(np.clip((t - 12.6) / 1.2, 0, 1))
+            frame = frame * (1 - a) + picture * a
+        out.stdin.write(cv2.resize(np.clip(frame, 0, 255).astype(np.uint8), SIZE, interpolation=cv2.INTER_CUBIC).tobytes())
+    out.stdin.close()
+    if out.wait():
+        raise SystemExit(f"ffmpeg failed for {name}")
+    return name, (OUT / f"{name}.mp4").stat().st_size // 1024
+
+
+if __name__ == "__main__":
+    names = sys.argv[1:] or list(BIRDS)
+    cv2.setNumThreads(1)
+    with ProcessPoolExecutor(4) as pool:
+        for name, size in pool.map(film, names):
+            print(f"tv/films/{name}.mp4  {size} KB")
