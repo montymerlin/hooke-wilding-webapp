@@ -54,9 +54,64 @@
 .book__row i { height: 28px; background: radial-gradient(circle at 50% 50%, #fff 0 7px, #8eabb7 7.5px 8.3px, transparent 9px) 0 50% / calc(100% / 26) 100% repeat-x; clip-path: inset(0 calc(100% - var(--d, 1) * 100%) 0 0); }
 .book__empty { margin-top: 22px !important; font: italic 400 clamp(26px, 2.6vw, 38px)/1.15 var(--display); }
 
+/* One butterfly cut from the sheet they were all painted on */
+.bug { display: inline-block; width: var(--size, 60px); aspect-ratio: var(--w) / var(--h); background: url("/assets/projects/butterflies/swarm.webp") var(--x) var(--y) / calc(1920 / var(--w) * 100%) auto no-repeat; }
+
+/* A year on the wing */
+.year .scene__stage { background: linear-gradient(color-mix(in srgb, #f4e6b4 calc(var(--warm, 0) * 100%), #c9dde4), #dbe8e4 78%, #e3ebd8); }
+.year__copy { position: absolute; z-index: 2; top: 0; bottom: 0; left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); display: grid; align-content: center; width: min(31vw, 440px); padding-top: var(--bar); }
+.year__month b { display: block; font: 400 clamp(64px, 8vw, 130px)/.86 var(--display); letter-spacing: -.035em; }
+.year__month span { display: block; margin-top: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.year__copy .steps { min-height: 24vh; margin-top: 34px; }
+.year__copy h3 { font-size: clamp(28px, 2.5vw, 38px); line-height: 1; }
+.year__copy li p { max-width: 36ch; margin-top: 12px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; }
+.year__grid { position: absolute; top: calc(var(--bar) + 3vh); right: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); bottom: 82px; width: min(55vw, 800px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.year__grid span { display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; font: 400 clamp(15px, 1.25vw, 19px)/1.1 var(--display); opacity: .2; transition: opacity .5s; }
+.year__grid .bug { --size: calc(var(--span) * min(1.45vw, 2.1vh, 21px)); filter: grayscale(1); transition: filter .5s, scale .6s cubic-bezier(.2, .7, .2, 1); scale: .82; }
+.year__grid .is-out { opacity: 1; }
+.year__grid .is-out .bug { filter: none; scale: 1; }
+.year__bar { position: absolute; right: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); bottom: 26px; width: min(55vw, 800px); display: grid; grid-template-columns: repeat(12, 1fr); border-top: 1px solid var(--line); }
+.year__bar::before { content: ""; position: absolute; top: -2px; left: 0; width: calc(var(--through, 0) * 100%); height: 3px; background: var(--mark); }
+.year__bar i { padding-top: 9px; font: 500 14px/1 var(--sans); text-align: center; opacity: .6; }
+.year__bar .is-now { opacity: 1; font-weight: 700; }
+
+/* What the caterpillars eat */
+.menu { padding-top: clamp(110px, 20vh, 220px); }
+.menu ol { margin: clamp(34px, 7vh, 70px) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.menu li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); align-items: center; gap: 8px clamp(20px, 3vw, 50px); min-height: 104px; padding-block: 18px; border-top: 1px solid var(--line); }
+.menu h3 { font-size: clamp(30px, 3.5vw, 56px); line-height: .98; letter-spacing: -.02em; }
+.menu__bugs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; --size: clamp(50px, 4.6vw, 74px); }
+.menu p { max-width: 42ch; line-height: 1.5; }
+.menu b { font-weight: 600; }
+
+/* The counting box, five metres square, moving along the path */
+.beat { margin-top: clamp(40px, 7vh, 80px); }
+.beat__strip { position: relative; height: clamp(230px, 26vw, 340px); border-radius: 6px; overflow: hidden; background: linear-gradient(#b9cb8c, #a9bf7c); }
+.beat__strip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beat__path { fill: none; stroke: #e6dfbd; stroke-width: 16; vector-effect: non-scaling-stroke; }
+.beat__bug { position: absolute; translate: -50% -50%; --size: clamp(34px, 4.4vw, 62px); opacity: .5; transition: opacity .35s; }
+.beat__bug .bug { filter: grayscale(.9); transition: filter .35s; }
+.beat__bug.is-counted, html:not(.has-story) .beat__bug[data-in="1"] { opacity: 1; }
+.beat__bug.is-counted .bug, html:not(.has-story) .beat__bug[data-in="1"] .bug { filter: none; }
+.beat__box { position: absolute; left: calc(var(--at, 40) * 1%); top: calc(var(--up, 50) * 1%); height: 52%; aspect-ratio: 1; translate: 0 -50%; border: 2px dashed #17303c; border-radius: 4px; background: rgb(255 255 255 / .28); }
+.beat__box em { position: absolute; left: 8px; top: 6px; font: 600 14px/1 var(--sans); }
+.beat__tally { position: absolute; right: 16px; bottom: 10px; font-weight: 600; }
+.beat__tally b { font: 400 44px/1 var(--display); font-variant-numeric: tabular-nums; }
+.beat__rules { display: grid; grid-template-columns: 1fr 1fr; gap: 22px clamp(28px, 5vw, 90px); margin: 34px 0 0; padding: 0; list-style: none; }
+.beat__rules li { max-width: 48ch; line-height: 1.55; }
+.beat__rules b { display: block; font: 400 clamp(24px, 2vw, 30px)/1.15 var(--display); }
+
 /* Night */
 .night { margin-top: clamp(90px, 16vh, 180px); padding-block: clamp(140px, 30vh, 320px) clamp(110px, 22vh, 240px); color: #f3ead2; background: radial-gradient(46vw 60vh at 76% 62%, rgb(247 205 112 / calc(.42 * var(--lamp, 1))), transparent 72%), linear-gradient(#c9dde4, #6f8fa3 12%, #24384c 26%, #101c2b 42% 80%, #24384c 90%, #c9dde4); }
 .night__names { max-width: 24ch; margin-top: clamp(50px, 10vh, 110px) !important; font: 400 clamp(40px, 6.2vw, 100px)/1.02 var(--display); letter-spacing: -.02em; }
+.lamp { --mark: #f0c469; --on-mark: #17202c; margin: clamp(50px, 10vh, 110px) 0 0; padding: 0; list-style: none; }
+.lamp li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: 10px clamp(20px, 3.4vw, 56px); align-items: center; padding-block: 24px; border-top: 1px solid rgb(243 234 210 / .24); }
+.lamp h3 { font-size: clamp(30px, 2.8vw, 44px); line-height: 1; }
+.lamp b { font-weight: 600; }
+.lamp .yearbar i { color: #f3ead2; }
+.lamp .yearbar .on { color: var(--on-mark); }
+.lamp p { max-width: 46ch; line-height: 1.55; }
+.lamp a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .night__close { max-width: 46ch; margin-top: clamp(40px, 8vh, 90px) !important; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; }
 .next-project--valley { background: #b9cf8f; color: #203e31; }
 
@@ -71,6 +126,20 @@
   .swarm__copy .steps { min-height: 0; }
   .swarm__copy h2 { font-size: 34px; }
   .swarm__copy li p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .year__copy { top: calc(var(--bar) + 16px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
+  .year__month { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; }
+  .year__month b { font-size: 56px; }
+  .year__month span { margin: 0; font-size: 15px; }
+  .year__copy .steps { min-height: 0; margin-top: 12px; }
+  .year__copy h3 { font-size: 27px; }
+  .year__copy li p { margin-top: 6px; font-size: 16px; line-height: 1.45; }
+  .year__grid { top: calc(var(--bar) + 230px); right: 10px; left: 10px; bottom: 62px; width: auto; }
+  .year__grid span { font-size: 13px; line-height: 1; gap: 4px; }
+  .year__grid .bug { --size: calc(var(--span) * min(2.5vw, 1.35vh)); }
+  .year__bar { right: var(--gutter); left: var(--gutter); bottom: 18px; width: auto; }
+  .menu li, .lamp li { grid-template-columns: 1fr; }
+  .menu li { gap: 12px; padding-block: 24px; }
+  .beat__rules { grid-template-columns: 1fr; }
   .book__row { grid-template-columns: 1fr; padding-bottom: 8px; }
   .book__row span { padding: 9px 0 2px; }
   .book__row i { height: 16px; background-image: radial-gradient(circle at 50% 50%, #fff 0 4px, #8eabb7 4.4px 5.2px, transparent 5.8px); }

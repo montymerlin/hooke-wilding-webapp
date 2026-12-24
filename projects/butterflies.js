@@ -263,6 +263,66 @@
     draw
   });
 
+  // A year in fixed places: each butterfly comes into colour in the months it flies.
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  scene("year", {
+    setup(el) {
+      const grid = el.querySelector("[data-year-grid]");
+      el.seen = all.filter(b => b.months).map(b => {
+        const [x, y, w, h] = b.frame;
+        const cell = document.createElement("span");
+        const bug = document.createElement("i");
+        bug.className = "bug";
+        bug.style.cssText = `--w: ${w}; --h: ${h}; --x: ${x / (1920 - w) * 100}%; --y: ${y / (1416 - h) * 100}%; --span: ${3 + b.span / 18}`;
+        cell.append(bug, b.name);
+        grid.append(cell);
+        return { cell, months: b.months };
+      });
+      el.month = el.querySelector("[data-month]");
+      el.flying = el.querySelector("[data-flying]");
+      el.bar = el.querySelector(".year__bar");
+    },
+    draw(p, { el }) {
+      const through = clamp((p - .02) / .96);
+      const month = Math.min(11, Math.floor(through * 12));
+      el.style.setProperty("--warm", Math.max(0, Math.sin((through - .2) / .62 * Math.PI)).toFixed(3));
+      el.bar.style.setProperty("--through", through.toFixed(4));
+      if (month === el.shown) return;
+      el.shown = month;
+      let out = 0;
+      el.seen.forEach(({ cell, months }) => {
+        const flying = month + 1 >= months[0] && month + 1 <= months[1];
+        cell.classList.toggle("is-out", flying);
+        out += flying;
+      });
+      el.month.textContent = MONTHS[month];
+      el.flying.textContent = `${out} of 22 on the wing`;
+      [...el.bar.children].forEach((letter, i) => letter.classList.toggle("is-now", i === month));
+    }
+  });
+
+  // The counting box. Only what it passes over goes in the notebook.
+  scene("beat", {
+    setup(el) {
+      el.bugs = [...el.querySelectorAll(".beat__bug")].map(node => ({ node, x: +node.dataset.x, counts: node.dataset.in === "1" }));
+      el.box = el.querySelector(".beat__box");
+      el.tally = el.querySelector("[data-tally]");
+    },
+    draw(p, { el, still }) {
+      const at = still ? 104 : lerp(-18, 104, ramp(p, .22, .8));
+      const front = at + el.box.offsetWidth / el.offsetWidth * 100;
+      el.box.style.setProperty("--at", still ? 40 : at.toFixed(2));
+      el.box.style.setProperty("--up", (50 + 13 * Math.sin((still ? 46 : at + 6) / 11)).toFixed(2));
+      let n = 0;
+      el.bugs.forEach(bug => {
+        const counted = bug.counts && bug.x < front - 2;
+        bug.node.classList.toggle("is-counted", counted);
+        n += counted;
+      });
+      el.tally.textContent = n;
+    }
+  });
+
   scene("book", {
     setup(el) { el.rows = [...el.querySelectorAll(".book__row i")]; },
     draw(p, { el }) { el.rows.forEach((row, i) => row.style.setProperty("--d", ramp(p, .14 + i * .018, .42 + i * .018).toFixed(3))); }
