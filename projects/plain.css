@@ -18,3 +18,11 @@
 .year__month, .year__grid, .year__bar, .beat__strip { display: none; }
 .river__pan { display: none; }
 .river__copy { position: static; width: auto; max-width: 620px; padding: 0; translate: none; }
+.garden__pan { display: none; }
+.garden__copy { position: static; max-width: 620px; }
+.garden .scene__stage { background: none; }
+.spectrum { position: static; width: auto; max-width: 620px; margin-bottom: 30px; }
+.flock__row { flex-wrap: wrap; width: auto; margin-inline: var(--gutter); translate: none; row-gap: 44px; }
+.day .scene__stage { color: #f8f2e0; }
+.day__copy { position: static; width: auto; max-width: 620px; padding: 0; }
+.set, .day__note { display: none; }

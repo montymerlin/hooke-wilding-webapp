@@ -46,7 +46,7 @@
       + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<ellipse cx="24" cy="9" rx="4" ry="8.5" transform="rotate(${a} 24 17)" fill="var(--petal, #e3b23c)" stroke="currentColor" stroke-width="1"/>`).join("")
       + '<circle cx="24" cy="17" r="5" fill="#6d4a2c" stroke="currentColor" stroke-width="1"/>'
   };
-  const plant = id => `<svg viewBox="0 0 48 84" aria-hidden="true">${plants[id]}</svg>`;
+  const plant = id => `<svg class="plant-${id}" viewBox="0 0 48 84" aria-hidden="true">${plants[id]}</svg>`;
   const day = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   function stageMark(id) {

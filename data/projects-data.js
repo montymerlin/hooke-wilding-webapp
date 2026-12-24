@@ -17,7 +17,8 @@ window.HOOKE_PROJECTS = [
     updates: [
       {
         date: "2026-12-24",
-        text: "Finished a first round of reading on thirteen species that are gone, struggling or on their way back, and sorted them by what nine acres can honestly do."
+        text: "Gave fifteen lost and returning animals and trees their own pages in the field guide, each asking what it would take to see them at Hooke.",
+        link: { href: "/field-guide.html?range=lost", label: "Meet them" }
       }
     ]
   },
@@ -68,11 +69,33 @@ window.HOOKE_PROJECTS = [
   },
   {
     slug: "heard-a-birdy",
-    href: "/heard-a-birdy/",
+    href: "/projects/heard-a-birdy.html",
     title: "Heard a Birdy",
     summary: "A microphone in the garden, a small computer, and a painted portrait that takes shape indoors when a bird sings outside.",
     stage: "making",
     updated: "2026-11-23",
-    updates: []
+    next: "Set the microphone up in the garden and see who it hears.",
+    updates: [
+      {
+        date: "2026-11-23",
+        text: "Published the illustrated present that tells the whole story.",
+        link: { href: "/heard-a-birdy/", label: "Unwrap it" }
+      }
+    ]
+  },
+  {
+    slug: "tv-app",
+    href: "/projects/tv-app.html",
+    title: "The farm on the TV",
+    summary: "The screens in the house could show a living painting of the birds outside, with the farm map and field guide a button press away.",
+    stage: "idea",
+    updated: "2026-12-24",
+    next: "Try the living painting on one real TV and leave it running for a day.",
+    updates: [
+      {
+        date: "2026-12-24",
+        text: "Sketched a day on the screen, from a quiet morning to after dark."
+      }
+    ]
   }
 ];

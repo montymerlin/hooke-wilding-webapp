@@ -1,0 +1,86 @@
+/* The farm on the TV: a green wall, a wooden shelf and one screen that changes through the day. */
+.story--tv {
+  --ground: #f3efe5;
+  --text: #22301f;
+  --quiet: #59684f;
+  --line: #cbcdb4;
+  --mark: #b5522b;
+  --leaf: #8fae6b;
+  --wall: #42583f;
+}
+.story--tv .topbar { background: #42583f; border-color: #57704f; color: #f5efdc; }
+.story--tv .topbar .farm-brand, .story--tv .topbar__actions a { color: #f5efdc; }
+.story--tv .topbar__actions a:hover, .story--tv .topbar__actions a[aria-current] { background: #587352; color: #fff; }
+
+.story--tv .opening { --leaf: #b5cf8c; background: radial-gradient(70vw 80vh at 66% 34%, #54704d, #42583f 60%, #37493a); color: #f8f2e0; padding-bottom: calc(16vh + clamp(30px, 5vh, 56px)); }
+.story--tv .opening .crumb a { color: inherit; }
+.story--tv .opening h1 { max-width: 7ch; }
+.story--tv .opening__lede { max-width: 27ch; }
+.shelf { position: absolute; inset: auto 0 0; height: 16vh; background: linear-gradient(#a06c43, #7d4e2c 12%, #683f22); }
+.telly { position: absolute; right: max(-3%, calc(50vw - var(--page-width) / 2 - 40px)); bottom: 8vh; width: min(58vw, 112vh); max-width: none; height: auto; translate: 0 calc((.5 - var(--p, .5)) * 60px); filter: drop-shadow(0 26px 34px rgb(18 26 16 / .38)); }
+
+/* One day on the screen */
+.day .scene__stage { background: radial-gradient(70vw 80vh at 66% 44%, #54704d, #42583f 60%, #37493a); color: #f8f2e0; }
+.day .scene__stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60vw 70vh at 66% 48%, #24332b, #131d1a 75%); opacity: var(--night, 0); }
+.day__copy { position: absolute; z-index: 2; top: 0; bottom: 0; left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); display: grid; align-content: center; width: min(27vw, 390px); padding-top: var(--bar); }
+.day__copy .steps { min-height: 44vh; }
+.day__copy h2 { font-size: clamp(38px, 4vw, 62px); line-height: .98; letter-spacing: -.024em; }
+.day__copy p { max-width: 34ch; margin-top: 18px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; }
+.set { position: absolute; right: max(3vw, calc(50vw - var(--page-width) / 2 + 10px)); top: calc(50% + var(--bar) / 2); width: min(60vw, 900px, 128vh); aspect-ratio: 2440 / 1430; translate: 0 -50%; }
+.set__glow { position: absolute; inset: -6%; background: rgb(255 244 214 / .3); filter: blur(60px); opacity: calc(1 - var(--night, 0) * .7); }
+.set__screen { position: absolute; left: .9%; top: 1.54%; width: 98.2%; height: 94.27%; overflow: hidden; background: #0d1210; }
+.set__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.set__screen img:first-child, .set__screen .is-lit { opacity: 1; }
+.set__screen img { transition: opacity .55s; }
+.set__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.set__remote { position: absolute; right: -2.5%; bottom: -36%; width: 12.5%; translate: 0 calc((1 - var(--hand, 0)) * 90vh); rotate: 7deg; filter: drop-shadow(0 18px 22px rgb(12 18 10 / .45)); }
+.set__remote img { display: block; width: 100%; height: auto; }
+.set__remote i { position: absolute; left: 50%; top: 19.6%; width: 38%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: #f4d58c; opacity: var(--press, 0); }
+.day__note { position: absolute; z-index: 2; right: max(3vw, calc(50vw - var(--page-width) / 2 + 10px)); bottom: 22px; font-size: 14px; opacity: var(--standin, 1); }
+.has-story .day__note { opacity: var(--standin, 0); }
+
+.heard { padding-top: clamp(100px, 18vh, 200px); }
+.heard__head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 22px 60px; }
+.heard__head p { max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; }
+.heard__head p + p { margin-top: 12px; }
+.heard figure { margin-block: clamp(30px, 6vh, 64px) 0; }
+.heard__frame { overflow-x: auto; border-radius: 6px; }
+.heard__frame img { display: block; width: 100%; height: auto; }
+.heard figcaption { padding-top: 12px; color: var(--quiet); font-size: 15px; }
+
+.kinds { padding-top: clamp(100px, 18vh, 200px); }
+.kinds__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: clamp(34px, 6vh, 70px); }
+.kinds__pair > div { display: grid; align-content: end; gap: 14px; min-height: min(46vh, 400px); padding: clamp(24px, 3vw, 46px); border-radius: 8px; background: #22301f; color: #f8f2e0; }
+.kinds__pair > div + div { background: #dfe4c6; color: var(--text); }
+.kinds h3 { font-size: clamp(40px, 4.4vw, 70px); line-height: .96; letter-spacing: -.026em; }
+.kinds__pair p { max-width: 38ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }
+.kinds__both { margin-top: 24px !important; font: 400 clamp(26px, 2.8vw, 40px)/1.14 var(--display); }
+
+.awake { padding-top: clamp(100px, 18vh, 200px); }
+.awake ul { display: grid; margin: clamp(34px, 6vh, 70px) 0 0; padding: 0; list-style: none; }
+.awake li { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 60px; padding-block: clamp(20px, 3.4vh, 36px); border-top: 1px solid var(--line); }
+.awake h3 { font-size: clamp(30px, 3.3vw, 50px); line-height: 1; letter-spacing: -.015em; }
+.awake li p { max-width: 46ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; }
+.next-project--lost { background: #b5522b; color: #fdf3e2; }
+
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .story--tv .opening { padding-bottom: calc(11vh + 24px); }
+  .shelf { height: 11vh; }
+  .telly { right: -9%; top: 5%; bottom: auto; width: 104vw; }
+  .day__copy { top: calc(var(--bar) + 18px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
+  .day__copy .steps { min-height: 0; }
+  .day__copy h2 { font-size: 36px; }
+  .day__copy p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .set { right: 3vw; top: 54%; width: 94vw; }
+  .set__remote { width: 21%; right: 5%; bottom: -82%; }
+  .day__note { right: var(--gutter); left: var(--gutter); bottom: 16px; }
+  .heard__head, .kinds__pair, .awake li { grid-template-columns: 1fr; }
+  .kinds__pair > div { min-height: 260px; }
+  .heard__frame img { width: 190vw; max-width: none; }
+}
+
+/* A phone on its side */
+@media (min-width: 741px) and (max-height: 480px) {
+  .set { width: min(52vw, 108vh); translate: 0 calc(-50% - 12px); }
+  .day__note { bottom: 8px; }
+}

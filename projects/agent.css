@@ -99,7 +99,7 @@
 .first__note { max-width: 56ch; margin-top: 22px !important; color: var(--quiet); }
 .story--night main a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .story--night main a:not(.next-project) { color: inherit; }
-.next-project--lost { background: #f6f1e4; color: #22372c; }
+.next-project--birdy { background: #d8dfc0; color: #22372c; }
 
 /* Not enough height to centre the page: hang it from the top, and the script slides it up to be read. */
 @media (min-width: 741px) and (min-aspect-ratio: 4/5) and (max-height: 680px) { .sheet { top: calc(var(--bar) + 16px); translate: none; } }

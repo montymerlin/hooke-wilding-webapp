@@ -30,6 +30,7 @@
 .stage-mark { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
 .stage-mark svg { width: 30px; height: 36px; overflow: visible; }
 .stage-mark path, .stage-mark ellipse, .stage-mark circle { vector-effect: non-scaling-stroke; }
+.stage-mark .plant-idea { translate: 0 -13px; }
 
 /* A statement that inks in as it is read */
 .statement { padding-block: clamp(110px, 24vh, 260px); }
