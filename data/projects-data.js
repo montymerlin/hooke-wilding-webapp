@@ -40,5 +40,17 @@ window.HOOKE_PROJECTS = [
     title: "The farm on the TV",
     stage: "making",
     updated: "2026-12-24"
+  },
+  {
+    slug: "greenhouse",
+    title: "Project Greenhouse",
+    stage: "idea",
+    updated: "2026-12-25"
+  },
+  {
+    slug: "lantern",
+    title: "The Hooke lantern",
+    stage: "exploring",
+    updated: "2026-12-25"
   }
 ];
