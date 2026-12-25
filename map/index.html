@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hooke from above: a 3D map of Hooke Farm and its valley</title>
+<meta name="description" content="Fly over Hooke Farm in Dorset and the valleys around it. Lift the trees off the land, follow a drop of rain to the sea, and see the fields from the air in 2014 and 2026.">
+<link rel="canonical" href="https://map.hooke.farm/">
+<script>if (/^(www\.)?hooke\.farm$/.test(location.hostname)) location.replace("https://map.hooke.farm/" + location.hash); // the map has an address of its own</script>
+<meta name="theme-color" content="#f7f6ee">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hooke Farm Wilding">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://map.hooke.farm/">
+<meta property="og:title" content="Hooke from above">
+<meta property="og:description" content="Fly over Hooke Farm and the valleys around it. Lift the trees off the land, or follow a drop of rain to the sea.">
+<meta property="og:image" content="https://map.hooke.farm/icons/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A painted 3D view of Hooke Farm among woods, hedges and small fields.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="type/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="3D map of Hooke Farm and the country around it"></div>
+
+<header>
+  <button id="home" type="button"><span>Hooke from above</span></button>
+  <p id="stage">Preview, v1 <a href="https://hooke.farm/">hooke.farm</a></p>
+</header>
+
+<nav id="scale" aria-label="How far out">
+  <button type="button" data-scale="farm">Farm</button>
+  <button type="button" data-scale="valley">Valley</button>
+  <button type="button" data-scale="river">River</button>
+  <button type="button" data-scale="sea">Sea</button>
+</nav>
+
+<div id="corner">
+  <button type="button" id="sat" aria-pressed="false">Satellite</button>
+  <button type="button" id="about" aria-haspopup="dialog">About<span> this map</span></button>
+</div>
+
+<p id="credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> <button type="button" id="credits">All credits</button></p>
+
+<div id="note" hidden>
+  <div role="group" aria-label="Picture from"><button type="button" data-year="2014" aria-pressed="true">2014</button><button type="button" data-year="2026" aria-pressed="false">2026</button></div>
+  <p aria-live="polite"></p>
+</div>
+
+<main id="panel" aria-live="polite">
+  <div id="holder"><button type="button" id="fold" aria-expanded="true" aria-controls="card">Hide</button><article id="card"></article></div>
+  <div id="lenses" role="group" aria-label="Ways of seeing">
+    <button type="button" data-lens="ground">Ground</button>
+    <button type="button" data-lens="water">Water</button>
+    <button type="button" data-lens="trees">Trees</button>
+    <button type="button" data-lens="wild">Wild</button>
+    <button type="button" data-lens="people">People</button>
+  </div>
+</main>
+
+<noscript><p id="plain">This map needs JavaScript. The story behind it is on <a href="https://hooke.farm/projects/">hooke.farm</a>.</p><style>#veil{display:none!important}</style></noscript>
+<div id="veil"><div><h1>Hooke from above</h1><p id="load">Unrolling the map</p><i><b id="bar"></b></i></div></div>
+
+<dialog id="sheet" aria-labelledby="sheetHeading">
+  <h2 id="sheetHeading" tabindex="-1" autofocus>About this map</h2>
+  <p>This is a preview, version 1, from <a href="https://hooke.farm/">Hooke Farm Wilding</a>. The land is real: every hill, hedge and river comes from open data. The words are short summaries of public sources. Some of it will be wrong, and it will change as we learn more.</p>
+  <p>The dashed line is the registered land that seems to fit the farm best. It’s a guide, not a legal boundary.</p>
+  <h3>Homes and neighbours</h3>
+  <p>Everything here was already public. The sharpest photograph has one dot for every 20 centimetres of ground, so it can’t show a face or a number plate, and the map doesn’t say who owns any private land. If something about your home or land is wrong, or you’d like it taken off, <a href="mailto:julia@juliahailes.com">contact the farm</a>.</p>
+  <p>Nest and roost sites and underground services are left out on purpose.</p>
+  <h3 id="sources" tabindex="-1">What it is made from</h3>
+  <ul>
+    <li><strong>Ground.</strong> Laser-scanned at 1 metre in December 2020 and February 2021. © Environment Agency copyright and/or database right 2021, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Further out, tiles by <a href="https://mapterhorn.com/attribution">Mapterhorn</a> from the same source and the Copernicus elevation model: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA, all rights reserved.</li>
+    <li><strong>Trees and hedges.</strong> About 40,000 within two kilometres, each placed, sized and spaced from the same laser survey. A computer picked them out, so close-grown trees may be merged or split. Woodland the satellite shows has been cleared since is left out. Cone shapes mark trees that were still green in January 2026. Further out, tree height is modelled from satellite pictures by Meta and the World Resources Institute, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    <li><strong>Fields and satellite view.</strong> Contains modified Copernicus Sentinel data 2026, from 24 June. The satellite sees squares of 10 metres. Near the farm the finer detail is added from the laser survey, so treat it as a careful blend and not a photograph. Land cover far out: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the <a href="https://esa-worldcover.org/">ESA WorldCover</a> consortium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    <li><strong>The 2014 photograph.</strong> Taken from a plane on 14 January 2014. © Environment Agency copyright and/or database right 2014, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. In places it sat a few metres off, so it has been gently moved to fit the laser survey, and its colours have been lifted out of the winter haze.</li>
+    <li><strong>Rivers, roads and buildings.</strong> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database Licence, through <a href="https://overturemaps.org/">Overture Maps</a>, December 2026. Building heights and ridges are measured from the laser survey. The river’s first few kilometres are missing there, so they are traced from the laser survey.</li>
+    <li><strong>Where the rain goes.</strong> Worked out from the shape of the ground. The Hooke catchment it finds is 39.9 km², against the Environment Agency’s 40.3 km².</li>
+    <li><strong>Land shapes.</strong> HM Land Registry INSPIRE Index Polygons, December 2026, under <a href="https://use-land-property-data.service.gov.uk/datasets/inspire/#conditions">these conditions</a> and the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. They show roughly where a property lies, not its exact legal edge. This information is subject to Crown copyright and database rights 2026 and is reproduced with the permission of HM Land Registry. The polygons (including the associated geometry, namely x, y co-ordinates) are subject to Crown copyright and database rights 2026 Ordnance Survey AC0000851063.</li>
+    <li><strong>River level.</strong> Uses Environment Agency flood and river level data from the real-time data API (Beta).</li>
+    <li><strong>The map itself.</strong> Drawn with <a href="https://maplibre.org/">MapLibre</a>.</li>
+  </ul>
+  <form method="dialog"><button>Back to the map</button></form>
+</dialog>
+
+<script src="lib/maplibre-gl.js?v=5.24.1"></script>
+<script src="content.js"></script>
+<script src="standing.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
