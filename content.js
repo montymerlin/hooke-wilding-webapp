@@ -48,11 +48,11 @@
     return item;
   }
 
-  function storyCard(story, lead) {
+  function storyCard(story, { lead, summary } = {}) {
     const film = isFilm(story);
     const item = card(story, story.url, {
       credit: (film ? "Film" : "Article") + " · " + monthYear.format(new Date(story.date)),
-      summary: lead && story.summary,
+      summary: (lead || summary) && story.summary,
       play: film,
     });
     if (lead) item.classList.add("pick--lead");
@@ -92,7 +92,7 @@
   const featured = document.getElementById("featuredCard");
   if (featured) playsInDialog(featured, data.featured);
   const reel = document.getElementById("farmReel");
-  if (reel) reel.append(...data.reel.map(id => storyCard(stories.find(story => story.id === id))));
+  if (reel) reel.append(...data.reel.map(id => storyCard(stories.find(story => story.id === id), { summary: true })));
 
   // The full page
   const groups = document.getElementById("storyGroups");
@@ -122,7 +122,7 @@
     for (const group of data.groups) {
       const shown = stories.filter(story => story.group === group.id && matches(story));
       found += shown.length;
-      if (shown.length) sections.push(shelf(group.title, group.accent, shown.map((story, index) => storyCard(story, group.lead && !words.length && index === 0))));
+      if (shown.length) sections.push(shelf(group.title, group.accent, shown.map((story, index) => storyCard(story, { lead: group.lead && !words.length && index === 0 }))));
     }
     const places = data.places.filter(matches);
     found += places.length;

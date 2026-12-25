@@ -3,7 +3,8 @@
 // Films, articles and places from the farm, for the "Inside the farm" reel on Discover
 // and the full page at farm-stories.html.
 // - `featured` is the film at the top of Discover. It also leads its group on the full page.
-// - `reel` lists the stories shown in the reel on Discover, in order. The full page shows everything.
+// - `reel` lists the stories shown in the reel on Discover, in order. Each needs a one or two sentence `summary`.
+//   The full page shows everything.
 // - `groups` are the headings on the full page, with `accent` in italics. Each story needs a `group`, and shows in the order it has here.
 //   `lead: true` shows a group's first story large, with its `summary`.
 // - `places` link to features on the Explore map, so each `id` must match one in data/features.json.
@@ -104,6 +105,7 @@ window.__HOOKE_CONTENT__ = {
     {
       id: "blog-have-you-noticed-an-insect-bonanza-in-2025-jul25",
       group: "land",
+      summary: "Nearly 300 butterflies turned up in a single survey walk, but Julia warns that one good summer may not be the start of a trend.",
       cover: "./assets/discover/have-you-noticed-an-insect-bonanza-in-2025-jul25.webp",
       type: "blog",
       url: "https://juliahailes.com/have-you-noticed-an-insect-bonanza-in-2025-jul25/",
@@ -116,6 +118,7 @@ window.__HOOKE_CONTENT__ = {
     {
       id: "hooke-OeOJNBs5VjI",
       group: "land",
+      summary: "With the box down from its tree, the team could see who had moved in. Inside were nesting material, a barn owl feather and an old egg.",
       cover: "./assets/discover/hooke-OeOJNBs5VjI.webp",
       type: "youtube",
       url: "https://www.youtube.com/watch?v=OeOJNBs5VjI",
@@ -127,6 +130,7 @@ window.__HOOKE_CONTENT__ = {
     {
       id: "blog-ive-learnt-to-love-moles-feb21",
       group: "land",
+      summary: "Julia once paid a mole catcher. Now she puts up welcome signs, because moles loosen the soil as they tunnel and help it drain.",
       cover: "./assets/discover/ive-learnt-to-love-moles-feb21.webp",
       type: "blog",
       url: "https://juliahailes.com/ive-learnt-to-love-moles-feb21/",
@@ -139,6 +143,7 @@ window.__HOOKE_CONTENT__ = {
     {
       id: "blog-scything-oct23",
       group: "land",
+      summary: "Champion scyther Andi Rickard joined a day of cutting the meadow by hand, which left several harvest mouse nests untouched.",
       cover: "./assets/discover/blog-scything-oct23.webp",
       type: "blog",
       url: "https://juliahailes.com/why-do-scything-wilding-go-hand-in-hand-oct23/",

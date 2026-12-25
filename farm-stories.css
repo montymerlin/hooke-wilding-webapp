@@ -8,7 +8,7 @@
 .story-card:hover .pick__cover img { transform: scale(1.03); }
 .story-card:hover .pick__play { background: #fff1bf; }
 .story-card:focus-visible { outline: 3px solid var(--accent2); outline-offset: 5px; border-radius: 8px; }
-.story-card__summary { max-width: 46ch; margin: 8px 0 0; line-height: 1.5; }
+.story-card__summary { max-width: 52ch; margin: 8px 0 0; color: var(--muted); line-height: 1.5; }
 
 .story-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: clamp(20px, 2.4vw, 32px); }
 .story-search label { font-weight: 600; }
