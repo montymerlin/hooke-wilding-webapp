@@ -33,6 +33,8 @@
     <meta name="twitter:image" content="https://hooke.farm/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./subscribe.css?v=1" />
+    <script defer src="./subscribe.js?v=1"></script>
     <link rel="stylesheet" href="./guestbook.css?v=guestbook-3" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <script defer src="./wildlife.js?v=verge-2"></script>
@@ -78,6 +80,16 @@
         <p class="gb-more"><button class="btn gb-open" type="button" data-open-compose>Leave a note</button></p>
       </section>
     </main>
+
+    <section class="subscribe" id="subscribe" aria-labelledby="subscribeTitle">
+      <div class="subscribe__inner">
+        <div class="subscribe__words">
+          <h2 id="subscribeTitle">Keep in <i>touch</i></h2>
+          <p>Hear how the farm is changing, with Julia’s new stories and wildlife news from around Hooke.</p>
+        </div>
+        <div data-subscribe></div>
+      </div>
+    </section>
 
     <footer class="farm-footer" id="meadow-verge">
       <div class="farm-footer__inner">
