@@ -35,7 +35,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - Feature readers support enlargement, the original board and transcript, seasonal notes and photos. Link directly to a feature with `?feature=the-bat-egg`. Browser Back returns to Explore.
   - The Bat Egg, Standing Stones, Our Sweet Track and Public Bridleway have “Look closer” photo studies with dated comparisons. Each feature’s captions, date sources and pairings live in its own study file under `data/`. The first three Standing Stones photos come from the original farm board.
 - **Field guide**: `field-guide.html` + `field-guide.js`
-  - Opens on “Around now” (species at their best this month), then group and place tiles. A “Further afield in Dorset” collection keeps the county's heath, down and coast specialists apart from Hooke's own species.
+  - Opens on “Around now” (species at their best this month), then group and place tiles. A “Further afield in Dorset” collection keeps the county's heath, down and coast specialists apart from Hooke's own species. “Can you spot it?” (`?range=spot`) lists butterflies and moths that could turn up here but haven't been recorded yet, with a button that emails a sighting to the farm.
   - Group, place, month and search views open as a grid of species. Choosing one, or the Spotlight toggle (`&view=spotlight`), shows a strip of species with arrows above one species at a time. Dropdowns narrow by group, place and month. Links such as `?group=birds`, `?place=pools`, `?month=now`, `?q=owl` and `?species=robin` can be shared, and Back works between them.
   - Each species page leads with real photographs (farm photos first, then Wikimedia Commons), followed by a Heard a Bird painting for birds. It shows ID notes, where to look at Hooke with links to the Explore map, a month-by-month strip, “Easily confused with” comparisons, a song clip for birds, and sources and credits. “Recorded at Hooke” marks species with farm evidence.
   - “Look closer” opens annotated views of a photograph. Each detail specifies a label, note and crop as percentages of the original image.
@@ -46,7 +46,9 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - The “Beyond the farm gate” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
+- **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
+- **On the TV**: `tv/` (`hooke.farm/tv`), for a television and its remote. See [The TV page](#the-tv-page) below.
 
 The five public pages share a continuous flowering meadow footer photographed at Hooke. The planting rises once as it comes into view, with a comma butterfly and bumblebee in front. Visitors come from Hooke Farm photographs in `assets/hookewildingmisc/`, `assets/features/wildflower-meadow/` and `assets/features/toad-pond/`. The cutout details are served locally from `assets/wildlife/` and `assets/arrival/`. Tapping a visitor or activating it with the keyboard reveals its name. Reduced motion keeps the animals still.
 
@@ -94,13 +96,40 @@ Feature fields used by the UI include:
 
 - **Dataset**: `data/field-guide/`
   - `core.js` defines `window.__FIELD_GUIDE__` with `groups`, `places` (each linked to wilding features) and an empty `species[]`, and documents every species field.
-  - `birds.js`, `mammals.js`, `amphibians-reptiles.js`, `butterflies-moths.js`, `insects.js`, `plants.js`, `fungi.js`, `further-afield.js` and `lost-returning.js` add species. Months use `"all"`, `"3-10"`, `"10-3"` or `"3-4,7-8"`.
+  - `birds.js`, `mammals.js`, `amphibians-reptiles.js`, `butterflies-moths.js`, `insects.js`, `plants.js`, `fungi.js`, `further-afield.js`, `lost-returning.js` and `can-you-spot-it.js` add species. Months use `"all"`, `"3-10"`, `"10-3"` or `"3-4,7-8"`.
   - `lost-returning.js` holds the **Lost and returning** collection (`range: "lost"`): species Dorset has lost, nearly lost or is getting back. Each one has `returning: { status, lost, now, needs }`, where `status` is `gone`, `hanging-on`, `returning` or `debated`. If a species is found living at Hooke, move it to its group file, set `range` to `"hooke"` and add `recorded`.
+  - `can-you-spot-it.js` holds the **Can you spot it?** list (`range: "spot"`), with `spot: { why }` saying why each one could be here. A species in another file joins the list if it has `spot` too. When one is found at Hooke, move it to `butterflies-moths.js`, set `range` to `"hooke"`, remove `spot` and add `recorded`.
   - A species' `trend` fills the "How it's doing" line with the change in its numbers across England (or Great Britain for moths). The butterfly figures come from the UK Butterfly Monitoring Scheme's yearly tables; update them when a new year is published.
   - `photos.js` (generated) holds the Wikimedia Commons photographs and their credits.
   - `birdsong.js` (generated) holds the Heard a Bird paintings, song clips and facts.
   - `by-feature.js` (generated) lists species per wilding feature for the Explore map.
 - **Images and sounds**: `assets/field-guide/` — `hooke/` (farm photos), `photos/` (Commons), `paintings/` and `sounds/` (Heard a Bird). The UI falls back to `assets/field-guide/placeholder.svg` if an image fails to load.
+
+### Nature news
+
+Stories live in `data/nature-news.js`, newest first; the comment at the top explains each field. An AI assistant can gather them, but a person approves every batch by merging its pull request, and the page tells readers so.
+
+- **What belongs:** rivers, wildlife, farming and council decisions that affect land around Hooke or across Dorset. National news counts when it changes something here. Add up to five stories a week, and none in a quiet week.
+- **Sources:** open the page you link to and check every fact against it. Prefer whoever made the decision, then a local news report. An AI-written summary is a lead, never a source.
+- **Tone:** facts in our own words, with no opinion and no call to action. Where people disagree, say what each side says.
+- **Photos:** every story has one, showing the place or subject and captioned with what it is. Use the farm's own photos or openly licensed ones (Wikimedia Commons is a good place to look), never the news source's. Save a copy up to 1100 pixels wide in `assets/news/` and credit it in the entry.
+- **Leave out:** private individuals, named farms and households, single planning applications, prosecutions and allegations, party politics, and anything behind a paywall. Don't copy passages.
+- **Corrections:** fix the entry and say what changed in the pull request.
+
+After editing, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `content.html`, so returning visitors get the new list.
+
+## The TV page
+
+`tv/` is a full-screen page to leave on a television. It isn't linked from the site, and `robots.txt` and a `noindex` tag keep it out of search. Left alone, it shows a painted branch that follows the real sunrise and sunset at Hooke, and about every five minutes another bird is painted and lands on it. Any button opens a menu with the farm map, the field guide, some imagined camera views and an example day of birdsong. After three quiet minutes it goes back to the painting.
+
+- **Nothing is listening or watching yet.** The birds that arrive are examples and the camera views are photographs, and the page says so. When there is a real feed, call `arrive(id)` in `tv/tv.js` with what was heard, instead of `nextBird()`.
+- **Controls:** arrow keys, Enter and Back (or Escape), which is what a remote sends to an app, and a pointer, which is how the Fire Stick's own browser treats its remote. Every step in is a browser history entry, so Back always goes one step out.
+- **Content:** the field guide comes from `data/field-guide/`, so new species appear by themselves. The places and their words are in `PLACES` in `tv/tv.js`; if a default pin moves in `app.js`, move it there too.
+- **Pictures and films:** `python3 tools/build_tv_images.py` makes `tv/img/`: the watercolour skies, the paper, and a small picture of each species, so run it after adding one. `python3 tools/build_tv_films.py` makes `tv/films/`, which show each painting being made on a sheet of paper that fills the screen. They are films because a small TV stick can't draw the effect smoothly.
+- **Time of day:** the sky, the greeting and the birds follow the real sunrise and sunset, and every screen tells the time from the TV's own clock. By day a bird is painted on plain paper. At dawn, at dusk and after dark it is painted on the sky that's showing, which needs a film for each: the list is `LOW_LIGHT`, in both `tv/tv.js` and `tools/build_tv_films.py`. Any other bird falls back to its plain film.
+- **Lettering:** handwriting (Caveat) for what a sketchbook would say, such as names, facts and passing notes; Instrument Serif for titles and reading; DM Sans only for credits and the OK button. Facts are written in the bare paper to the left of each bird, so keep new ones under about 90 characters.
+- **Heard today** is `heard-today.js` and `heard-today.css` at the top of the repository. Any page can use it by loading both and adding `<div data-heard-today></div>`.
+- **Checks:** serve the repository, then run `node tools/test_tv.cjs` (needs Playwright).
 
 ## Guestbook
 
@@ -177,7 +206,8 @@ python3 tools/build_content_youtube_dates.py --write
 ## Repo layout (high-level)
 
 - **Pages**: `index.html`, `field-guide.html`, `content.html`, `gallery.html`, `about.html`
-- **Logic**: `app.js`, `field-guide.js`
+- **Logic**: `app.js`, `field-guide.js`, `heard-today.js`
+- **TV page**: `tv/`
 - **Styles**: `styles.css` (shared), `arrival.css`, `feature-view.css`, `field-guide.css`
 - **Data**: `data/`
 - **Images & PDFs**: `assets/`

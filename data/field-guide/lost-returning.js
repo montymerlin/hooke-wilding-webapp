@@ -534,6 +534,12 @@ window.__FIELD_GUIDE__.species.push(...[
    "now": "Dorset is one of its better counties, with colonies near Hooke at Powerstock Common, Bracketts Coppice and Lankham Bottom.",
    "needs": "Plenty of devil's-bit scabious, the plant its caterpillars eat, in tussocky grass that is lightly grazed. Planting scabious in the wet meadow would be a good first step."
   },
+  "spot": {
+   "why": "There are colonies close by, so one could wander in. It would need plenty of devil's-bit scabious to stay."
+  },
+  "places": [
+   "wet-meadow"
+  ],
   "notes": "A small, chequered butterfly like a stained-glass window. Its caterpillars live together in a silk web in late summer.",
   "identification": {
    "label": "Adult",

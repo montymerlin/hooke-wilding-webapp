@@ -64,8 +64,17 @@
     return { ...item, photos, sound: song.sound, fact: song.fact, monthSet: months, bestSet: best };
   }).sort((a, b) => a.commonName.localeCompare(b.commonName, "en"));
   const byId = new Map(species.map((item) => [item.id, item]));
-  // Collections of species that don't live at Hooke. Everything else is local.
+  // Collections of species that haven't been found living at Hooke. Everything else is local.
   const collections = {
+    spot: {
+      title: "Can you spot it?",
+      kicker: "Not yet recorded at Hooke",
+      blurb: "Butterflies and moths that could turn up here but haven't been recorded yet. You might be the first.",
+      note: "As far as we know, nobody has recorded any of these at Hooke yet. Some live close by, and others could pass through. If you think you've seen one, take a photo and tell the farm.",
+      whereLabel: "Where to look at Hooke",
+      seeAll: "See all the species to spot in a grid",
+      atHooke: true,
+    },
     further: {
       title: "Further afield in Dorset",
       kicker: "Beyond the farm",
@@ -83,7 +92,10 @@
   };
   const STATUSES = { gone: "Gone", "hanging-on": "Hanging on", returning: "Returning", debated: "Up for debate" };
   const local = species.filter((item) => !collections[item.range]);
-  for (const [range, collection] of Object.entries(collections)) collection.species = species.filter((item) => item.range === range);
+  for (const [range, collection] of Object.entries(collections)) {
+    // A species kept in another collection can be one to spot as well.
+    collection.species = species.filter((item) => item.range === range || (range === "spot" && item.spot));
+  }
   const thisMonth = new Date().getMonth() + 1;
 
   const coverOf = (item) => item.photos[0]?.src || placeholder;
@@ -91,7 +103,7 @@
   const KIND_WORDS = { butterfly: "butterfly butterflies", moth: "moth moths" };
   const searchText = new Map(species.map((item) => [item.id, [
     item.commonName, item.scientificName, KIND_WORDS[item.kind] || groups.get(item.group)?.name, item.notes, item.identification?.text,
-    ...(item.watchFor || []), ...Object.values(item.returning || {}), STATUSES[item.returning?.status], ...(item.places || []).map((id) => places.get(id)?.name),
+    ...(item.watchFor || []), ...Object.values(item.returning || {}), item.spot?.why, STATUSES[item.returning?.status], ...(item.places || []).map((id) => places.get(id)?.name),
   ].join(" ").toLowerCase()]));
 
   // ---------- Routing ----------
@@ -184,6 +196,8 @@
     return parts.filter(Boolean);
   }
 
+  // "4-6,8" becomes "Apr–Jun, Aug".
+  const shortMonths = (value) => String(value).split(",").map((part) => part.split("-").map((month) => MONTHS[month - 1].slice(0, 3)).join("–")).join(", ");
   const statusTag = (item) => make("span", { className: "guide-tag guide-tag--" + item.returning.status, text: STATUSES[item.returning.status] });
 
   function card(item, context) {
@@ -191,7 +205,9 @@
     image.onerror = () => { image.onerror = null; image.src = placeholder; };
     const tags = [];
     if (item.recorded) tags.push(make("span", { className: "guide-tag guide-tag--recorded", text: "Recorded at Hooke" }));
-    if (item.returning) tags.push(statusTag(item));
+    if (context.range === "spot") tags.push(make("span", { className: "guide-tag", text: shortMonths(item.months) }));
+    else if (item.range === "spot") tags.push(make("span", { className: "guide-tag guide-tag--spot", text: "Not yet recorded" }));
+    if (item.returning && context.range !== "spot") tags.push(statusTag(item));
     if (item.range === "further") tags.push(make("span", { className: "guide-tag", text: "Further afield" }));
     if (item.kind === "moth") tags.push(make("span", { className: "guide-tag", text: "Moth" }));
     if (item.sound) tags.push(make("span", { className: "guide-tag", text: "Song" }));
@@ -361,7 +377,7 @@
     fillSelect(get("fgFilterGroup"), "All groups", data.groups.map((group) => [group.id, group.name]), ctx.group, "group", ctx);
     fillSelect(get("fgFilterPlace"), "Anywhere", data.places.map((place) => [place.id, place.name]), ctx.place, "place", ctx);
     fillSelect(get("fgFilterMonth"), "Any month", MONTHS.map((name, index) => [index + 1, index + 1 === thisMonth ? name + " (now)" : name]), ctx.month, "month", ctx);
-    get("fgFilterPlace").parentElement.hidden = Boolean(collections[ctx.range]);
+    get("fgFilterPlace").parentElement.hidden = Boolean(collections[ctx.range] && !collections[ctx.range].atHooke);
   }
 
   for (const [id, key] of [["fgFilterGroup", "group"], ["fgFilterPlace", "place"], ["fgFilterMonth", "month"]]) {
@@ -387,6 +403,8 @@
     get("fgListNote").textContent = collections[ctx.range]
       ? collections[ctx.range].note
       : place?.blurb || group?.blurb || (ctx.month ? "Species at their most noticeable in " + MONTHS[ctx.month - 1] + "." : "");
+    const toSpot = ctx.group && !ctx.range && !ctx.q ? collections.spot.species.filter((item) => item.group === ctx.group).length : 0;
+    if (toSpot) get("fgListNote").append(" ", link({ range: "spot" }, "Can you spot " + toSpot + " more?"));
     renderFilters(ctx);
     get("fgCount").textContent = items.length === 1 ? "1 species" : items.length + " species";
     get("fgCount").hidden = !items.length;
@@ -575,12 +593,11 @@
     const where = get("fgWhere");
     where.replaceChildren();
     const collection = collections[selected.range];
-    if (collection) {
-      get("fgWhereLabel").textContent = collection.whereLabel;
+    get("fgWhereLabel").textContent = collection?.whereLabel || "Where at Hooke";
+    if (collection && !collection.atHooke) {
       where.textContent = selected.whereInDorset || "Elsewhere in Dorset";
       return;
     }
-    get("fgWhereLabel").textContent = "Where at Hooke";
     const placeLinks = (selected.places || []).map((id) => link({ place: id }, places.get(id)?.name || id));
     placeLinks.forEach((item, i) => { if (i) where.append(" · "); where.append(item); });
     const features = (selected.features || []).filter((id) => featureNames[id]);
@@ -626,6 +643,16 @@
     wrap.replaceChildren(...rows.map(([label, text]) => make("div", {}, make("dt", { text: label }), make("dd", { text }))));
     if (selected.onFarmMap) wrap.lastElementChild.append(make("dd", {},
       make("a", { className: "guide-map-link", href: "./index.html?missing=" + selected.id + "#farm-map", text: "Find it on the farm map" })));
+  }
+
+  function renderSpot() {
+    const wrap = get("fgSpot");
+    wrap.hidden = !selected.spot;
+    if (!selected.spot) return;
+    get("fgSpotWhy").textContent = selected.spot.why;
+    get("fgSpotEmail").href = "mailto:" + data.sightings.email
+      + "?subject=" + encodeURIComponent("Possible sighting: " + selected.commonName)
+      + "&body=" + encodeURIComponent(["Species: " + selected.commonName, "Where on the farm: ", "Date and time: ", "What it looked like: ", "", "Please attach a photo if you have one."].join("\r\n"));
   }
 
   function renderMonths() {
@@ -690,8 +717,11 @@
     get("fgGroup").textContent = [collections[selected.range]?.title, groups.get(selected.group)?.name].filter(Boolean).join(" · ");
     get("fgNotes").textContent = selected.notes || "";
     const status = get("fgStatus");
-    status.hidden = !selected.returning;
-    if (selected.returning) status.replaceChildren(statusTag(selected));
+    status.hidden = !selected.returning && !selected.spot;
+    status.replaceChildren(...[
+      selected.returning && statusTag(selected),
+      selected.spot && make("span", { className: "guide-tag guide-tag--spot", text: "Not yet recorded at Hooke" }),
+    ].filter(Boolean));
     const recorded = get("fgRecorded");
     recorded.hidden = !selected.recorded;
     if (selected.recorded) recorded.replaceChildren(make("strong", { text: "Recorded at Hooke" }), " ", selected.recorded.text);
@@ -705,6 +735,7 @@
     const fact = get("fgFact");
     fact.hidden = !selected.fact;
     if (selected.fact) fact.replaceChildren(make("strong", { text: "Did you know? " }), selected.fact.text);
+    renderSpot();
     renderReturning();
     renderTrend();
     renderWhere();
@@ -725,7 +756,7 @@
     }
     const back = get("fgBack");
     back.href = urlFor(listState);
-    back.textContent = "See all " + listContext(ctx).join(" · ").toLowerCase() + " in a grid";
+    back.textContent = collections[ctx.range]?.seeAll || "See all " + listContext(ctx).join(" · ").toLowerCase() + " in a grid";
     document.title = selected.commonName + " — Field guide — Hooke Farm Wilding";
     get("fgAnnounce").textContent = selected.commonName;
   }

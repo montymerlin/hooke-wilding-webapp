@@ -226,9 +226,17 @@ html:has(.guide-lens[open]) { overflow: hidden; }
 .guide-tag--hanging-on { background: #8a4f14; border-color: #8a4f14; color: #fffdf3; }
 .guide-tag--returning { background: #2f6b46; border-color: #2f6b46; color: #fffdf3; }
 .guide-tag--debated { background: #fffdf3; border-color: #5b5a56; color: #45443f; }
-.guide-status { margin-top: .8rem !important; }
+.guide-tag--spot { background: #f3dfa2; border-color: #d9bd6b; color: #4a3a0c; }
+.guide-status { margin-top: .8rem !important; display: flex; flex-wrap: wrap; gap: .4rem; }
 .guide-status .guide-tag { font-size: .85rem; font-weight: 600; padding: .25rem .8rem; }
 .guide-status[hidden], .guide-returning[hidden], .guide-season[hidden] { display: none; }
+.guide-spot[hidden] { display: none; }
+.guide-spot { margin: 0 0 1.35rem; padding: 1rem 1.1rem 1.1rem; border-radius: 6px; background: #faf1d6; }
+.guide-spot h3 { font: 400 1.25rem/1.2 var(--display, Georgia, serif); margin: 0 0 .3rem; }
+.guide-spot p { font-size: .96rem; line-height: 1.5; margin: 0 0 .9rem; }
+.dorset-guide .guide-spot a.guide-control { display: inline-flex; align-items: center; background: #fffdf3; text-decoration: none; }
+.dorset-guide .guide-spot a.guide-control:hover { background: #fff; }
+.guide-spot small { display: block; margin-top: .6rem; color: #5d4f22; }
 .guide-returning { display: grid; gap: .9rem; margin: 0 0 1.35rem !important; padding: 1rem 1.1rem; border-radius: 6px; background: #eef2e6; }
 .guide-returning dt { font: 400 1.25rem/1.2 var(--display, Georgia, serif); margin-bottom: .2rem; }
 .guide-returning dd { font-size: .96rem; line-height: 1.5; }
