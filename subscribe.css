@@ -14,8 +14,8 @@
 .subscribe__button[aria-disabled], .subscribe__button[aria-disabled]:hover { border-color: #cfd1c8; background: #e2e3dc; color: #5d655e; cursor: not-allowed; }
 .subscribe__note { min-height: 1.5em; margin: 9px 0 0; color: var(--muted); font-size: 14px; }
 .subscribe + .farm-footer { margin-top: clamp(24px, 3.4vw, 48px); }
-/* The news section on Discover already leaves room below it. */
-.discover:has(> .news-latest:last-child) + .subscribe { margin-top: 0; }
+/* The reels and news on Discover already leave room below them. */
+.discover:has(> :is(.reel, .news-latest):last-child) + .subscribe { margin-top: 0; }
 @media (max-width: 740px) {
   .subscribe__inner { grid-template-columns: minmax(0, 1fr); }
 }
