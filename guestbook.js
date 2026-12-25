@@ -59,7 +59,7 @@
     if (entry.spot && SPOTS[entry.spot] || when) {
       const meta = el("p", { class: "gb-note__meta" });
       if (entry.spot && SPOTS[entry.spot]) {
-        meta.append(el("a", { href: `./index.html?feature=${entry.spot}`, title: "See it on the farm map" }, [el("span", { class: "gb-note__metaLabel", text: "Favourite spot: " }), SPOTS[entry.spot]]));
+        meta.append(el("a", { href: `./?feature=${entry.spot}`, title: "See it on the farm map" }, [el("span", { class: "gb-note__metaLabel", text: "Favourite spot: " }), SPOTS[entry.spot]]));
       }
       if (when) meta.append(el("span", { text: when }));
       card.append(meta);
@@ -249,7 +249,7 @@
   compose.addEventListener("click", (e) => { if (e.target === compose) compose.close(); });
   $("gbClose").addEventListener("click", () => compose.close());
   document.querySelectorAll("#gbOpen, [data-open-compose]").forEach((b) => b.addEventListener("click", openCompose));
-  // Links and QR codes can open the form directly: guestbook.html#leave-a-note
+  // Links and QR codes can open the form directly: hooke.farm/guestbook#leave-a-note
   if (window.location.hash === "#leave-a-note") openCompose();
   window.addEventListener("hashchange", () => { if (window.location.hash === "#leave-a-note") openCompose(); });
 

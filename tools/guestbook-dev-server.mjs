@@ -1,5 +1,5 @@
 // Runs the site and the guestbook API locally without Vercel or any accounts.
-//   npm run guestbook:dev   →  http://localhost:8000/guestbook.html
+//   npm run guestbook:dev   →  http://localhost:8000/guestbook
 // Notes and photos are kept in .guestbook-dev/. Instead of sending email, the
 // approval email is saved to .guestbook-dev/emails/ and its review link is
 // printed here.
@@ -73,11 +73,15 @@ http.createServer(async (req, res) => {
       res.end(Buffer.from(await response.arrayBuffer()));
       return;
     }
+    // Page addresses have no .html or closing slash, as on the live site (see vercel.json).
+    const clean = url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "").replace(/^\/content$/, "/discover").replace(/^\/projects\/lantern$/, "/projects/helper-robot") || "/";
+    if (clean !== url.pathname) { res.writeHead(308, { Location: clean + url.search }).end(); return; }
     let file = url.pathname.startsWith("/_dev-blob/")
       ? filePath(decodeURIComponent(url.pathname.slice("/_dev-blob/".length)))
       : path.join(root, decodeURIComponent(url.pathname));
     if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
     if ((await fs.stat(file).catch(() => null))?.isDirectory()) file = path.join(file, "index.html");
+    else if (!path.extname(file)) file += ".html";
     const body = await fs.readFile(file);
     res.writeHead(200, { "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream" });
     res.end(body);
@@ -85,4 +89,4 @@ http.createServer(async (req, res) => {
     if (err.code !== "ENOENT") console.error(err);
     res.writeHead(err.code === "ENOENT" ? 404 : 500).end(err.code === "ENOENT" ? "Not found" : "Server error");
   }
-}).listen(port, "127.0.0.1", () => console.log(`Guestbook dev server: http://localhost:${port}/guestbook.html`));
+}).listen(port, "127.0.0.1", () => console.log(`Guestbook dev server: http://localhost:${port}/guestbook`));
