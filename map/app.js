@@ -4,7 +4,10 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const small = () => innerWidth <= 700;
 const url = (p) => new URL(`${p}?v=1`, document.baseURI).href; // pictures and data are kept for a year, so raise this number when any of them change
-const json = (n) => fetch(url(`data/${n}`)).then((r) => { if (!r.ok) throw Error(n); return r.json(); });
+const get = async (u, left = 3) => { // one dropped file shouldn't spoil the map, so ask again before giving up
+  try { const r = await fetch(u); if (!r.ok) throw Error(`${r.status} ${u}`); return r; } catch (e) { if (!left) throw e; await new Promise((go) => setTimeout(go, 1200)); return get(u, left - 1); }
+};
+const json = (n) => get(url(`data/${n}`)).then((r) => r.json());
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* Some private browsers blur what a page reads back from a canvas. These pictures hold heights, where a small blur is a false cliff, so check first and go round it. */
@@ -13,7 +16,7 @@ const blurred = (() => {
   const d = x.getImageData(0, 0, 5, 5).data; for (let i = 0; i < 25; i++) if (d[i * 4] !== i * 10 || d[i * 4 + 1] !== i * 5 || d[i * 4 + 2] !== 255 - i * 9) return true; return false;
 })();
 const pixels = async (name) => { // read a data picture back as numbers
-  const b = await createImageBitmap(await (await fetch(url(`img/${name}`))).blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }), w = b.width, h = b.height;
+  const b = await createImageBitmap(await (await get(url(`img/${name}`))).blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" }), w = b.width, h = b.height;
   if (blurred && window.VideoFrame) {
     const f = new VideoFrame(b, { timestamp: 0 }), order = f.format || "", d = new Uint8ClampedArray(w * h * 4);
     if (/^(RGB|BGR)/.test(order)) {
@@ -112,7 +115,12 @@ const markers = [];
   map.touchZoomRotate.enable(); map.keyboard.enable();
   window.hooke = map;
   map.on("sourcedata", (e) => { if (e.isSourceLoaded && e.sourceDataType !== "metadata") step(); });
-  map.on("error", (e) => console.warn(e.error?.message || e));
+  const tries = {};
+  map.on("error", (e) => {
+    console.warn(e.error?.message || e);
+    const s = e.sourceId && map.getSource(e.sourceId); if (s?.type !== "image" || (tries[e.sourceId] = (tries[e.sourceId] || 0) + 1) > 3) return;
+    setTimeout(() => s.updateImage({ url: s.url }), 1200 * tries[e.sourceId]);
+  });
 
   const lazy = (id, name, box, before) => { if (!map.getSource(id)) { map.addSource(id, image(name, box)); map.addLayer(raster(id, 0), before); } };
   const layers = {
