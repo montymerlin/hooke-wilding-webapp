@@ -48,8 +48,8 @@ window.HOOKE_PROJECTS = [
     updated: "2026-12-25"
   },
   {
-    slug: "lantern",
-    title: "The Hooke lantern",
+    slug: "helper-robot",
+    title: "Pip, the helper robot",
     stage: "exploring",
     updated: "2026-12-25"
   }

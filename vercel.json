@@ -4,6 +4,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/content", "destination": "/discover", "permanent": true },
-    { "source": "/content.html", "destination": "/discover", "permanent": true }
+    { "source": "/content.html", "destination": "/discover", "permanent": true },
+    { "source": "/projects/lantern", "destination": "/projects/helper-robot", "permanent": true },
+    { "source": "/projects/lantern.html", "destination": "/projects/helper-robot", "permanent": true }
   ]
 }
