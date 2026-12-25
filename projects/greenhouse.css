@@ -57,7 +57,7 @@
 
 .helper { padding-block: clamp(80px, 14vh, 150px); background: #2f4a35; color: #f7ecd9; }
 .helper p { max-width: 46ch; margin-top: 26px; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; }
-.next-project--lantern { background: #10201f; color: #f6e6c2; }
+.next-project--pip { background: #cdeaf0; color: #26382f; }
 
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
   .jigsaw__copy { top: calc(var(--bar) + 18px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
