@@ -1,0 +1,75 @@
+/* Project Greenhouse: old windows, a warm morning and a lot of tomatoes. */
+.story--greenhouse {
+  --ground: #f7e8d4;
+  --text: #2b3a2c;
+  --quiet: #66634c;
+  --line: #d8c5a4;
+  --mark: #a94f3a;
+  --leaf: #74a157;
+}
+.story--greenhouse .topbar { border-color: #e4d0b1; background: rgb(247 232 212 / .985); }
+.story--greenhouse .topbar__actions a:hover, .story--greenhouse .topbar__actions a[aria-current] { background: #ecd6b4; }
+.story--greenhouse main a:not(.next-project) { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+.story--greenhouse .opening { background: linear-gradient(#f7e8d4, #f3e6cb); }
+.story--greenhouse .opening h1 { max-width: none; }
+.story--greenhouse .opening h1 i { display: block; }
+.story--greenhouse .opening__lede { max-width: 28ch; }
+.opening__still { position: absolute; right: 5%; bottom: 12vh; width: min(46vw, 620px); height: auto; }
+.opening__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.jigsaw .scene__stage { background: linear-gradient(rgb(var(--sky, 247 232 212)), rgb(var(--low, 243 230 203))); }
+.jigsaw canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jigsaw__copy { position: absolute; z-index: 2; top: 0; bottom: 0; left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); display: grid; align-content: center; width: min(29vw, 410px); padding-top: var(--bar); }
+.jigsaw__copy .steps { min-height: 46vh; }
+.jigsaw__copy h2 { font-size: clamp(40px, 4.4vw, 68px); line-height: .96; letter-spacing: -.026em; }
+.jigsaw__copy p { max-width: 34ch; margin-top: 18px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; }
+
+/* A day in the greenhouse */
+.tryday { padding-top: clamp(100px, 18vh, 200px); }
+.tryday__head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 22px 60px; }
+.tryday__head p { max-width: 42ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; }
+.tryday__stage { position: relative; height: min(64vh, 48vw, 660px); min-height: 430px; margin-top: clamp(30px, 6vh, 60px); overflow: hidden; background: linear-gradient(rgb(var(--sky, 190 220 232)), rgb(var(--low, 226 234 214))); color: rgb(var(--says, 43 58 44)); }
+.tryday__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tryday__note { position: absolute; top: clamp(26px, 5vh, 56px); left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); width: min(31vw, 400px); }
+.tryday__time { font: 400 clamp(58px, 7vw, 108px)/.9 var(--display); letter-spacing: -.035em; }
+.tryday__does { min-height: 4.4em; margin-top: 16px !important; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; text-wrap: pretty; }
+.tryday__note dl { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0 0; }
+.tryday__note dt { font-size: 14px; }
+.tryday__note dd { margin: 0; font: 400 30px/1.1 var(--display); }
+.tryday__controls { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px 30px; padding-top: 24px; }
+.tryday fieldset { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; border: 0; }
+.tryday fieldset label { position: relative; cursor: pointer; }
+.tryday fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tryday fieldset span { display: block; padding: 12px 18px; border: 1px solid #b9a47f; border-radius: 99px; font-size: 15px; font-weight: 600; }
+.tryday fieldset label:hover span { border-color: var(--text); }
+.tryday input:checked + span { border-color: #2f4a35; background: #2f4a35; color: #fbf3e4; }
+.tryday fieldset input:focus-visible + span, .tryday button:focus-visible, .tryday__slider input:focus-visible { outline: 3px solid #a94f3a; outline-offset: 3px; }
+.tryday button { min-width: 136px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: #a94f3a; color: #fff8ec; font: 600 15px/1 var(--sans); cursor: pointer; }
+.tryday button:hover { background: #8f3f2d; }
+.tryday__slider { grid-column: 1 / -1; display: block; }
+.tryday__slider input { display: block; width: 100%; height: 32px; margin: 0; accent-color: #a94f3a; cursor: pointer; }
+.tryday__hours { display: flex; justify-content: space-between; color: var(--quiet); font-size: 14px; }
+.tryday__hours i { flex: 0 0 0; display: flex; justify-content: center; font-style: normal; white-space: nowrap; }
+.tryday__hours i:first-child { justify-content: flex-start; }
+.tryday__hours i:last-child { justify-content: flex-end; }
+.tryday__small { grid-column: 1 / -1; color: var(--quiet); font-size: 14px; }
+
+.helper { padding-block: clamp(80px, 14vh, 150px); background: #2f4a35; color: #f7ecd9; }
+.helper p { max-width: 46ch; margin-top: 26px; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; }
+.next-project--pip { background: #cdeaf0; color: #26382f; }
+
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .jigsaw__copy { top: calc(var(--bar) + 18px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding-top: 0; }
+  .jigsaw__copy .steps { min-height: 0; }
+  .jigsaw__copy h2 { font-size: 38px; }
+  .jigsaw__copy p { max-width: 44ch; margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .tryday__head { grid-template-columns: 1fr; }
+  .tryday__stage { height: 540px; }
+  .tryday__note { top: 24px; right: var(--gutter); width: auto; }
+  .tryday__does { min-height: 4.4em; margin-top: 10px !important; }
+  .tryday__note dl { margin-top: 8px; }
+  .tryday__controls { grid-template-columns: 1fr; }
+  .tryday__slider { order: -1; }
+  .tryday__controls button { justify-self: start; }
+}

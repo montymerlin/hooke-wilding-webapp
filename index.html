@@ -36,6 +36,8 @@
     {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://hooke.farm/#website", "url": "https://hooke.farm/", "name": "Hooke Farm Wilding", "description": "Explore the wilding at Hooke Farm. Discover what’s changing on the land, browse the gallery and field guide to its plants and animals, and leave a note in the guestbook.", "inLanguage": "en-GB", "publisher": {"@id": "https://hooke.farm/#farm"}}, {"@type": "Place", "@id": "https://hooke.farm/#farm", "name": "Hooke Farm", "description": "A farm in West Dorset where nine acres have been given over to wilding.", "address": {"@type": "PostalAddress", "addressLocality": "Hooke", "addressRegion": "Dorset", "addressCountry": "GB"}}]}
     </script>
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./subscribe.css?v=1" />
+    <script defer src="./subscribe.js?v=1"></script>
     <link rel="stylesheet" href="./feature-view.css?v=field-guide-links" />
     <link rel="stylesheet" href="./arrival.css?v=mobile-audit" />
     <script src="./arrival.js?v=atlas-controls"></script>
@@ -57,20 +59,20 @@
     <a class="skip-link" href="#page-content">Skip to content</a>
     <header class="topbar">
       <div class="topbar__inner">
-        <a class="farm-brand" href="./index.html" aria-label="Hooke Farm Wilding home">
+        <a class="farm-brand" href="./" aria-label="Hooke Farm Wilding home">
           <img src="./assets/sunflower.webp" width="40" height="40" alt="" />
           <span>Hooke Farm <i>Wilding</i></span>
         </a>
         <button class="btn topbar__menuBtn" id="navToggle" type="button" aria-label="Open menu" aria-controls="topbarNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span> Menu</button>
         <nav class="topbar__actions" id="topbarNav" aria-label="Main navigation">
-          <a href="./index.html" aria-current="page">Explore</a>
-          <a href="./content.html">Discover</a>
-          <a href="./field-guide.html">Field guide</a>
-          <a href="./gallery.html">Gallery</a>
-          <a href="./projects/">Projects</a>
-          <a href="./guestbook.html">Guestbook</a>
-          <a href="./about.html">About</a>
-          <a class="nav-gift" href="./heard-a-birdy/" aria-label="Heard a Birdy — A gift for your garden" title="Heard a Birdy — A gift for your garden"><span aria-hidden="true">🎁</span></a>
+          <a href="./" aria-current="page">Explore</a>
+          <a href="./discover">Discover</a>
+          <a href="./field-guide">Field guide</a>
+          <a href="./gallery">Gallery</a>
+          <a href="./projects">Projects</a>
+          <a href="./guestbook">Guestbook</a>
+          <a href="./about">About</a>
+          <a class="nav-gift" href="./heard-a-birdy" aria-label="Heard a Birdy — A gift for your garden" title="Heard a Birdy — A gift for your garden"><span aria-hidden="true">🎁</span></a>
         </nav>
       </div>
     </header>
@@ -83,7 +85,7 @@
           <p>Walk the wildflower meadows, ponds and hedgerows of Hooke Farm. <span class="hint-hover">Hover over a pin for a glimpse of the place, or choose one to explore.</span><span class="hint-touch">Tap a pin on the map to explore that place.</span></p>
           <div class="atlas-links">
             <a class="atlas-cta" href="#features">Browse features <span aria-hidden="true">↓</span></a>
-            <a class="atlas-link" href="./field-guide.html">Field guide <span aria-hidden="true">↗</span></a>
+            <a class="atlas-link" href="./field-guide">Field guide <span aria-hidden="true">↗</span></a>
           </div>
           <div class="atlas-study" aria-hidden="true"></div>
           <button class="atlas-replay" id="arrivalReplay" type="button" hidden><span aria-hidden="true">↻</span> Replay meadow entrance</button>
@@ -181,16 +183,26 @@
       </section>
     </main>
 
+    <section class="subscribe" id="subscribe" aria-labelledby="subscribeTitle">
+      <div class="subscribe__inner">
+        <div class="subscribe__words">
+          <h2 id="subscribeTitle">News from the <i>farm</i></h2>
+          <p>Julia’s new stories and wildlife news from around Hooke, sent to your inbox now and then.</p>
+        </div>
+        <div data-subscribe></div>
+      </div>
+    </section>
+
     <footer class="farm-footer" id="meadow-verge">
       <div class="farm-footer__inner">
-        <a class="farm-brand" href="./index.html"><img src="./assets/sunflower.webp" width="34" height="34" alt="" /><span>Hooke Farm <i>Wilding</i></span></a>
-        <nav aria-label="Footer navigation"><a href="./index.html" aria-current="page">Explore</a>
-          <a href="./content.html">Discover</a>
-          <a href="./field-guide.html">Field guide</a>
-          <a href="./gallery.html">Gallery</a>
-          <a href="./projects/">Projects</a>
-          <a href="./guestbook.html">Guestbook</a>
-          <a href="./about.html">About</a></nav>
+        <a class="farm-brand" href="./"><img src="./assets/sunflower.webp" width="34" height="34" alt="" /><span>Hooke Farm <i>Wilding</i></span></a>
+        <nav aria-label="Footer navigation"><a href="./" aria-current="page">Explore</a>
+          <a href="./discover">Discover</a>
+          <a href="./field-guide">Field guide</a>
+          <a href="./gallery">Gallery</a>
+          <a href="./projects">Projects</a>
+          <a href="./guestbook">Guestbook</a>
+          <a href="./about">About</a></nav>
         <div class="farm-footer__utilities">
           <a class="farm-footer__contact" href="mailto:julia@juliahailes.com">Contact the farm <span aria-hidden="true">↗</span></a>
           <button class="atlas-admin" id="btnAdmin" type="button">Admin</button>
@@ -257,7 +269,7 @@
             <section id="featureSpecies" hidden>
               <h2>Species to look for here</h2>
               <ul class="feature-sheet__species" id="featureSpeciesList"></ul>
-              <a class="feature-sheet__species-more" href="./field-guide.html">Open the field guide</a>
+              <a class="feature-sheet__species-more" href="./field-guide">Open the field guide</a>
             </section>
             <section id="featureSource" hidden>
               <h2>Original field board</h2>

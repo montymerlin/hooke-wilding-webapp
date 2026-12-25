@@ -55,7 +55,7 @@
 .first__set { position: relative; aspect-ratio: 2440 / 1430; }
 .first__set video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-.next-project--lost { background: #b5522b; color: #fdf3e2; }
+.next-project--greenhouse { background: #f7e8d4; color: #2b3a2c; }
 
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
   .heard__head, .first .wrap { grid-template-columns: 1fr; }

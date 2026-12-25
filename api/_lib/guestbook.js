@@ -132,7 +132,7 @@ export async function sendEmail({ from, to, subject, html, text, replyTo }) {
 }
 
 // The plain page that approval links open. `section` is the part of the site it belongs to.
-export function reviewPage(title, body, status = 200, section = { name: "Guestbook", href: "/guestbook.html" }) {
+export function reviewPage(title, body, status = 200, section = { name: "Guestbook", href: "/guestbook" }) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>${escapeHtml(title)} · Hooke Farm ${escapeHtml(section.name)}</title>
 <link rel="icon" type="image/webp" href="/assets/sunflower.webp"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/guestbook.css">

@@ -1,0 +1,25 @@
+/* The "news by email" sign-up, which sits just above the meadow. */
+.subscribe { width: 100%; max-width: var(--page-width); margin: clamp(48px, 7vw, 100px) auto 0; padding-inline: var(--gutter); }
+.subscribe__inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 80px); align-items: end;
+  padding-top: 18px; border-top: 2px solid var(--accent);
+}
+.subscribe h2 { margin: 0; font: 400 clamp(38px, 4.1vw, 62px)/1.02 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+.subscribe__words p { max-width: 46ch; margin: 14px 0 0; color: var(--muted); line-height: 1.55; }
+.subscribe__label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; }
+.subscribe__row { display: flex; gap: 8px; }
+.subscribe__row .input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid #9da98e; border-radius: 8px; background: var(--paper2); font-size: 16px; }
+.subscribe__button { flex: none; min-width: 134px; min-height: 48px; border-color: var(--accent2); background: var(--accent2); color: #fffef8; font-size: 15px; }
+.subscribe__button:hover { border-color: var(--ink); background: var(--ink); }
+.subscribe__button[aria-disabled], .subscribe__button[aria-disabled]:hover { border-color: #cfd1c8; background: #e2e3dc; color: #5d655e; cursor: not-allowed; }
+.subscribe__note { min-height: 1.5em; margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+.subscribe + .farm-footer { margin-top: clamp(24px, 3.4vw, 48px); }
+/* The reels and news on Discover already leave room below them. */
+.discover:has(> :is(.reel, .news-latest):last-child) + .subscribe { margin-top: 0; }
+@media (max-width: 740px) {
+  .subscribe__inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .subscribe__row { flex-direction: column; }
+}
+.farm-account + .subscribe { max-width: 1220px; } /* About is narrower than the other pages */

@@ -87,7 +87,7 @@
     get("missingStatus").textContent = animal.back ? "Back at Hooke" : animal.status;
     get("missingName").textContent = animal.name;
     get("missingText").textContent = animal.text;
-    get("missingLink").href = "./field-guide.html?range=lost&species=" + animal.id;
+    get("missingLink").href = "./field-guide?range=lost&species=" + animal.id;
     card.hidden = false;
     placeCard();
     if (narrow.matches) card.scrollIntoView({ block: "nearest" });

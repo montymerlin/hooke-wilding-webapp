@@ -29,7 +29,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "A colony of honey bees moved into a box built for swifts.",
    "title": "How Hooke Farm went wild",
-   "url": "about.html"
+   "url": "about"
   },
   "confusedWith": [
    {
@@ -279,7 +279,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Photographed at Hooke.",
    "title": "Hooke Farm gallery",
-   "url": "gallery.html"
+   "url": "gallery"
   }
  },
  {

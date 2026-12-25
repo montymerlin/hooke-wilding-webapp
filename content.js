@@ -63,7 +63,7 @@
     return item;
   }
 
-  const placeCard = place => card(place, "./index.html?feature=" + place.id, { summary: place.summary });
+  const placeCard = place => card(place, "./?feature=" + place.id, { summary: place.summary });
 
   // Films
   const modal = document.getElementById("videoModal");
@@ -130,7 +130,7 @@
       const section = shelf("Places to", "find", places.map(placeCard));
       const more = node("p", "reel__more shelf__more");
       const link = node("a", "", "See every place on the map →");
-      link.href = "./index.html";
+      link.href = "./";
       more.append(link);
       section.append(more);
       sections.push(section);

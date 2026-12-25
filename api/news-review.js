@@ -6,7 +6,7 @@ import { store, readApproved, updateApproved, briefPath, NEWS_PATH } from "./_li
 import { escapeHtml as e, isId, reviewPage, verify } from "./_lib/guestbook.js";
 import { formatDay } from "./_lib/news.js";
 
-const page = (title, body, status) => reviewPage(title, body, status, { name: "Local news", href: "/nature-news.html" });
+const page = (title, body, status) => reviewPage(title, body, status, { name: "Local news", href: "/nature-news" });
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -46,7 +46,7 @@ export async function POST(request) {
     return page("Something went wrong", "<p>That didn't work just now. Please try the button again in a minute.</p>", 502);
   }
   const result = chosen.length
-    ? `<p class="lead">Thank you. ${chosen.length === 1 ? "One story is" : `${chosen.length} stories are`} on the site.</p><p>It can take a minute to show up. <a href="/nature-news.html">See the news page</a>.</p>`
+    ? `<p class="lead">Thank you. ${chosen.length === 1 ? "One story is" : `${chosen.length} stories are`} on the site.</p><p>It can take a minute to show up. <a href="/nature-news">See the news page</a>.</p>`
     : `<p class="lead">None of this week's stories are on the site.</p>`;
   return page("Saved", `${result}<p><a href="/api/news-review?id=${e(id)}&amp;sig=${e(sig)}">Change what's on the site</a></p>`);
 }

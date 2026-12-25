@@ -8,7 +8,7 @@
       name="description"
       content="Short news on rivers, wildlife and farming around Hooke and across Dorset, each linked to its source."
     />
-    <link rel="canonical" href="https://hooke.farm/nature-news.html" />
+    <link rel="canonical" href="https://hooke.farm/nature-news" />
     <meta name="theme-color" content="#203e31" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
@@ -18,7 +18,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hooke Farm Wilding" />
     <meta property="og:locale" content="en_GB" />
-    <meta property="og:url" content="https://hooke.farm/nature-news.html" />
+    <meta property="og:url" content="https://hooke.farm/nature-news" />
     <meta property="og:title" content="Local news — Hooke Farm Wilding" />
     <meta property="og:description" content="Short news on rivers, wildlife and farming around Hooke and across Dorset, each linked to its source." />
     <meta property="og:image" content="https://hooke.farm/assets/og-image.jpg" />
@@ -33,6 +33,8 @@
     <meta name="twitter:image" content="https://hooke.farm/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./subscribe.css?v=1" />
+    <script defer src="./subscribe.js?v=1"></script>
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <link rel="stylesheet" href="./nature-news.css?v=news-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
@@ -41,20 +43,20 @@
     <a class="skip-link" href="#page-content">Skip to content</a>
     <header class="topbar">
       <div class="topbar__inner">
-        <a class="farm-brand" href="./index.html" aria-label="Hooke Farm Wilding home">
+        <a class="farm-brand" href="./" aria-label="Hooke Farm Wilding home">
           <img src="./assets/sunflower.webp" width="40" height="40" alt="" />
           <span>Hooke Farm <i>Wilding</i></span>
         </a>
         <button class="btn topbar__menuBtn" id="navToggle" type="button" aria-label="Open menu" aria-controls="topbarNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span> Menu</button>
         <nav class="topbar__actions" id="topbarNav" aria-label="Main navigation">
-          <a href="./index.html">Explore</a>
-          <a href="./content.html" aria-current="page">Discover</a>
-          <a href="./field-guide.html">Field guide</a>
-          <a href="./gallery.html">Gallery</a>
-          <a href="./projects/">Projects</a>
-          <a href="./guestbook.html">Guestbook</a>
-          <a href="./about.html">About</a>
-          <a class="nav-gift" href="./heard-a-birdy/" aria-label="Heard a Birdy — A gift for your garden" title="Heard a Birdy — A gift for your garden"><span aria-hidden="true">🎁</span></a>
+          <a href="./">Explore</a>
+          <a href="./discover" aria-current="page">Discover</a>
+          <a href="./field-guide">Field guide</a>
+          <a href="./gallery">Gallery</a>
+          <a href="./projects">Projects</a>
+          <a href="./guestbook">Guestbook</a>
+          <a href="./about">About</a>
+          <a class="nav-gift" href="./heard-a-birdy" aria-label="Heard a Birdy — A gift for your garden" title="Heard a Birdy — A gift for your garden"><span aria-hidden="true">🎁</span></a>
         </nav>
       </div>
     </header>
@@ -62,7 +64,7 @@
     <main id="page-content" class="collection-page">
       <header class="collection-head">
         <div class="wild-heading"><h1>Local <i>news</i></h1></div>
-        <p>Rivers, wildlife and farming around Hooke and across Dorset. <a href="./content.html">Back to Discover</a></p>
+        <p>Rivers, wildlife and farming around Hooke and across Dorset. <a href="./discover">Back to Discover</a></p>
       </header>
 
       <div id="newsArchive"></div>
@@ -73,16 +75,26 @@
       </aside>
     </main>
 
+    <section class="subscribe" id="subscribe" aria-labelledby="subscribeTitle">
+      <div class="subscribe__inner">
+        <div class="subscribe__words">
+          <h2 id="subscribeTitle">Local news by <i>email</i></h2>
+          <p>Rivers, wildlife and farming around Hooke, along with Julia’s new stories from the farm.</p>
+        </div>
+        <div data-subscribe></div>
+      </div>
+    </section>
+
     <footer class="farm-footer" id="meadow-verge">
       <div class="farm-footer__inner">
-        <a class="farm-brand" href="./index.html"><img src="./assets/sunflower.webp" width="34" height="34" alt="" /><span>Hooke Farm <i>Wilding</i></span></a>
-        <nav aria-label="Footer navigation"><a href="./index.html">Explore</a>
-          <a href="./content.html" aria-current="page">Discover</a>
-          <a href="./field-guide.html">Field guide</a>
-          <a href="./gallery.html">Gallery</a>
-          <a href="./projects/">Projects</a>
-          <a href="./guestbook.html">Guestbook</a>
-          <a href="./about.html">About</a></nav>
+        <a class="farm-brand" href="./"><img src="./assets/sunflower.webp" width="34" height="34" alt="" /><span>Hooke Farm <i>Wilding</i></span></a>
+        <nav aria-label="Footer navigation"><a href="./">Explore</a>
+          <a href="./discover" aria-current="page">Discover</a>
+          <a href="./field-guide">Field guide</a>
+          <a href="./gallery">Gallery</a>
+          <a href="./projects">Projects</a>
+          <a href="./guestbook">Guestbook</a>
+          <a href="./about">About</a></nav>
         <a class="farm-footer__contact" href="mailto:julia@juliahailes.com">Contact the farm <span aria-hidden="true">↗</span></a>
       </div>
     </footer>

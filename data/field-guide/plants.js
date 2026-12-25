@@ -365,7 +365,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Nettles covered corners of the farm before the wilding began.",
    "title": "How Hooke Farm went wild",
-   "url": "about.html"
+   "url": "about"
   },
   "sources": [
    {

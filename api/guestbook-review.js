@@ -43,7 +43,7 @@ export async function POST(request) {
       entry.approvedAt = entry.approvedAt || now;
       await updateApproved((list) => [publicEntry(entry), ...list.filter((e) => e.id !== id)]);
       await store().writeJson(entryPath(id), entry);
-      return page("Approved", `<p class="lead">Thank you. ${escapeHtml(entry.name)}'s note is now on the guestbook.</p><p>It can take a minute to show up. <a href="/guestbook.html#note-${id}">See it on the site</a>.</p>${undo(id, sig)}`);
+      return page("Approved", `<p class="lead">Thank you. ${escapeHtml(entry.name)}'s note is now on the guestbook.</p><p>It can take a minute to show up. <a href="/guestbook#note-${id}">See it on the site</a>.</p>${undo(id, sig)}`);
     }
     if (action === "decline" || action === "remove") {
       const wasLive = entry.status === "approved";
