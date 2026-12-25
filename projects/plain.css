@@ -26,3 +26,5 @@
 .day__copy { position: static; width: auto; max-width: 620px; padding: 0; }
 .set, .day__note { display: none; }
 .flock__press { display: none; }
+.jigsaw__copy, .valley__words { position: static; width: auto; max-width: 620px; padding: 0; }
+.valley__view, .asks__choices, .tryday, .library__head button, .shelf-row { display: none !important; }
