@@ -33,7 +33,7 @@
     <meta name="twitter:image" content="https://hooke.farm/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
-    <link rel="stylesheet" href="./field-guide.css?v=butterflies-1" />
+    <link rel="stylesheet" href="./field-guide.css?v=spot-1" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
@@ -153,6 +153,12 @@
             <small id="fgSoundCredit"></small>
             <audio id="fgAudio" preload="none"></audio>
           </div>
+          <div class="guide-spot" id="fgSpot" hidden>
+            <h3>Why it could be here</h3>
+            <p id="fgSpotWhy"></p>
+            <a class="guide-control" id="fgSpotEmail">I think I've seen one</a>
+            <small>Opens an email to the farm. A photo helps, even a blurry one.</small>
+          </div>
           <dl class="guide-returning" id="fgReturning" hidden></dl>
           <dl class="guide-facts">
             <div class="guide-markings" id="fgIdentification" hidden><dt></dt><dd></dd></div>
@@ -231,19 +237,20 @@
       </div>
     </footer>
 
-    <script src="./data/field-guide/core.js?v=butterflies-1"></script>
+    <script src="./data/field-guide/core.js?v=spot-1"></script>
     <script src="./data/field-guide/birds.js?v=revamp-1"></script>
     <script src="./data/field-guide/mammals.js?v=revamp-1"></script>
     <script src="./data/field-guide/amphibians-reptiles.js?v=revamp-1"></script>
-    <script src="./data/field-guide/butterflies-moths.js?v=1"></script>
+    <script src="./data/field-guide/butterflies-moths.js?v=2"></script>
     <script src="./data/field-guide/insects.js?v=butterflies-1"></script>
     <script src="./data/field-guide/plants.js?v=revamp-1"></script>
     <script src="./data/field-guide/fungi.js?v=revamp-1"></script>
     <script src="./data/field-guide/further-afield.js?v=butterflies-1"></script>
-    <script src="./data/field-guide/lost-returning.js?v=butterflies-1"></script>
+    <script src="./data/field-guide/lost-returning.js?v=spot-art-1"></script>
+    <script src="./data/field-guide/can-you-spot-it.js?v=1"></script>
     <script src="./data/field-guide/birdsong.js?v=revamp-1"></script>
-    <script src="./data/field-guide/photos.js?v=butterflies-1"></script>
-    <script src="./field-guide.js?v=butterflies-1"></script>
+    <script src="./data/field-guide/photos.js?v=spot-1"></script>
+    <script src="./field-guide.js?v=spot-art-1"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>

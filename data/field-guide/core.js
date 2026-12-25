@@ -2,7 +2,7 @@
 // Species are added by the files beside this one (birds.js, mammals.js and so on).
 //
 // Each species can carry:
-//   id, commonName, scientificName, group, range ("hooke", "further" or "lost")
+//   id, commonName, scientificName, group, range ("hooke", "spot", "further" or "lost")
 //   notes            what it is and where to look at Hooke
 //   identification   { label, text } the key features to recognise it
 //   watchFor         short field cues
@@ -12,6 +12,7 @@
 //   confusedWith     [{ id, tip }] how to tell it from a similar species in the guide
 //   recorded         { text, url, title } evidence that it has been found at Hooke
 //   returning        { status, lost, now, needs } for the Lost and returning collection; see lost-returning.js
+//   spot             { why } for the Can you spot it? list; see can-you-spot-it.js
 //   kind             "butterfly" or "moth", in the butterflies and moths group
 //   trend            { direction, change, recent, since, until, area } how its numbers are doing nationally; direction is
 //                    "up", "down" or "none", change and recent (the last ten years) are percentages. Use "up" or "down",

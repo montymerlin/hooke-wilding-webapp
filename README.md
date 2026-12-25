@@ -29,12 +29,13 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - Click map pins or cards to open a feature.
   - Search and tag filters sit in the Wilding features header above the full-width card grid.
   - The farm map opens full screen with pins, zoom and tour controls. Portrait screens open on a pannable view, with Fit map available to show the whole painting.
+  - "Show who's missing" puts six lost or returning animals on the farm map, in pencil. They are listed in `missing.js`, with pictures in `assets/explore/missing/` (`<id>.webp` in colour and `<id>-pencil.webp`). When one comes back to Hooke, add `back: true` to it and it stays painted.
   - “Tour” mode steps through pinned features.
   - Opening or reloading Explore directly plays a full-window meadow entrance. Internal navigation, feature links and reduced motion open straight on the map. “Replay meadow entrance” and `?entrance=replay` also work with reduced motion, showing a still meadow that visitors can dismiss.
   - Feature readers support enlargement, the original board and transcript, seasonal notes and photos. Link directly to a feature with `?feature=the-bat-egg`. Browser Back returns to Explore.
   - The Bat Egg, Standing Stones, Our Sweet Track and Public Bridleway have “Look closer” photo studies with dated comparisons. Each feature’s captions, date sources and pairings live in its own study file under `data/`. The first three Standing Stones photos come from the original farm board.
 - **Field guide**: `field-guide.html` + `field-guide.js`
-  - Opens on “Around now” (species at their best this month), then group and place tiles. A “Further afield in Dorset” collection keeps the county's heath, down and coast specialists apart from Hooke's own species.
+  - Opens on “Around now” (species at their best this month), then group and place tiles. A “Further afield in Dorset” collection keeps the county's heath, down and coast specialists apart from Hooke's own species. “Can you spot it?” (`?range=spot`) lists butterflies and moths that could turn up here but haven't been recorded yet, with a button that emails a sighting to the farm.
   - Group, place, month and search views open as a grid of species. Choosing one, or the Spotlight toggle (`&view=spotlight`), shows a strip of species with arrows above one species at a time. Dropdowns narrow by group, place and month. Links such as `?group=birds`, `?place=pools`, `?month=now`, `?q=owl` and `?species=robin` can be shared, and Back works between them.
   - Each species page leads with real photographs (farm photos first, then Wikimedia Commons), followed by a Heard a Bird painting for birds. It shows ID notes, where to look at Hooke with links to the Explore map, a month-by-month strip, “Easily confused with” comparisons, a song clip for birds, and sources and credits. “Recorded at Hooke” marks species with farm evidence.
   - “Look closer” opens annotated views of a photograph. Each detail specifies a label, note and crop as percentages of the original image.
@@ -98,8 +99,9 @@ Feature fields used by the UI include:
 
 - **Dataset**: `data/field-guide/`
   - `core.js` defines `window.__FIELD_GUIDE__` with `groups`, `places` (each linked to wilding features) and an empty `species[]`, and documents every species field.
-  - `birds.js`, `mammals.js`, `amphibians-reptiles.js`, `butterflies-moths.js`, `insects.js`, `plants.js`, `fungi.js`, `further-afield.js` and `lost-returning.js` add species. Months use `"all"`, `"3-10"`, `"10-3"` or `"3-4,7-8"`.
+  - `birds.js`, `mammals.js`, `amphibians-reptiles.js`, `butterflies-moths.js`, `insects.js`, `plants.js`, `fungi.js`, `further-afield.js`, `lost-returning.js` and `can-you-spot-it.js` add species. Months use `"all"`, `"3-10"`, `"10-3"` or `"3-4,7-8"`.
   - `lost-returning.js` holds the **Lost and returning** collection (`range: "lost"`): species Dorset has lost, nearly lost or is getting back. Each one has `returning: { status, lost, now, needs }`, where `status` is `gone`, `hanging-on`, `returning` or `debated`. If a species is found living at Hooke, move it to its group file, set `range` to `"hooke"` and add `recorded`.
+  - `can-you-spot-it.js` holds the **Can you spot it?** list (`range: "spot"`), with `spot: { why }` saying why each one could be here. A species in another file joins the list if it has `spot` too. When one is found at Hooke, move it to `butterflies-moths.js`, set `range` to `"hooke"`, remove `spot` and add `recorded`.
   - A species' `trend` fills the "How it's doing" line with the change in its numbers across England (or Great Britain for moths). The butterfly figures come from the UK Butterfly Monitoring Scheme's yearly tables; update them when a new year is published.
   - `photos.js` (generated) holds the Wikimedia Commons photographs and their credits.
   - `birdsong.js` (generated) holds the Heard a Bird paintings, song clips and facts.
@@ -178,6 +180,7 @@ The gallery grid and the Explore feature cards show small WebP copies from `asse
 
 - `tools/fetch_field_guide_photos.py` downloads the Commons photos listed in `tools/field_guide_photos.json`, saves resized copies to `assets/field-guide/photos/` and writes `data/field-guide/photos.js` with each author and licence. Name species ids to fetch only those. Choose photos by hand: open-licensed, of the right species, ideally wild and in Britain.
 - `tools/import_heard_a_bird.py /path/to/heard-a-bird` copies bird paintings, song clips and facts from a Heard a Bird checkout and writes `data/field-guide/birdsong.js`.
+- Species without a Heard a Bird painting can have their own illustration: add a `painting` (`src`, `alt`, `artist` for the credit line) to the species record, as in `data/field-guide/lost-returning.js`.
 - `node tools/build_field_guide_links.cjs` rebuilds `data/field-guide/by-feature.js` after species, features or photos change.
 
 ```bash

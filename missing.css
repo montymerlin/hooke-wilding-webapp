@@ -1,0 +1,41 @@
+/* Lost and returning animals on the farm map (missing.js). */
+.missing-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.missing-layer[hidden] { display: none; }
+.atlas-map.is-showing-missing .pin { visibility: hidden; }
+.missing-animal {
+  position: absolute; width: calc(var(--w) * var(--missing-scale, 1)); transform: translate(-50%, -50%);
+  margin: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  border-radius: 8px; -webkit-tap-highlight-color: transparent;
+}
+.missing-animal::before { content: ""; position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); }
+.missing-animal img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.missing-animal__pencil { filter: drop-shadow(0 0 1.5px #fffbee); }
+.missing-animal__paint { opacity: 0; }
+.missing-animal:is(:focus-visible, .is-open, .is-back) .missing-animal__paint { opacity: 1; }
+.missing-animal:is(.is-open, :hover, :focus-visible) { z-index: 1; }
+.missing-animal:focus-visible { outline: 2px solid #203e31; outline-offset: 3px; }
+@media (hover: hover) { .missing-animal:hover .missing-animal__paint { opacity: 1; } }
+
+.missing-note { margin: 10px 0 0; font: 400 13px/1.5 var(--sans, system-ui, sans-serif); color: #485b4e; }
+.missing-card {
+  position: fixed; z-index: 41; box-sizing: border-box; width: min(290px, calc(100vw - 24px)); padding: 18px 20px 17px;
+  background: var(--atlas-paper); color: var(--atlas-ink); border: 1px solid #aab9a1; border-radius: 10px;
+  box-shadow: 0 12px 32px #172e2933; font: 400 14px/1.5 var(--sans, system-ui, sans-serif);
+}
+.missing-card[hidden], .missing-note[hidden] { display: none; }
+.missing-card:focus { outline: none; }
+.missing-card__status { display: inline-block; padding: 3px 10px; border-radius: 20px; background: #e0e8d7; color: #264331; font-size: 12px; font-weight: 600; line-height: 1.4; }
+.missing-card__name { margin: 8px 0 6px; font: 400 29px/1.05 var(--display, Georgia, serif); }
+.missing-card__text { margin: 0 0 12px; }
+.missing-card__link { color: inherit; font-weight: 550; text-underline-offset: 4px; }
+.missing-card__close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: 400 24px/1 var(--sans, system-ui, sans-serif); cursor: pointer; }
+.missing-card__close:focus-visible, .missing-card__link:focus-visible { outline: 2px solid #466951; outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 740px) {
+  .missing-layer { --missing-scale: 1.4; }
+  .missing-card { position: relative; width: 100%; margin-top: 10px; box-shadow: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .missing-animal__paint { transition: opacity .7s ease; }
+  .missing-animal { animation: missing-arrive .7s ease both; }
+  @keyframes missing-arrive { from { opacity: 0; } }
+}

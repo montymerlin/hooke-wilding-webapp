@@ -1136,6 +1136,10 @@ window.__FIELD_GUIDE__.species.push(...[
    {
     "id": "large-skipper",
     "tip": "Large skippers have mottled wings with paler orange patches."
+   },
+   {
+    "id": "essex-skipper",
+    "tip": "Essex skippers have inky black tips under their antennae."
    }
   ],
   "sources": [
@@ -1241,6 +1245,10 @@ window.__FIELD_GUIDE__.species.push(...[
    {
     "id": "adonis-blue",
     "tip": "Adonis blues are a brighter turquoise, with black lines crossing the white edge."
+   },
+   {
+    "id": "brown-argus",
+    "tip": "Brown arguses are pure chocolate brown above, with no blue."
    }
   ],
   "sources": [
@@ -1498,6 +1506,10 @@ window.__FIELD_GUIDE__.species.push(...[
    {
     "id": "cinnabar",
     "tip": "Cinnabars are smaller, with a red stripe and no white spots."
+   },
+   {
+    "id": "jersey-tiger",
+    "tip": "Jersey tigers have cream stripes, not spots, and fly from July."
    }
   ],
   "sources": [
