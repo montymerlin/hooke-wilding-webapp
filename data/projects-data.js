@@ -1,5 +1,5 @@
 /*
-  Projects shown at /projects/ and at the top of each project's own page.
+  Projects shown at /projects and at the top of each project's own page.
 
   When something changes, set `updated` (YYYY-MM-DD). It's the date on the project's card.
   `stage` is one of: idea, exploring, making, living.

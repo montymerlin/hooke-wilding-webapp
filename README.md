@@ -16,7 +16,7 @@ The public site is **[hooke.farm](https://hooke.farm/)**. `www.hooke.farm` perma
 - **Hosting:** Vercel project `hooke-farm`, in the Merlin team (`merlin-c518`). [Project dashboard](https://vercel.com/merlin-c518/hooke-farm) · [Domain settings](https://vercel.com/merlin-c518/hooke-farm/settings/domains).
 - **Deployment:** Vercel imports the GitHub repository. Pushing to `main` automatically deploys production; a local commit alone does not publish. Other branches can be used for preview deployments before merging to `main`.
 - **Build settings:** application preset **Other**, root directory `./`, no build or install command and no output-directory override. The pages are static. The guestbook adds serverless functions in `api/`, which Vercel installs from `package.json` and builds automatically; they need the environment variables listed under [Guestbook](#guestbook).
-- **Page addresses:** a page's address is its file name without `.html`, so `guestbook.html` is `hooke.farm/guestbook` (`cleanUrls` in `vercel.json`). Link to pages that way. Older `.html` addresses redirect, and so does `/content`, which is now `/discover`.
+- **Page addresses:** a page's address is its file name without `.html`, so `guestbook.html` is `hooke.farm/guestbook` (`cleanUrls` in `vercel.json`). There is no closing slash either (`/projects`, `/tv`). Link to pages that way. Older `.html` addresses redirect, and so does `/content`, which is now `/discover`.
 - **Domain:** registered through Vercel on 22 November 2026, with auto-renew enabled at purchase. Vercel manages DNS and HTTPS certificates. Manage registration and renewal in the Merlin team's Domains area.
 
 After a push, check that the dashboard's Production Deployment is Ready and its Source commit matches the intended GitHub commit, then check the affected page at `https://hooke.farm/`. The GitHub Pages address is a legacy deployment, not the canonical public address. Use exact filename casing for assets: Vercel paths are case-sensitive even when the local filesystem is not.
@@ -213,7 +213,7 @@ python3 tools/build_content_youtube_dates.py --write
 
 ## Projects
 
-- **Show a change**: set the project's `updated` date in `data/projects-data.js`. It appears on its card at `/projects/`.
+- **Show a change**: set the project's `updated` date in `data/projects-data.js`. It appears on its card at `/projects`.
 - **Move a project on**: change its `stage`. The plant beside its name changes with it, here and on the project's page. The stage words in the HTML are only what people see if scripts don't run.
 - **Add a project**: add it to `data/projects-data.js`, add a card to `projects/index.html` with a 960 × 720 picture in `assets/projects/cards/`, and give it a page in `projects/`. The carousel also needs a cover: an `article` and a name button in `projects/index.html`, its look in `index.css`, and how it paints itself in `plays` in `index.js`. Point the page before it at the new one, so that “The next project” still runs through them all. Use root-absolute links (`/projects/…`), because `/projects` can be served without its trailing slash.
 - **Scroll engine**: `projects/story.js` and `projects/story.css` are shared by every story. The comment at the top of `story.js` explains how a scene works. Each story then has a stylesheet and script of its own.

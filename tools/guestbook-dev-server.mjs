@@ -73,8 +73,8 @@ http.createServer(async (req, res) => {
       res.end(Buffer.from(await response.arrayBuffer()));
       return;
     }
-    // Page addresses have no .html, as on the live site (see vercel.json).
-    const clean = url.pathname.replace(/(\/index)?\.html$/, "").replace(/^\/content$/, "/discover") || "/";
+    // Page addresses have no .html or closing slash, as on the live site (see vercel.json).
+    const clean = url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "").replace(/^\/content$/, "/discover") || "/";
     if (clean !== url.pathname) { res.writeHead(308, { Location: clean + url.search }).end(); return; }
     let file = url.pathname.startsWith("/_dev-blob/")
       ? filePath(decodeURIComponent(url.pathname.slice("/_dev-blob/".length)))

@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /explore-wide
-Disallow: /heard-a-birdy/
-Disallow: /tv/
+Disallow: /heard-a-birdy
+Disallow: /tv
 
 Sitemap: https://hooke.farm/sitemap.xml

@@ -1,7 +1,7 @@
 // A small unfolding sequence, followed by the original leafy entrance.
 (() => {
  const wrapper=document.createElement('section');wrapper.className='gift-wrap';wrapper.setAttribute('aria-label','A gift for your garden');
- const bowPart=name=>`<span class="bow-piece ${name}"><img src="assets/gift-bow-v3.png" alt="" width="1254" height="1254"></span>`;
+ const bowPart=name=>`<span class="bow-piece ${name}"><img src="/heard-a-birdy/assets/gift-bow-v3.png" alt="" width="1254" height="1254"></span>`;
  wrapper.innerHTML=`<div class="paper top" aria-hidden="true"></div><div class="paper bottom" aria-hidden="true"></div><div class="paper left" aria-hidden="true"></div><div class="paper right" aria-hidden="true"></div><button class="parcel-button" type="button" aria-label="Unwrap your gift"><span class="bow" aria-hidden="true">${bowPart('bow-left')}${bowPart('bow-right')}${bowPart('bow-knot')}</span><span class="tag">Unwrap your gift<small>Pull the bow to unwrap</small></span></button>`;
  document.body.append(wrapper);const intro=document.getElementById('intro'),button=wrapper.querySelector('button');intro.inert=true;
  const entrance=document.getElementById('entrance'),openLeaves=entrance.onclick;
