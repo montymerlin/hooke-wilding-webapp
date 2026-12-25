@@ -1,6 +1,6 @@
 /* global window */
 
-// Films, articles and places from the farm, for the "Inside the farm gate" reel on Discover
+// Films, articles and places from the farm, for the "Inside the farm" reel on Discover
 // and the full page at farm-stories.html.
 // - `featured` is the film at the top of Discover. It also leads its group on the full page.
 // - `reel` lists the stories shown in the reel on Discover, in order. The full page shows everything.

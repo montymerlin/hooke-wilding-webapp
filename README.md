@@ -41,16 +41,16 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - “Look closer” opens annotated views of a photograph. Each detail specifies a label, note and crop as percentages of the original image.
   - Feature sheets on the Explore map list the species to look for at that feature.
 - **Discover (videos + blogs)**: `content.html` + `content.js`
-  - A featured film leads into three sections: “Inside the farm gate” (a reel of farm stories), nature news and “Beyond the farm gate”. `reel.js` runs the arrows on both reels.
+  - A featured film leads into three sections: “Inside the farm” (a reel of farm stories), “Local news” and “Beyond the farm”. `reel.js` runs the arrows on both reels.
   - Every farm film and article, with a few places from the Explore map, is on `farm-stories.html`, grouped by subject and searchable. Edit stories, groups, the reel and places in `data/content-data.js`; `content.js` draws both pages.
   - YouTube videos play in a modal; blog links open in a new tab.
-  - The “Beyond the farm gate” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
+  - The “Beyond the farm” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
 - **Projects**: `projects/index.html`, served at `/projects/`
   - A showcase of the ideas being explored, each with its stage (idea, exploring, making or living). Titles, stages and dates come from `data/projects-data.js`. See [Projects](#projects) below.
   - Each project has its own scrolling story in `projects/`: `lost-species.html`, `butterflies.html`, `valley-map.html`, `wilding-agent.html`, `heard-a-birdy.html` and `tv-app.html`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
-- **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
+- **Local news** (nature news in the code): `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
 - **On the TV**: `tv/` (`hooke.farm/tv`), for a television and its remote. See [The TV page](#the-tv-page) below.
 
