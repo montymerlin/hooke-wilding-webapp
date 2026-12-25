@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /explore-wide.html
+Disallow: /explore-wide
 Disallow: /heard-a-birdy/
 Disallow: /tv/
 

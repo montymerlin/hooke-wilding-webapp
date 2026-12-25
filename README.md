@@ -16,6 +16,7 @@ The public site is **[hooke.farm](https://hooke.farm/)**. `www.hooke.farm` perma
 - **Hosting:** Vercel project `hooke-farm`, in the Merlin team (`merlin-c518`). [Project dashboard](https://vercel.com/merlin-c518/hooke-farm) · [Domain settings](https://vercel.com/merlin-c518/hooke-farm/settings/domains).
 - **Deployment:** Vercel imports the GitHub repository. Pushing to `main` automatically deploys production; a local commit alone does not publish. Other branches can be used for preview deployments before merging to `main`.
 - **Build settings:** application preset **Other**, root directory `./`, no build or install command and no output-directory override. The pages are static. The guestbook adds serverless functions in `api/`, which Vercel installs from `package.json` and builds automatically; they need the environment variables listed under [Guestbook](#guestbook).
+- **Page addresses:** a page's address is its file name without `.html`, so `guestbook.html` is `hooke.farm/guestbook` (`cleanUrls` in `vercel.json`). Link to pages that way. Older `.html` addresses redirect, and so does `/content`, which is now `/discover`.
 - **Domain:** registered through Vercel on 22 November 2026, with auto-renew enabled at purchase. Vercel manages DNS and HTTPS certificates. Manage registration and renewal in the Merlin team's Domains area.
 
 After a push, check that the dashboard's Production Deployment is Ready and its Source commit matches the intended GitHub commit, then check the affected page at `https://hooke.farm/`. The GitHub Pages address is a legacy deployment, not the canonical public address. Use exact filename casing for assets: Vercel paths are case-sensitive even when the local filesystem is not.
@@ -40,12 +41,12 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - Each species page leads with real photographs (farm photos first, then Wikimedia Commons), followed by a Heard a Bird painting for birds. It shows ID notes, where to look at Hooke with links to the Explore map, a month-by-month strip, “Easily confused with” comparisons, a song clip for birds, and sources and credits. “Recorded at Hooke” marks species with farm evidence.
   - “Look closer” opens annotated views of a photograph. Each detail specifies a label, note and crop as percentages of the original image.
   - Feature sheets on the Explore map list the species to look for at that feature.
-- **Discover (videos + blogs)**: `content.html` + `content.js`
+- **Discover (videos + blogs)**: `discover.html` + `content.js`
   - A featured film leads into three sections: “Inside the farm” (a reel of farm stories), “Beyond the farm” and “Local news”. `reel.js` runs the arrows on all three reels.
   - Every farm film and article, with a few places from the Explore map, is on `farm-stories.html`, grouped by subject and searchable. Edit stories, groups, the reel and places in `data/content-data.js`; `content.js` draws both pages.
   - YouTube videos play in a modal; blog links open in a new tab.
   - The “Beyond the farm” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
-- **Projects**: `projects/index.html`, served at `/projects/`
+- **Projects**: `projects/index.html`, served at `/projects`
   - A showcase of the ideas being explored, each with its stage (idea, exploring, making or living). Titles, stages and dates come from `data/projects-data.js`. See [Projects](#projects) below.
   - Each project has its own scrolling story in `projects/`: `lost-species.html`, `butterflies.html`, `valley-map.html`, `wilding-agent.html`, `heard-a-birdy.html` and `tv-app.html`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
@@ -63,20 +64,15 @@ The five public pages share a continuous flowering meadow footer photographed at
 
 ## Run locally
 
-This is a **static site** (no build step). You can open `index.html` directly, but a tiny local server is recommended.
-
-### Option A: Python (recommended)
+This is a **static site** (no build step), but it needs a local server that understands addresses without `.html`. Opening `index.html` straight from disk shows the map, but links to other pages won't work.
 
 ```bash
-# Run in the repository root.
-python3 -m http.server 8000 --bind 127.0.0.1
+# Run in the repository root. The first line is only needed once.
+npm install
+npm run guestbook:dev
 ```
 
-Then open `http://localhost:8000/index.html`.
-
-### Option B: Any static file server
-
-Serve the repo root directory and open `index.html`.
+Then open `http://localhost:8000/`. This also runs the guestbook (see [Trying it locally](#trying-it-locally)). Any other server that serves `about.html` at `/about` works too, such as `npx serve`.
 
 ## Content + data model
 
@@ -121,7 +117,7 @@ Stories live in `data/nature-news.js`, newest first; the comment at the top expl
 - **Leave out:** private individuals, named farms and households, single planning applications, prosecutions and allegations, party politics, and anything behind a paywall. Don't copy passages.
 - **Corrections:** fix the entry and say what changed in the pull request.
 
-After editing, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `content.html`, so returning visitors get the new list.
+After editing, run `node tools/check_nature_news.js` and change the `?v=` date on `data/nature-news.js` in `nature-news.html` and `discover.html`, so returning visitors get the new list.
 
 ## The TV page
 
@@ -138,7 +134,7 @@ After editing, run `node tools/check_nature_news.js` and change the `?v=` date o
 
 ## Guestbook
 
-The page opens on the approved notes; a **Leave a note** button opens the form (link straight to it with `guestbook.html#leave-a-note`, e.g. from a QR code on the farm). A post is saved as pending, and an email goes to the moderators with the note, its photos and a **Review and approve** button. That button opens a page (`/api/guestbook-review`) where they approve or decline it; once a note is live, the same link lets them take it down. Opening the link changes nothing by itself, so email link scanners can't approve posts.
+The page opens on the approved notes; a **Leave a note** button opens the form (link straight to it with `hooke.farm/guestbook#leave-a-note`, e.g. from a QR code on the farm). A post is saved as pending, and an email goes to the moderators with the note, its photos and a **Review and approve** button. That button opens a page (`/api/guestbook-review`) where they approve or decline it; once a note is live, the same link lets them take it down. Opening the link changes nothing by itself, so email link scanners can't approve posts.
 
 - **Functions:** `api/guestbook.js` (list approved notes; accept a new one) and `api/guestbook-review.js` (the approval page). Shared code is in `api/_lib/`. Vercel builds these automatically from `package.json`; the rest of the site stays static.
 - **Storage:** a public Vercel Blob store. Each post is `guestbook/entries/<id>.json`; the public list is `guestbook/approved.json`; photos are under `guestbook/photos/` with random file names. Declining or taking down a note deletes its photos and message.
@@ -161,7 +157,7 @@ Until these are set, the page still loads but sending a note shows "The guestboo
 
 ### Trying it locally
 
-`npm install`, then `npm run guestbook:dev` and open `http://localhost:8000/guestbook.html`. Nothing leaves your machine: notes and photos are stored in `.guestbook-dev/`, and the approval email is saved to `.guestbook-dev/emails/` with its review link printed in the terminal.
+`npm install`, then `npm run guestbook:dev` and open `http://localhost:8000/guestbook`. Nothing leaves your machine: notes and photos are stored in `.guestbook-dev/`, and the approval email is saved to `.guestbook-dev/emails/` with its review link printed in the terminal.
 
 ## News by email
 
@@ -226,7 +222,7 @@ python3 tools/build_content_youtube_dates.py --write
 
 ## Repo layout (high-level)
 
-- **Pages**: `index.html`, `field-guide.html`, `content.html`, `gallery.html`, `about.html`, `projects/`
+- **Pages**: `index.html`, `field-guide.html`, `discover.html`, `gallery.html`, `about.html`, `projects/`
 - **Logic**: `app.js`, `field-guide.js`, `heard-today.js`
 - **TV page**: `tv/`
 - **Styles**: `styles.css` (shared), `arrival.css`, `feature-view.css`, `field-guide.css`

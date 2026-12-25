@@ -62,7 +62,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Photographed at Hooke.",
    "title": "Hooke Farm gallery",
-   "url": "gallery.html"
+   "url": "gallery"
   },
   "trend": {
    "direction": "none",
@@ -136,7 +136,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Photographed at Hooke.",
    "title": "Hooke Farm gallery",
-   "url": "gallery.html"
+   "url": "gallery"
   },
   "trend": {
    "direction": "none",
@@ -330,7 +330,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Photographed at Hooke.",
    "title": "Hooke Farm gallery",
-   "url": "gallery.html"
+   "url": "gallery"
   },
   "trend": {
    "direction": "down",
@@ -410,7 +410,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Photographed at Hooke.",
    "title": "Hooke Farm gallery",
-   "url": "gallery.html"
+   "url": "gallery"
   },
   "trend": {
    "direction": "up",
@@ -467,7 +467,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Photographed at Hooke.",
    "title": "Hooke Farm gallery",
-   "url": "gallery.html"
+   "url": "gallery"
   },
   "confusedWith": [
    {

@@ -32,7 +32,7 @@ window.__HOOKE_INSPIRATION__ = [
     summary: "Why insects are vanishing, and what we can do.",
     takeaway: "Insects breed fast, so they can bounce back fast. Mow less, skip the pesticides and let a few weeds flower.",
     note: "It’s a revelation about the plight of insects.",
-    noteSource: "./index.html?feature=insect-homes",
+    noteSource: "./?feature=insect-homes",
     url: "https://www.penguin.co.uk/books/443405/silent-earth-by-goulson-dave/9781529114423",
   },
   {

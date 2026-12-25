@@ -996,7 +996,7 @@ function main() {
     const species = (window.__FIELD_GUIDE_BY_FEATURE__ || {})[feature.id] || [];
     section.hidden = !species.length;
     list.innerHTML = species.map((item) => `
-      <li><a href="./field-guide.html?species=${encodeURIComponent(item.id)}">
+      <li><a href="./field-guide?species=${encodeURIComponent(item.id)}">
         ${item.image ? `<img src="./${escapeHtml(item.image)}" alt="" loading="lazy" />` : ""}
         <span>${escapeHtml(item.name)}</span>
       </a></li>`).join("");

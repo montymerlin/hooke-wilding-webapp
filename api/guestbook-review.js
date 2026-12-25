@@ -43,7 +43,7 @@ export async function POST(request) {
       entry.approvedAt = entry.approvedAt || now;
       await updateApproved((list) => [publicEntry(entry), ...list.filter((e) => e.id !== id)]);
       await store().writeJson(entryPath(id), entry);
-      return page("Approved", `<p class="lead">Thank you. ${escapeHtml(entry.name)}'s note is now on the guestbook.</p><p>It can take a minute to show up. <a href="/guestbook.html#note-${id}">See it on the site</a>.</p>${undo(id, sig)}`);
+      return page("Approved", `<p class="lead">Thank you. ${escapeHtml(entry.name)}'s note is now on the guestbook.</p><p>It can take a minute to show up. <a href="/guestbook#note-${id}">See it on the site</a>.</p>${undo(id, sig)}`);
     }
     if (action === "decline" || action === "remove") {
       const wasLive = entry.status === "approved";
@@ -111,7 +111,7 @@ function page(title, body, status = 200) {
 <meta name="robots" content="noindex"><title>${escapeHtml(title)} · Hooke Farm guestbook</title>
 <link rel="icon" type="image/webp" href="/assets/sunflower.webp"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/guestbook.css">
 </head><body class="page-review"><main class="review">
-<a class="farm-brand" href="/guestbook.html"><img src="/assets/sunflower.webp" width="34" height="34" alt=""><span>Hooke Farm <i>Guestbook</i></span></a>
+<a class="farm-brand" href="/guestbook"><img src="/assets/sunflower.webp" width="34" height="34" alt=""><span>Hooke Farm <i>Guestbook</i></span></a>
 <h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
   return new Response(html, {
     status,

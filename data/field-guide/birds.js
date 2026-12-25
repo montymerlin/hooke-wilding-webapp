@@ -56,7 +56,7 @@
       identification: { label: "Adult", text: "Glossy black with a purple-green sheen, spotted white in winter, with a pointed yellow bill in spring. Short tail and triangular wings in flight." },
       watchFor: ["Whistles, clicks and mimicry from rooftops", "Walking, not hopping, on grass"],
       months: "all", best: "4-6", places: ["buildings", "long-grass"], features: ["wild-bees-birds"],
-      recorded: { text: "Starlings nested in the boxes built for swifts.", title: "How Hooke Farm went wild", url: "about.html" },
+      recorded: { text: "Starlings nested in the boxes built for swifts.", title: "How Hooke Farm went wild", url: "about" },
       confusedWith: [{ id: "blackbird", tip: "Blackbirds have a longer tail, hop rather than walk, and have no sheen or spots." }],
     },
     {
@@ -297,7 +297,7 @@
       identification: { label: "Adult", text: "A pale owl with a white heart-shaped face, golden-buff back and white underparts." },
       watchFor: ["Ghostly low flight at dusk", "Shrieking call"],
       months: "all", best: "10-3", places: ["long-grass", "buildings", "beyond"], features: ["barn-owl-box"],
-      recorded: { text: "Nesting material, a barn owl feather and an old egg were found in the farm's owl box.", title: "Barn Owl Box", url: "index.html?feature=barn-owl-box" },
+      recorded: { text: "Nesting material, a barn owl feather and an old egg were found in the farm's owl box.", title: "Barn Owl Box", url: "./?feature=barn-owl-box" },
       confusedWith: [{ id: "tawny-owl", tip: "Tawny owls are brown with dark eyes and are rarely seen in daylight." }],
     },
     {

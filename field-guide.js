@@ -128,7 +128,7 @@
       if (next[key]) params.set(key, next[key] === thisMonth && key === "month" && next.monthIsNow ? "now" : next[key]);
     }
     const query = params.toString();
-    return "./field-guide.html" + (query ? "?" + query : "");
+    return "./field-guide" + (query ? "?" + query : "");
   }
 
   function go(next, { replace = false, focus = true } = {}) {
@@ -151,7 +151,7 @@
     const link = event.target.closest("a[href]");
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin || !url.pathname.endsWith("/field-guide.html")) return;
+    if (url.origin !== location.origin || !/\/field-guide(\.html)?$/.test(url.pathname)) return;
     event.preventDefault();
     const stay = link.dataset.stay === "true";
     history[stay ? "replaceState" : "pushState"]({ fieldGuide: true }, "", url.pathname.split("/").pop() + url.search);
@@ -605,7 +605,7 @@
       const map = make("span", { className: "guide-where-map" }, "On the map: ");
       features.forEach((id, i) => {
         if (i) map.append(", ");
-        map.append(make("a", { href: "./index.html?feature=" + id, text: featureNames[id] }));
+        map.append(make("a", { href: "./?feature=" + id, text: featureNames[id] }));
       });
       where.append(map);
     }
@@ -642,7 +642,7 @@
     const rows = [["What happened", story.lost], ["Where it is now", story.now], ["What it would take at Hooke", story.needs]];
     wrap.replaceChildren(...rows.map(([label, text]) => make("div", {}, make("dt", { text: label }), make("dd", { text }))));
     if (selected.onFarmMap) wrap.lastElementChild.append(make("dd", {},
-      make("a", { className: "guide-map-link", href: "./index.html?missing=" + selected.id + "#farm-map", text: "Find it on the farm map" })));
+      make("a", { className: "guide-map-link", href: "./?missing=" + selected.id + "#farm-map", text: "Find it on the farm map" })));
   }
 
   function renderSpot() {

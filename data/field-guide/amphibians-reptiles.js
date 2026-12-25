@@ -58,7 +58,7 @@ window.__FIELD_GUIDE__.species.push(...[
   "recorded": {
    "text": "Toads have been photographed by the Toad Pond.",
    "title": "Toad Pond",
-   "url": "index.html?feature=toad-pond"
+   "url": "./?feature=toad-pond"
   }
  },
  {
