@@ -1,0 +1,28 @@
+/* Loaded only when scripts are off: each scene becomes an ordinary list of its steps. */
+.scene { height: auto; margin-top: 0 !important; }
+.scene .scene__stage { position: relative; height: auto; min-height: 0; overflow: visible; padding: 60px max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); }
+.scene .scene__stage::before, .scene .scene__stage::after, .scene canvas, .valley__land, .valley__river, .valley__beasts, .valley__still { display: none !important; }
+.scene .steps { display: grid; gap: 34px; min-height: 0 !important; }
+.scene .steps h2, .scene .steps h3 { font-size: clamp(30px, 3.4vw, 46px); }
+.swarm__copy, .valley__copy, .papers__copy, .valley__title, .valley__hush, .sheet { position: static; width: auto; height: auto; max-width: 620px; padding: 0; translate: none; }
+.valley__copy::before { display: none; }
+.valley__title, .valley__hush, .sheet { margin-block: 40px; }
+.valley__hush { background: none; }
+[data-year], .valley__year { display: none; }
+.valley__title.wrap { margin-inline: 0; }
+.family__copy, .family__plan { position: static; width: auto; height: auto; max-width: 620px; padding: 0; }
+.family__plan { display: none; }
+.family__note { display: none; }
+.year__copy { position: static; width: auto; max-width: 620px; padding: 0; }
+.year__month, .year__grid, .year__bar, .beat__strip { display: none; }
+.river__pan { display: none; }
+.river__copy { position: static; width: auto; max-width: 620px; padding: 0; translate: none; }
+.garden__pan { display: none; }
+.garden__copy { position: static; max-width: 620px; }
+.garden .scene__stage { background: none; }
+.spectrum { position: static; width: auto; max-width: 620px; margin-bottom: 30px; }
+.flock__row { flex-wrap: wrap; width: auto; margin-inline: var(--gutter); translate: none; row-gap: 44px; }
+.day .scene__stage { color: #f8f2e0; }
+.day__copy { position: static; width: auto; max-width: 620px; padding: 0; }
+.set, .day__note { display: none; }
+.flock__press { display: none; }

@@ -1,6 +1,6 @@
 /* global window, document */
 
-// Draws the newest three stories on Discover and the full list on nature-news.html. Stories come from
+// Draws the newest eight stories on Discover and the full list on nature-news.html. Stories come from
 // data/nature-news.js and from those approved through the weekly email (/api/news).
 (async () => {
   const written = window.__HOOKE_NEWS__ || [];
@@ -64,7 +64,7 @@
     return item;
   }
 
-  if (latest) latest.append(...entries.slice(0, 3).map(entry => story(entry, "h3")));
+  if (latest) latest.append(...entries.slice(0, 8).map(entry => story(entry, "h3")));
 
   if (archive) {
     const months = new Map();

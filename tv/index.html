@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/tv/" />
+    <title>Hooke Farm on the TV</title>
+    <meta name="description" content="Hooke Farm for a TV and its remote: a painted branch, the farm map, the field guide and a day of birdsong." />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4efe4" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/heard-today.css" />
+    <link rel="stylesheet" href="tv.css" />
+  </head>
+  <body>
+    <main id="tv" class="tv" data-time="day">
+      <section id="painting" class="screen">
+        <div id="drift" class="drift">
+          <div class="rig"><img class="branch" src="/heard-a-birdy/assets/hawthorn-perch.webp" alt="" /><div id="perches"></div></div>
+          <div class="greeting"><h1 id="greeting"></h1><p id="sun"></p></div>
+          <div class="now"><p id="clock"></p><p id="today"></p></div>
+          <div class="aside"><p id="hint" class="hint">Press OK to look around</p><p>Example birds. Nothing is listening yet.</p></div>
+        </div>
+      </section>
+
+      <section id="arrival" class="screen" hidden>
+        <video id="film" muted playsinline preload="auto"></video><img id="still" alt="" hidden />
+        <p class="time"></p>
+        <p id="fact" class="fact"></p>
+      </section>
+
+      <section id="farm" class="screen" hidden>
+        <div id="world" class="world"><img alt="The painted map of Hooke Farm" data-src="img/map.webp" /><div id="pins"></div></div>
+        <p class="time"></p>
+        <article id="place" class="place" aria-live="polite"></article>
+      </section>
+
+      <section id="guide" class="screen dark" hidden>
+        <img id="guidePhoto" class="photo" alt="" />
+        <div class="shade"></div>
+        <div id="tabs" class="tabs"></div>
+        <div class="words" aria-live="polite">
+          <h2 id="species"></h2><p id="latin" class="latin"></p><p id="note" class="note"></p>
+          <button type="button" id="hear" class="ok" tabindex="-1"><b>OK</b>Hear it</button>
+        </div>
+        <div id="strip" class="strip"></div>
+        <p class="time"></p>
+        <p id="credit" class="credit"></p>
+      </section>
+
+      <section id="cams" class="screen dark" hidden>
+        <img id="camPhoto" class="photo" alt="" />
+        <div class="shade"></div>
+        <div class="words" aria-live="polite">
+          <h2 id="view"></h2><p id="viewNote" class="note"></p>
+          <button type="button" id="visit" class="ok" tabindex="-1"><b>OK</b>See a visit</button>
+        </div>
+        <div id="views" class="strip"></div>
+        <p class="time"></p>
+        <p id="camCredit" class="credit"></p>
+      </section>
+
+      <section id="day" class="screen" hidden>
+        <h2>Heard today</h2>
+        <p class="time"></p>
+        <div id="heard"></div>
+      </section>
+
+      <section id="alert" class="screen" hidden>
+        <img data-src="img/badger-night.webp" alt="A badger at the water’s edge, as an infrared camera might see it" />
+        <div class="words"><h2>Badger</h2><p class="note">By the water. This is an example of what a visit could look like.</p></div>
+        <p class="time"></p>
+      </section>
+
+      <nav id="menu" class="menu" aria-label="Main menu">
+        <button type="button" id="songSwitch" class="pill" tabindex="-1"></button>
+        <div id="tiles" class="tiles"></div>
+      </nav>
+      <button type="button" id="back" class="pill back" tabindex="-1">Back</button>
+    </main>
+    <noscript>This page needs JavaScript. The rest of the farm is at <a href="/">hooke.farm</a>.</noscript>
+
+    <script src="/data/field-guide/core.js"></script>
+    <script src="/data/field-guide/birds.js"></script>
+    <script src="/data/field-guide/mammals.js"></script>
+    <script src="/data/field-guide/amphibians-reptiles.js"></script>
+    <script src="/data/field-guide/butterflies-moths.js"></script>
+    <script src="/data/field-guide/insects.js"></script>
+    <script src="/data/field-guide/plants.js"></script>
+    <script src="/data/field-guide/fungi.js"></script>
+    <script src="/data/field-guide/birdsong.js"></script>
+    <script src="/data/field-guide/photos.js"></script>
+    <script src="/data/field-guide/by-feature.js"></script>
+    <script src="/heard-today.js"></script>
+    <script src="tv.js"></script>
+  </body>
+</html>

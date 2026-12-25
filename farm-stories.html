@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inside the farm — Hooke Farm Wilding</title>
+    <meta
+      name="description"
+      content="Films, articles and places from Hooke Farm: how the wilding started, wildlife and the land, and the Wilding Weekends."
+    />
+    <link rel="canonical" href="https://hooke.farm/farm-stories.html" />
+    <meta name="theme-color" content="#203e31" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
+    <link rel="icon" type="image/webp" href="/assets/sunflower.webp" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hooke Farm Wilding" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://hooke.farm/farm-stories.html" />
+    <meta property="og:title" content="Inside the farm — Hooke Farm Wilding" />
+    <meta property="og:description" content="Films, articles and places from Hooke Farm: how the wilding started, wildlife and the land, and the Wilding Weekends." />
+    <meta property="og:image" content="https://hooke.farm/assets/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://hooke.farm/assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Inside the farm — Hooke Farm Wilding" />
+    <meta name="twitter:description" content="Films, articles and places from Hooke Farm: how the wilding started, wildlife and the land, and the Wilding Weekends." />
+    <meta name="twitter:image" content="https://hooke.farm/assets/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
+    <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
+    <link rel="stylesheet" href="./inspiration.css?v=farm-1" />
+    <link rel="stylesheet" href="./farm-stories.css?v=farm-2" />
+    <script defer src="./wildlife.js?v=verge-2"></script>
+  </head>
+  <body class="page-content">
+    <a class="skip-link" href="#page-content">Skip to content</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="farm-brand" href="./index.html" aria-label="Hooke Farm Wilding home">
+          <img src="./assets/sunflower.webp" width="40" height="40" alt="" />
+          <span>Hooke Farm <i>Wilding</i></span>
+        </a>
+        <button class="btn topbar__menuBtn" id="navToggle" type="button" aria-label="Open menu" aria-controls="topbarNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span> Menu</button>
+        <nav class="topbar__actions" id="topbarNav" aria-label="Main navigation">
+          <a href="./index.html">Explore</a>
+          <a href="./content.html" aria-current="page">Discover</a>
+          <a href="./field-guide.html">Field guide</a>
+          <a href="./gallery.html">Gallery</a>
+          <a href="./projects/">Projects</a>
+          <a href="./guestbook.html">Guestbook</a>
+          <a href="./about.html">About</a>
+          <a class="nav-gift" href="./heard-a-birdy/" aria-label="Heard a Birdy — A gift for your garden" title="Heard a Birdy — A gift for your garden"><span aria-hidden="true">🎁</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content" class="collection-page">
+      <header class="collection-head">
+        <div class="wild-heading"><h1>Inside the <i>farm</i></h1></div>
+        <p>Films, field notes and places from Hooke Farm. <a href="./content.html">Back to Discover</a></p>
+      </header>
+
+      <div class="story-search" role="search">
+        <label for="storySearch">Search the farm stories</label>
+        <input id="storySearch" class="input" type="search" placeholder="Try scything or barn owls" />
+        <p id="storySearchStatus" role="status"></p>
+      </div>
+      <div id="storyGroups"></div>
+    </main>
+
+    <footer class="farm-footer" id="meadow-verge">
+      <div class="farm-footer__inner">
+        <a class="farm-brand" href="./index.html"><img src="./assets/sunflower.webp" width="34" height="34" alt="" /><span>Hooke Farm <i>Wilding</i></span></a>
+        <nav aria-label="Footer navigation"><a href="./index.html">Explore</a>
+          <a href="./content.html" aria-current="page">Discover</a>
+          <a href="./field-guide.html">Field guide</a>
+          <a href="./gallery.html">Gallery</a>
+          <a href="./projects/">Projects</a>
+          <a href="./guestbook.html">Guestbook</a>
+          <a href="./about.html">About</a></nav>
+        <a class="farm-footer__contact" href="mailto:julia@juliahailes.com">Contact the farm <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="videoModal" aria-label="Video player">
+      <div class="modal__header">
+        <div class="modal__title" id="videoModalTitle">Video</div>
+        <div class="video-modal__actions">
+          <a class="btn btn--ghost btn--small" id="videoModalOpen" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+          <button class="btn btn--ghost" id="videoModalClose" type="button">Close</button>
+        </div>
+      </div>
+      <div class="modal__body">
+        <div class="video-embed">
+          <iframe
+            id="videoFrame"
+            class="video-embed__frame"
+            title="YouTube video player"
+            referrerpolicy="strict-origin-when-cross-origin"
+            src="about:blank"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="caption muted" id="videoModalMeta"></div>
+      </div>
+    </dialog>
+
+    <script src="./data/content-data.js?v=farm-2"></script>
+    <script src="./content.js?v=farm-2"></script>
+    <script src="./nav.js?v=atlas-20261121"></script>
+  </body>
+</html>
+
+

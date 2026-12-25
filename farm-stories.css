@@ -1,0 +1,39 @@
+/* Farm films, articles and places: the first reel on Discover and the full page at farm-stories.html.
+   Builds on the reel, shelf and pick styles in inspiration.css. */
+.reel--farm { margin-top: clamp(40px, 5.4vw, 80px); }
+.reel__strip .pick--story { width: calc(var(--strip-height) * 16 / 9); max-width: 84vw; }
+
+.story-card { display: block; color: inherit; text-decoration: none; }
+.story-card:hover .pick__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.story-card:hover .pick__cover img { transform: scale(1.03); }
+.story-card:hover .pick__play { background: #fff1bf; }
+.story-card:focus-visible { outline: 3px solid var(--accent2); outline-offset: 5px; border-radius: 8px; }
+.story-card__summary { max-width: 52ch; margin: 8px 0 0; color: var(--muted); line-height: 1.5; }
+
+.story-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: clamp(20px, 2.4vw, 32px); }
+.story-search label { font-weight: 600; }
+.story-search .input { width: min(100%, 310px); }
+.story-search p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.shelf__stories {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(18px, 2.4vw, 36px); margin: 0; padding: 0; list-style: none;
+}
+.shelf__stories .pick__cover { aspect-ratio: 16 / 9; }
+.shelf__more { margin: 34px 0 0; }
+
+@media (min-width: 761px) {
+  .pick--lead { grid-column: 1 / -1; }
+  .pick--lead .story-card { display: grid; grid-template-columns: 1.7fr 1fr; align-items: center; gap: clamp(24px, 3.4vw, 52px); }
+  .pick--lead .pick__title { margin: 0; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.04; }
+  .pick--lead .pick__credit { margin-top: 10px; font-size: 14px; }
+  .pick--lead .story-card__summary { margin-top: 16px; font-size: 18px; }
+}
+/* On phones the stories stack as short rows, so the page doesn't become an endless column of pictures. */
+@media (max-width: 760px) {
+  .shelf__stories { grid-template-columns: 1fr; gap: 20px; }
+  .shelf__stories .pick:not(.pick--lead) .story-card { display: grid; grid-template-columns: 42% 1fr; gap: 14px; align-items: center; }
+  .shelf__stories .pick:not(.pick--lead) .pick__cover { aspect-ratio: 4 / 3; }
+  .shelf__stories .pick:not(.pick--lead) .pick__title { margin: 0; font-size: 22px; }
+  .shelf__stories .pick:not(.pick--lead) .pick__play { left: 8px; bottom: 8px; width: 34px; height: 34px; font-size: 12px; }
+  .shelf__stories .pick:not(.pick--lead) .story-card__summary { margin-top: 4px; font-size: 14px; line-height: 1.4; }
+}
