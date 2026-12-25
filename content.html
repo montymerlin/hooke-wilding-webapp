@@ -34,9 +34,10 @@
     <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
-    <link rel="stylesheet" href="./discover.css?v=stories-4" />
-    <link rel="stylesheet" href="./inspiration.css?v=reel-1" />
-    <link rel="stylesheet" href="./nature-news.css?v=news-2" />
+    <link rel="stylesheet" href="./discover.css?v=farm-1" />
+    <link rel="stylesheet" href="./inspiration.css?v=farm-1" />
+    <link rel="stylesheet" href="./farm-stories.css?v=farm-2" />
+    <link rel="stylesheet" href="./nature-news.css?v=news-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
   <body class="page-content">
@@ -78,62 +79,40 @@
         <img class="lead-film__photo" src="./assets/discover/wilding-weekend-meadow.webp" alt="Visitors follow a path through tall grasses and wildflowers during the 2024 Wilding Weekend." fetchpriority="high" width="1024" height="768" />
       </section>
 
-      <div class="story-shelves">
-        <section class="story-shelf" aria-labelledby="talksHeading">
-          <span class="story-label">Talks &amp; films</span>
-          <h2 id="talksHeading">Out in the field</h2>
-          <ul class="story-picks" id="talkPicks"></ul>
-        </section>
-        <section class="story-shelf" aria-labelledby="writingHeading">
-          <span class="story-label">Articles</span>
-          <h2 id="writingHeading">Julia’s field notes</h2>
-          <ul class="story-picks" id="articlePicks"></ul>
-        </section>
-      </div>
-
-      <section class="news-latest" aria-labelledby="newsTitle">
-        <div class="news-latest__head">
-          <h2 id="newsTitle">Nature <i>news</i></h2>
-          <a href="./nature-news.html">All the nature news <span aria-hidden="true">→</span></a>
+      <section class="reel reel--farm" id="farm-stories" aria-labelledby="farmStoriesTitle">
+        <div class="reel__head">
+          <h2 id="farmStoriesTitle">Inside the <i>farm</i></h2>
+          <div class="reel__arrows">
+            <button type="button" aria-label="Back through the farm stories">←</button>
+            <button type="button" aria-label="More farm stories">→</button>
+          </div>
         </div>
-        <ul class="news-latest__list" id="newsLatest"></ul>
+        <ul class="reel__strip" id="farmReel"></ul>
+        <p class="reel__more"><a href="./farm-stories.html">See all the farm stories <span aria-hidden="true">→</span></a></p>
       </section>
 
       <section class="reel" id="inspiration" aria-labelledby="inspirationTitle">
         <div class="reel__head">
-          <h2 id="inspirationTitle">Beyond the <i>farm gate</i></h2>
+          <h2 id="inspirationTitle">Beyond the <i>farm</i></h2>
           <div class="reel__arrows">
-            <button id="reelPrevious" type="button" aria-label="Back through the films and books">←</button>
-            <button id="reelNext" type="button" aria-label="More films and books">→</button>
+            <button type="button" aria-label="Back through the films and books">←</button>
+            <button type="button" aria-label="More films and books">→</button>
           </div>
         </div>
         <ul class="reel__strip" id="inspirationReel"></ul>
         <p class="reel__more"><a href="./inspiration.html">See all the films and books <span aria-hidden="true">→</span></a></p>
       </section>
 
-      <section class="story-archive" aria-labelledby="archiveTitle">
-        <div class="archive-head">
-          <h2 id="archiveTitle">The story archive</h2>
-          <label class="field"><span class="field__label">Search stories</span>
-            <input id="contentSearch" class="input" type="search" placeholder="Try scything or barn owls" />
-          </label>
-        </div>
-        <details class="archive-filters">
-          <summary>Filter and sort stories</summary>
-          <div class="archive-fields">
-            <div><span class="field__label" id="typesLabel">Format</span><div class="taglist" id="contentTypes" role="group" aria-labelledby="typesLabel"></div></div>
-            <div><span class="field__label" id="tagsLabel">Topics</span><div class="taglist" id="contentTags" role="group" aria-labelledby="tagsLabel"></div></div>
-            <div class="archive-dates">
-              <label class="field"><span class="field__label">From</span><input id="dateFrom" class="input" type="date" /></label>
-              <label class="field"><span class="field__label">To</span><input id="dateTo" class="input" type="date" /></label>
-              <label class="field"><span class="field__label">Sort</span><select id="contentSort" class="input">
-                <option value="date_desc">Newest first</option><option value="date_asc">Oldest first</option><option value="title_asc">Title A to Z</option>
-              </select></label>
-            </div>
+      <section class="reel" id="local-news" aria-labelledby="newsTitle">
+        <div class="reel__head">
+          <h2 id="newsTitle">Local <i>news</i></h2>
+          <div class="reel__arrows">
+            <button type="button" aria-label="Back through the local news">←</button>
+            <button type="button" aria-label="More local news">→</button>
           </div>
-        </details>
-        <div class="archive-status"><span id="contentMeta" role="status"></span><button class="btn btn--small btn--ghost" id="contentClear" type="button" hidden>Clear filters</button></div>
-        <ul id="contentGrid" class="archive-list"></ul>
+        </div>
+        <ul class="reel__strip reel__strip--news" id="newsLatest"></ul>
+        <p class="reel__more"><a href="./nature-news.html">See all the local news <span aria-hidden="true">→</span></a></p>
       </section>
     </main>
 
@@ -175,12 +154,13 @@
       </div>
     </dialog>
 
-    <script src="./data/content-data.js?v=stories-4"></script>
-    <script src="./content.js?v=stories-4"></script>
+    <script src="./data/content-data.js?v=farm-2"></script>
+    <script src="./content.js?v=farm-2"></script>
     <script src="./data/nature-news.js?v=2026-12-24b"></script>
-    <script src="./nature-news.js?v=news-2"></script>
+    <script src="./nature-news.js?v=news-3"></script>
     <script src="./data/inspiration-data.js?v=reel-1"></script>
-    <script src="./inspiration.js?v=reel-1"></script>
+    <script src="./inspiration.js?v=farm-1"></script>
+    <script src="./reel.js?v=farm-2"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>
