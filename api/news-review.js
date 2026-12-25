@@ -6,7 +6,7 @@ import { store, readApproved, updateApproved, briefPath, NEWS_PATH } from "./_li
 import { escapeHtml as e, isId, reviewPage, verify } from "./_lib/guestbook.js";
 import { formatDay } from "./_lib/news.js";
 
-const page = (title, body, status) => reviewPage(title, body, status, { name: "Nature news", href: "/nature-news.html" });
+const page = (title, body, status) => reviewPage(title, body, status, { name: "Local news", href: "/nature-news.html" });
 
 export async function GET(request) {
   const url = new URL(request.url);
