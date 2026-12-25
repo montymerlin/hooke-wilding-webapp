@@ -2536,5 +2536,379 @@ window.__FIELD_GUIDE_PHOTOS__ = {
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAutographa_gamma_1.JPG"
   }
+ ],
+ "essex-skipper": [
+  {
+   "src": "assets/field-guide/photos/essex-skipper-1.webp",
+   "label": "Black antenna tips",
+   "caption": "",
+   "alt": "Side view of an orange skipper feeding on a thistle, with a black tip under each antenna.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEssex_Skipper_%28Thymelicus_lineola%29_Sweden.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/essex-skipper-2.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "A small orange skipper with thin black wing edges, resting on a leaf.",
+   "artist": "Quartl",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThymelicus_lineola_qtl1.jpg"
+  }
+ ],
+ "brown-argus": [
+  {
+   "src": "assets/field-guide/photos/brown-argus-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "A chocolate-brown butterfly with orange spots along its white-edged wings, on a yellow flower.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABrown_argus_%28Aricia_agestis%29_male_2.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/brown-argus-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Closed wings, pale grey-brown with orange spots and ringed black ones, on a thistle.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABrown_argus_%28Aricia_agestis%29_male_underside_Istria.jpg"
+  }
+ ],
+ "purple-hairstreak": [
+  {
+   "src": "assets/field-guide/photos/purple-hairstreak-1.webp",
+   "label": "Male, in Dorset",
+   "caption": "",
+   "alt": "A small dark butterfly on a leaf with a purple sheen on its half-open wings.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANeozephyrus_quercus_%28Purple_hairstreak%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/purple-hairstreak-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Closed grey wings with a jagged white line and an orange eyespot near the tail.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANeozephyrus_quercus_%28Purple_hairstreak%29_male_underside_2.jpg"
+  }
+ ],
+ "small-heath": [
+  {
+   "src": "assets/field-guide/photos/small-heath-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A closed-winged butterfly in grass, with an orange forewing and one black eyespot.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASmall_heath_butterfly_%28Coenonympha_pamphilus%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/small-heath-2.webp",
+   "label": "On a flower",
+   "caption": "",
+   "alt": "A small orange and grey butterfly feeding on a pink flower with its wings closed.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASmall_heath_%28Coenonympha_pamphilus%29_underside_Italy.jpg"
+  }
+ ],
+ "green-hairstreak": [
+  {
+   "src": "assets/field-guide/photos/green-hairstreak-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A bright green butterfly with closed wings among green leaves.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGreen_hairstreak_%28Callophrys_rubi%29_3.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/green-hairstreak-2.webp",
+   "label": "On a leaf",
+   "caption": "",
+   "alt": "A bright green butterfly on a leaf against a blue sky.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGreen_hairstreak_%28Callophrys_rubi%29.jpg"
+  }
+ ],
+ "dingy-skipper": [
+  {
+   "src": "assets/field-guide/photos/dingy-skipper-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "A brown and grey butterfly basking flat on dry, cracked earth.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADingy_skipper_%28Erynnis_tages%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/dingy-skipper-2.webp",
+   "label": "At Cerne Abbas, Dorset",
+   "caption": "",
+   "alt": "A small brown butterfly on yellow flowers.",
+   "artist": "Ian Kirk from Broadstone, Dorset, UK",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ADingy_Skipper%2C_Cerna_Abbas%2C_Dorset._%288988626659%29.jpg"
+  }
+ ],
+ "grizzled-skipper": [
+  {
+   "src": "assets/field-guide/photos/grizzled-skipper-1.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "A small dark butterfly with crisp white squares, basking on dead stems.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrizzled_skipper_%28Pyrgus_malvae%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/grizzled-skipper-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "The brown and white chequered underside of a small butterfly on a bramble leaf.",
+   "artist": "gailhampshire from Cradley, Malvern, U.K",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrizzled_Skipper_Pyrgus_malvae_%2844989328774%29.jpg"
+  }
+ ],
+ "wall-brown": [
+  {
+   "src": "assets/field-guide/photos/wall-brown-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "A golden orange butterfly with brown bands and black eyespots, basking on stones.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWall_%28Lasiommata_megera%29_male_Italy.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/wall-brown-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "Closed wings, mottled brown and beige with a row of small eyespots, on bare ground.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWall_%28Lasiommata_megera%29_female_underside.jpg"
+  }
+ ],
+ "white-letter-hairstreak": [
+  {
+   "src": "assets/field-guide/photos/white-letter-hairstreak-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "Closed brown wings with a thin white W, an orange band and a short tail.",
+   "artist": "Alastair Rae from London, United Kingdom",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWhite-letter_Hairstreak_%2814645623772%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/white-letter-hairstreak-2.webp",
+   "label": "At Alners Gorse, Dorset",
+   "caption": "",
+   "alt": "A small brown butterfly on a head of white flowers.",
+   "artist": "Michael Garlick",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAlners_Gorse_Butterfly_Reserve%2C_White_Letter_Hairstreak_%27Satyrium_w-album%27_-_geograph.org.uk_-_7567442.jpg"
+  }
+ ],
+ "white-admiral": [
+  {
+   "src": "assets/field-guide/photos/white-admiral-1.webp",
+   "label": "On bramble",
+   "caption": "",
+   "alt": "A dark brown butterfly with a white band across its open wings, on a bramble leaf.",
+   "artist": "Bouke ten Cate",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKleine_ijsvogelvlinder_-_white_admiral_-_Limenitis_camilla.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/white-admiral-2.webp",
+   "label": "Underside",
+   "caption": "",
+   "alt": "The orange-brown and white underside of a butterfly hanging from a burdock flower.",
+   "artist": "Christian Pirkl",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALimenitis_camilla_CF9A6615.jpg"
+  }
+ ],
+ "clouded-yellow": [
+  {
+   "src": "assets/field-guide/photos/clouded-yellow-1.webp",
+   "label": "Male",
+   "caption": "",
+   "alt": "A yellow butterfly with closed wings and a red-ringed white spot, on a purple flower.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AClouded_yellow_%28Colias_croceus%29_male.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/clouded-yellow-2.webp",
+   "label": "Female",
+   "caption": "",
+   "alt": "A yellow butterfly with closed wings feeding on a yellow flower.",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AClouded_yellow_%28Colias_croceus%29_female_underside.jpg"
+  }
+ ],
+ "narrow-bordered-bee-hawk-moth": [
+  {
+   "src": "assets/field-guide/photos/narrow-bordered-bee-hawk-moth-1.webp",
+   "label": "Feeding",
+   "caption": "",
+   "alt": "A furry golden moth with clear wings feeding on a pink flower.",
+   "artist": "Bernard DUPONT from FRANCE",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANarrow-bordered_Bee_Hawkmoth_%28Hemaris_tityus%29_%2814035873268%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/narrow-bordered-bee-hawk-moth-2.webp",
+   "label": "Hovering",
+   "caption": "",
+   "alt": "A moth like a bumblebee hovering beside purple flowers.",
+   "artist": "Bernard DUPONT from FRANCE",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANarrow-bordered_Bee_Hawkmoth_%28Hemaris_tityus%29_on_Meadow_Sage_%28Salvia_pratensis%29_%2814162449095%29.jpg"
+  }
+ ],
+ "forester": [
+  {
+   "src": "assets/field-guide/photos/forester-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A shining blue-green moth with dark, feathery antennae on a grass stem.",
+   "artist": "Krzysztof Golik",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAdscita_statices_in_Aveyron_%283%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/forester-2.webp",
+   "label": "Two on ragwort",
+   "caption": "",
+   "alt": "Two shining blue-green moths on yellow ragwort flowers.",
+   "artist": "Puusterke",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AArtenvielfalt_im_LSG_Oldhorster_Moor_08.jpg"
+  }
+ ],
+ "chimney-sweeper": [
+  {
+   "src": "assets/field-guide/photos/chimney-sweeper-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A sooty black moth with a fine white edge at its wing tips, resting in grass.",
+   "artist": "janetgraham84new",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOdezia_atrata%2C_Chimney_Sweeper%2C_Minera%2C_North_Wales%2C_June_2019.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/chimney-sweeper-2.webp",
+   "label": "Wings open",
+   "caption": "",
+   "alt": "A black moth with open wings on a grass stem.",
+   "artist": "Pavel Kirillov from St.Petersburg, Russia",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AChimney_Sweeper_%28Odezia_atrata%29_%289116170305%29.jpg"
+  }
+ ],
+ "jersey-tiger": [
+  {
+   "src": "assets/field-guide/photos/jersey-tiger-1.webp",
+   "label": "Hindwings showing",
+   "caption": "",
+   "alt": "A moth with cream-striped black forewings and orange hindwings with black spots, on pink flowers.",
+   "artist": "Andreas Eichler",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2014.08.09.-06-Oberkirch--Russischer_Baer.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/jersey-tiger-2.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A black and cream striped moth on a purple flower, with a little red showing.",
+   "artist": "Ermell",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARussischer_B%C3%A4r_Euplagia_quadripunctaria-20190808-RM-171229.jpg"
+  }
+ ],
+ "lunar-hornet-moth": [
+  {
+   "src": "assets/field-guide/photos/lunar-hornet-moth-1.webp",
+   "label": "Adult",
+   "caption": "",
+   "alt": "A moth banded in yellow and dark brown like a hornet, with clear wings, on bark.",
+   "artist": "Ben Sale",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASesia_bembeciformis_-_Ben_Sale_-_2020_%2850334917761%29.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/lunar-hornet-moth-2.webp",
+   "label": "From above",
+   "caption": "",
+   "alt": "A hornet-like moth seen from above, with a yellow collar and long dark antennae.",
+   "artist": "Ben Sale",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASesia_bembeciformis_-_Ben_Sale_-_2020_%2850334918056%29.jpg"
+  }
+ ],
+ "clifden-nonpareil": [
+  {
+   "src": "assets/field-guide/photos/clifden-nonpareil-1.webp",
+   "label": "Blue underwing showing",
+   "caption": "",
+   "alt": "A large grey moth on bark at night with a band of violet blue across its black hindwings.",
+   "artist": "Enrico Tomschke",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACatocala_fraxini_49101619.jpg"
+  },
+  {
+   "src": "assets/field-guide/photos/clifden-nonpareil-2.webp",
+   "label": "At rest",
+   "caption": "",
+   "alt": "A large mottled grey moth resting on stone, with its hindwings hidden.",
+   "artist": "Ben Sale from Stevenage, UK",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABlue_Underwing_%2852371633417%29.jpg"
+  }
  ]
 };
