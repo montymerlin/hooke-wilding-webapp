@@ -36,6 +36,8 @@
     {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://hooke.farm/#website", "url": "https://hooke.farm/", "name": "Hooke Farm Wilding", "description": "Explore the wilding at Hooke Farm. Discover what’s changing on the land, browse the gallery and field guide to its plants and animals, and leave a note in the guestbook.", "inLanguage": "en-GB", "publisher": {"@id": "https://hooke.farm/#farm"}}, {"@type": "Place", "@id": "https://hooke.farm/#farm", "name": "Hooke Farm", "description": "A farm in West Dorset where nine acres have been given over to wilding.", "address": {"@type": "PostalAddress", "addressLocality": "Hooke", "addressRegion": "Dorset", "addressCountry": "GB"}}]}
     </script>
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./subscribe.css?v=1" />
+    <script defer src="./subscribe.js?v=1"></script>
     <link rel="stylesheet" href="./feature-view.css?v=field-guide-links" />
     <link rel="stylesheet" href="./arrival.css?v=mobile-audit" />
     <script src="./arrival.js?v=atlas-controls"></script>
@@ -180,6 +182,16 @@
         <div class="grid" id="grid" aria-live="polite"></div>
       </section>
     </main>
+
+    <section class="subscribe" id="subscribe" aria-labelledby="subscribeTitle">
+      <div class="subscribe__inner">
+        <div class="subscribe__words">
+          <h2 id="subscribeTitle">News from the <i>farm</i></h2>
+          <p>Julia’s new stories and wildlife news from around Hooke, sent to your inbox now and then.</p>
+        </div>
+        <div data-subscribe></div>
+      </div>
+    </section>
 
     <footer class="farm-footer" id="meadow-verge">
       <div class="farm-footer__inner">

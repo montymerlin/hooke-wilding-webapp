@@ -33,6 +33,8 @@
     <meta name="twitter:image" content="https://hooke.farm/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./subscribe.css?v=1" />
+    <script defer src="./subscribe.js?v=1"></script>
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
     <link rel="stylesheet" href="./nature-news.css?v=news-2" />
     <script defer src="./wildlife.js?v=verge-2"></script>
@@ -72,6 +74,16 @@
         <p>An AI assistant finds these stories in public sources and writes the summaries. A person at Hooke approves each one before it appears. If something looks wrong, please <a href="mailto:julia@juliahailes.com">tell us</a>.</p>
       </aside>
     </main>
+
+    <section class="subscribe" id="subscribe" aria-labelledby="subscribeTitle">
+      <div class="subscribe__inner">
+        <div class="subscribe__words">
+          <h2 id="subscribeTitle">Local news by <i>email</i></h2>
+          <p>Rivers, wildlife and farming around Hooke, along with Julia’s new stories from the farm.</p>
+        </div>
+        <div data-subscribe></div>
+      </div>
+    </section>
 
     <footer class="farm-footer" id="meadow-verge">
       <div class="farm-footer__inner">
