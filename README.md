@@ -29,6 +29,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - Click map pins or cards to open a feature.
   - Search and tag filters sit in the Wilding features header above the full-width card grid.
   - The farm map opens full screen with pins, zoom and tour controls. Portrait screens open on a pannable view, with Fit map available to show the whole painting.
+  - "Show who's missing" puts six lost or returning animals on the farm map, in pencil. They are listed in `missing.js`, with pictures in `assets/explore/missing/` (`<id>.webp` in colour and `<id>-pencil.webp`). When one comes back to Hooke, add `back: true` to it and it stays painted.
   - “Tour” mode steps through pinned features.
   - Opening or reloading Explore directly plays a full-window meadow entrance. Internal navigation, feature links and reduced motion open straight on the map. “Replay meadow entrance” and `?entrance=replay` also work with reduced motion, showing a still meadow that visitors can dismiss.
   - Feature readers support enlargement, the original board and transcript, seasonal notes and photos. Link directly to a feature with `?feature=the-bat-egg`. Browser Back returns to Explore.
@@ -176,6 +177,7 @@ The gallery grid and the Explore feature cards show small WebP copies from `asse
 
 - `tools/fetch_field_guide_photos.py` downloads the Commons photos listed in `tools/field_guide_photos.json`, saves resized copies to `assets/field-guide/photos/` and writes `data/field-guide/photos.js` with each author and licence. Name species ids to fetch only those. Choose photos by hand: open-licensed, of the right species, ideally wild and in Britain.
 - `tools/import_heard_a_bird.py /path/to/heard-a-bird` copies bird paintings, song clips and facts from a Heard a Bird checkout and writes `data/field-guide/birdsong.js`.
+- Species without a Heard a Bird painting can have their own illustration: add a `painting` (`src`, `alt`, `artist` for the credit line) to the species record, as in `data/field-guide/lost-returning.js`.
 - `node tools/build_field_guide_links.cjs` rebuilds `data/field-guide/by-feature.js` after species, features or photos change.
 
 ```bash
