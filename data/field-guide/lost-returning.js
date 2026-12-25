@@ -4,13 +4,20 @@
 //   lost    when and why it went
 //   now     where the nearest ones are today
 //   needs   what it would take at Hooke
+// `onFarmMap` links the page to the animal's place on the farm map (missing.js).
 window.__FIELD_GUIDE__.species.push(...[
  {
   "id": "water-vole",
   "commonName": "Water vole",
   "scientificName": "Arvicola amphibius",
+  "painting": {
+   "src": "assets/field-guide/paintings/water-vole.webp",
+   "alt": "A painted illustration of a water vole nibbling a green rush, on a turquoise brushstroke",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "mammals",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Britain has lost around 90% of its water voles since the 1970s, to American mink and to the loss of soft, plant-filled banks.",
@@ -58,8 +65,14 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "hazel-dormouse",
   "commonName": "Hazel dormouse",
   "scientificName": "Muscardinus avellanarius",
+  "painting": {
+   "src": "assets/field-guide/paintings/hazel-dormouse.webp",
+   "alt": "A painted illustration of a golden hazel dormouse climbing a hazel twig, on a dusk-blue brushstroke",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "mammals",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Numbers in Britain fell by 70% between 2000 and 2022, as hedges were cut hard and woods grew dark and cut off from each other.",
@@ -140,8 +153,14 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "beaver",
   "commonName": "Eurasian beaver",
   "scientificName": "Castor fiber",
+  "painting": {
+   "src": "assets/field-guide/paintings/beaver.webp",
+   "alt": "A painted illustration of a beaver holding a willow twig, on an ochre brushstroke",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "mammals",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "returning",
    "lost": "Hunted to extinction in Britain by the 16th century, for its fur, meat and scent glands.",
@@ -262,8 +281,14 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "common-crane",
   "commonName": "Common crane",
   "scientificName": "Grus grus",
+  "painting": {
+   "src": "assets/field-guide/paintings/common-crane.webp",
+   "alt": "A painted illustration of a common crane walking in front of a coral circle",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "birds",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "returning",
    "lost": "Stopped breeding in Britain about 400 years ago, after the marshes were drained and the birds were hunted for feasts.",
@@ -494,9 +519,15 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "marsh-fritillary",
   "commonName": "Marsh fritillary",
   "scientificName": "Euphydryas aurinia",
+  "painting": {
+   "src": "assets/field-guide/paintings/marsh-fritillary.webp",
+   "alt": "A painted illustration of a marsh fritillary with open wings on a devil's-bit scabious flower",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "butterflies-moths",
   "kind": "butterfly",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Its numbers in England have fallen by more than half since 1982, as flower-rich damp grassland was ploughed, drained or left ungrazed.",
@@ -598,8 +629,14 @@ window.__FIELD_GUIDE__.species.push(...[
   "id": "glow-worm",
   "commonName": "Glow-worm",
   "scientificName": "Lampyris noctiluca",
+  "painting": {
+   "src": "assets/field-guide/paintings/glow-worm.webp",
+   "alt": "A painted illustration of a glow-worm on a grass stem at night, with the tip of its tail glowing green",
+   "artist": "Illustration made with AI in the style of the Heard a Bird paintings"
+  },
   "group": "insects",
   "range": "lost",
+  "onFarmMap": true,
   "returning": {
    "status": "hanging-on",
    "lost": "Fading from the countryside as grass is mown too often and night-time lights hide the females' glow.",

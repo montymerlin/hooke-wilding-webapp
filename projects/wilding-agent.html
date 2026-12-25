@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Hooke wilding agent — Hooke Farm Wilding</title>
+    <meta
+      name="description"
+      content="An idea for an AI that would read the small print of local decisions near Hooke, so that people who care about wild places can speak up in time."
+    />
+    <link rel="canonical" href="https://hooke.farm/projects/wilding-agent.html" />
+    <meta name="theme-color" content="#131f2d" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
+    <link rel="icon" type="image/webp" href="/assets/sunflower.webp" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hooke Farm Wilding" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://hooke.farm/projects/wilding-agent.html" />
+    <meta property="og:title" content="The Hooke wilding agent — Hooke Farm Wilding" />
+    <meta property="og:description" content="An idea for an AI that would read the small print of local decisions near Hooke, so that people who care about wild places can speak up in time." />
+    <meta property="og:image" content="https://hooke.farm/assets/projects/og-wilding-agent.jpg" />
+    <meta property="og:image:secure_url" content="https://hooke.farm/assets/projects/og-wilding-agent.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A painted barn owl standing on a pile of papers, beside the words The Hooke wilding agent." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Hooke wilding agent — Hooke Farm Wilding" />
+    <meta name="twitter:description" content="An idea for an AI that would read the small print of local decisions near Hooke, so that people who care about wild places can speak up in time." />
+    <meta name="twitter:image" content="https://hooke.farm/assets/projects/og-wilding-agent.jpg" />
+    <meta name="twitter:image:alt" content="A painted barn owl standing on a pile of papers, beside the words The Hooke wilding agent." />
+    <link rel="stylesheet" href="/styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="/wildlife.css?v=verge-3" />
+    <link rel="stylesheet" href="/projects/story.css?v=4" />
+    <link rel="stylesheet" href="/projects/agent.css?v=4" />
+    <noscript><link rel="stylesheet" href="/projects/plain.css?v=4" /></noscript>
+    <script defer src="/wildlife.js?v=verge-2"></script>
+    <script defer src="/data/projects-data.js?v=4"></script>
+    <script defer src="/projects/story.js?v=4"></script>
+    <script defer src="/projects/papers.js?v=1"></script>
+    <script defer src="/projects/agent.js?v=5"></script>
+    <script defer src="/nav.js?v=atlas-20261121"></script>
+  </head>
+  <body class="story story--night" data-project="wilding-agent">
+    <a class="skip-link" href="#story">Skip to content</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="farm-brand" href="/index.html" aria-label="Hooke Farm Wilding home">
+          <img src="/assets/sunflower.webp" width="40" height="40" alt="" />
+          <span>Hooke Farm <i>Wilding</i></span>
+        </a>
+        <button class="btn topbar__menuBtn" id="navToggle" type="button" aria-label="Open menu" aria-controls="topbarNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span> Menu</button>
+        <nav class="topbar__actions" id="topbarNav" aria-label="Main navigation">
+          <a href="/index.html">Explore</a>
+          <a href="/content.html">Discover</a>
+          <a href="/field-guide.html">Field guide</a>
+          <a href="/gallery.html">Gallery</a>
+          <a href="/projects/" aria-current="page">Projects</a>
+          <a href="/guestbook.html">Guestbook</a>
+          <a href="/about.html">About</a>
+          <a class="nav-gift" href="/heard-a-birdy/" aria-label="Heard a Birdy — A gift for your garden" title="Heard a Birdy — A gift for your garden"><span aria-hidden="true">🎁</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="story">
+      <section class="opening" data-scene="opening" data-measure="pass">
+        <div class="opening__art" aria-hidden="true">
+          <div class="opening__owl">
+            <img src="/assets/projects/agent/owl.webp" width="1100" height="1183" alt="" />
+            <svg viewBox="0 0 520 140"><rect x="24" y="118" width="470" height="13" rx="1.5" fill="#cdbf98" transform="rotate(0.4 260 118)"/><rect x="6" y="104" width="486" height="13" rx="1.5" fill="#e4d9b8" transform="rotate(-0.5 260 104)"/><rect x="40" y="91" width="440" height="13" rx="1.5" fill="#d6c9a3" transform="rotate(0.7 260 91)"/><rect x="18" y="78" width="478" height="13" rx="1.5" fill="#efe6cd" transform="rotate(-0.2 260 78)"/><rect x="52" y="65" width="420" height="13" rx="1.5" fill="#d9cca7" transform="rotate(0.9 260 65)"/><rect x="30" y="51" width="452" height="13" rx="1.5" fill="#eadfc0" transform="rotate(-0.8 260 51)"/><rect x="46" y="37" width="430" height="13" rx="1.5" fill="#f3ebd4" transform="rotate(0.3 260 37)"/></svg>
+          </div>
+        </div>
+        <div class="wrap">
+          <p class="crumb"><a href="/projects/">Projects</a><span class="stage-mark" data-stage-mark>Exploring</span></p>
+          <h1>The Hooke <i>wilding agent</i></h1>
+          <p class="opening__lede">An idea for an AI that would read the small print of local decisions, so that people who care about wild places can speak up in time.</p>
+        </div>
+      </section>
+
+      <section class="scene papers" data-scene="papers" style="--length: 900" aria-label="How it would work">
+        <div class="scene__stage">
+          <canvas class="papers__air" aria-hidden="true"></canvas>
+          <div class="papers__copy">
+            <ol class="steps">
+              <li data-at="0 .17">
+                <h2>It all happens on paper first</h2>
+                <p>Planning applications. Council papers. Consultations. Questions in Parliament. It’s all public, but few of us have the time to read it.</p>
+              </li>
+              <li data-at=".21 .37">
+                <h2>It would notice</h2>
+                <p>Most pages would have nothing to do with this valley. A few would, and some of those have a closing date.</p>
+              </li>
+              <li data-at=".41 .66">
+                <h2>It would check, then draft</h2>
+                <p>It would go back to the source, read it again, and write one short page. The page would say what’s happening, and what the other side would say.</p>
+              </li>
+              <li data-at=".70 .83">
+                <h2>A person would decide</h2>
+                <p>Change it, cross things out, or put it on the fire. Nothing would leave without a person choosing to send it.</p>
+              </li>
+              <li data-at=".87 1">
+                <h2>Then it would go in your name</h2>
+                <p>It would be your letter, sent by you, and it would say that AI had helped.</p>
+              </li>
+            </ol>
+          </div>
+          <article class="sheet" aria-label="An example of one page it might write">
+            <div class="sheet__page">
+              <p class="sheet__label">Example</p>
+              <h3>The county’s plan for land and building is coming up for comment</h3>
+              <p><b>What’s happening</b> Dorset Council expects to open the next consultation on its Local Plan in March or April 2027.</p>
+              <p><b>Why it matters here</b> The county now has a 10-year nature recovery strategy. This is a chance to ask how much weight the plan will give it.</p>
+              <p><b>The other side</b> Dorset also needs homes and working farms, and a good response would say how nature recovery fits with both.</p>
+              <p><b>What you could do</b> Read a one-page draft in February, change what you like, and send it yourself if you agree with it.</p>
+              <p class="sheet__sources"><b>Sources</b> <a href="https://moderngov.dorsetcouncil.gov.uk/documents/s53355/Dorset%20Council%20Local%20Plan%20-%20Appendix%201%20Indicative%20Local%20Plan%20Timetable.pdf">The council’s timetable</a> and <a href="https://www.dorsetcouncil.gov.uk/news/dorset-unites-to-launch-landmark-local-nature-recovery-strategy-">the strategy announcement</a>. Dates are indicative.</p>
+              <svg class="sheet__mark" viewBox="0 0 60 40" aria-hidden="true"><path pathLength="1" d="M56 8C38 6 22 12 6 26M6 26l4-13M6 26l14-3" /></svg>
+              <svg class="sheet__sign" viewBox="0 0 118 44" aria-hidden="true"><path pathLength="1" d="M4 33C14 8 24 2 24 12S10 38 18 36s12-18 18-17-6 15 1 15 9-13 15-13-3 13 4 13 8-15 14-14-3 14 5 13 20-10 35-13" /></svg>
+              <img class="sheet__owl" src="/assets/projects/agent/owl.webp" width="1000" height="1183" alt="" />
+              <p class="sheet__note" aria-hidden="true">say more about the hedges</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="apart" aria-labelledby="apartHeading">
+        <h2 class="story-h2 wrap" id="apartHeading">Two parts, <i>kept apart</i></h2>
+        <div class="apart__halves">
+          <div class="apart__half apart__half--known">
+            <h3>What’s known about the valley</h3>
+            <p>Records, dates, maps and sources, laid out plainly. This part would be for everyone, including people who disagree with us.</p>
+          </div>
+          <div class="apart__half apart__half--case">
+            <h3>The case for wilding</h3>
+            <p>This part would take a side, and say so. It would help people argue for more room for wild things.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rules" aria-labelledby="rulesHeading">
+        <div class="wrap">
+          <h2 id="rulesHeading">Rules it would have to keep</h2>
+          <ul>
+            <li data-words>It would never pretend to be a person, or a crowd.</li>
+            <li data-words>It would never send or post anything by itself.</li>
+            <li data-words>It would always say when AI had helped.</li>
+            <li data-words>It would argue about issues, never for or against a party or a candidate.</li>
+            <li data-words>It would keep no notes on anybody’s politics.</li>
+            <li data-words>It would put the strongest case against itself, fairly.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tell wrap" aria-label="Tell us">
+        <p>For it, against it, or worried by it? <a href="/guestbook.html">Tell us in the guestbook.</a></p>
+      </section>
+
+      <section class="sources wrap" aria-label="Sources and picture credits">
+        <details>
+          <summary>Where the facts come from</summary>
+          <ul>
+            <li><a href="https://www.dorsetcouncil.gov.uk/news/dorset-unites-to-launch-landmark-local-nature-recovery-strategy-">Dorset’s Local Nature Recovery Strategy</a>, Dorset Council, 26 March 2026</li>
+            <li><a href="https://moderngov.dorsetcouncil.gov.uk/documents/s53355/Dorset%20Council%20Local%20Plan%20-%20Appendix%201%20Indicative%20Local%20Plan%20Timetable.pdf">Local Plan timetable</a>, Dorset Council. The dates are indicative and reviewed every month</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Who made the pictures</summary>
+          <ul>
+            <li>The barn owl was drawn by Edward Lear for John Gould’s <i>The Birds of Europe</i>, 1832 to 1837. It’s out of copyright, and the scan is on <a href="https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIBarn_Owl.jpg">Wikimedia Commons</a>. We cut the owl from the page and sat it on a pile of papers.</li>
+            <li>The falling papers are drawn by the page as you scroll. Only the example is based on real documents.</li>
+          </ul>
+        </details>
+      </section>
+
+      <a class="next-project next-project--birdy" href="/projects/heard-a-birdy.html">
+        <span class="wrap" style="display:grid"><span>The next project</span><strong>Heard <i>a Birdy</i> <b aria-hidden="true">→</b></strong></span>
+      </a>
+    </main>
+
+    <footer class="farm-footer" id="meadow-verge">
+      <div class="farm-footer__inner">
+        <a class="farm-brand" href="/index.html"><img src="/assets/sunflower.webp" width="34" height="34" alt="" /><span>Hooke Farm <i>Wilding</i></span></a>
+        <nav aria-label="Footer navigation"><a href="/index.html">Explore</a>
+          <a href="/content.html">Discover</a>
+          <a href="/field-guide.html">Field guide</a>
+          <a href="/gallery.html">Gallery</a>
+          <a href="/projects/" aria-current="page">Projects</a>
+          <a href="/guestbook.html">Guestbook</a>
+          <a href="/about.html">About</a></nav>
+        <a class="farm-footer__contact" href="mailto:julia@juliahailes.com">Contact the farm <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

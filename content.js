@@ -22,7 +22,7 @@
     return hostname === "youtu.be" ? pathname.slice(1) : searchParams.get("v");
   }
 
-  // One picture with its title, as a link. `details` sets the line under the title and whether a summary shows.
+  // One picture with its title, as a link. A credit, a summary and a play button are added when given.
   function card(entry, href, { credit, summary, play } = {}) {
     const item = node("li", "pick pick--story");
     const link = node("a", "story-card");
