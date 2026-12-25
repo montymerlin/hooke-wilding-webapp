@@ -1,6 +1,6 @@
-/* global window, document */
+/* global window, document, MutationObserver */
 
-// Runs the back and forward arrows on every picture reel. Load it after the scripts that fill the reels.
+// Runs the back and forward arrows on every reel.
 document.querySelectorAll(".reel").forEach(reel => {
   const strip = reel.querySelector(".reel__strip");
   const [previous, next] = reel.querySelectorAll(".reel__arrows button");
@@ -16,5 +16,7 @@ document.querySelectorAll(".reel").forEach(reel => {
   next.addEventListener("click", () => move(1));
   strip.addEventListener("scroll", updateArrows, { passive: true });
   window.addEventListener("resize", updateArrows);
+  // Some reels fill in after a request, so check again whenever their contents change.
+  new MutationObserver(updateArrows).observe(strip, { childList: true });
   updateArrows();
 });

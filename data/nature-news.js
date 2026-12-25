@@ -1,6 +1,6 @@
 /* global window */
 
-// Nature news for the section on Discover (newest three) and nature-news.html (all of it).
+// Nature news for the section on Discover (newest eight) and nature-news.html (all of it).
 // Add new entries at the top, then run `node tools/check_nature_news.js`. The README has the editorial rules.
 // - `date` is the day the source was published, or the meeting held, as YYYY-MM-DD.
 // - `topic` is one of Rivers, Wildlife, Farming, Council.

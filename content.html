@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="./discover.css?v=farm-1" />
     <link rel="stylesheet" href="./inspiration.css?v=farm-1" />
     <link rel="stylesheet" href="./farm-stories.css?v=farm-1" />
-    <link rel="stylesheet" href="./nature-news.css?v=news-2" />
+    <link rel="stylesheet" href="./nature-news.css?v=news-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
   <body class="page-content">
@@ -103,12 +103,16 @@
         <p class="reel__more"><a href="./inspiration.html">See all the films and books <span aria-hidden="true">→</span></a></p>
       </section>
 
-      <section class="news-latest" aria-labelledby="newsTitle">
-        <div class="news-latest__head">
+      <section class="reel" id="local-news" aria-labelledby="newsTitle">
+        <div class="reel__head">
           <h2 id="newsTitle">Local <i>news</i></h2>
-          <a href="./nature-news.html">All the local news <span aria-hidden="true">→</span></a>
+          <div class="reel__arrows">
+            <button type="button" aria-label="Back through the local news">←</button>
+            <button type="button" aria-label="More local news">→</button>
+          </div>
         </div>
-        <ul class="news-latest__list" id="newsLatest"></ul>
+        <ul class="reel__strip reel__strip--news" id="newsLatest"></ul>
+        <p class="reel__more"><a href="./nature-news.html">See all the local news <span aria-hidden="true">→</span></a></p>
       </section>
     </main>
 
@@ -153,10 +157,10 @@
     <script src="./data/content-data.js?v=farm-1"></script>
     <script src="./content.js?v=farm-1"></script>
     <script src="./data/nature-news.js?v=2026-12-24b"></script>
-    <script src="./nature-news.js?v=news-2"></script>
+    <script src="./nature-news.js?v=news-3"></script>
     <script src="./data/inspiration-data.js?v=reel-1"></script>
     <script src="./inspiration.js?v=farm-1"></script>
-    <script src="./reel.js?v=farm-1"></script>
+    <script src="./reel.js?v=farm-2"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>
