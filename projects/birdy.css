@@ -1,0 +1,130 @@
+/* Heard a Birdy: a hawthorn branch, then a painted garden you travel through. */
+.story--birdy {
+  --ground: #f3efe5;
+  --text: #29382a;
+  --quiet: #5c6a55;
+  --line: #cfcfb8;
+  --mark: #b3331f;
+  --leaf: #708a4c;
+}
+.story--birdy .topbar { background: #d8dfc0; border-color: #c0caa2; }
+.story--birdy .topbar__actions a:hover, .story--birdy .topbar__actions a[aria-current] { background: #edf1dc; }
+.story--birdy .opening { background: linear-gradient(#d8dfc0 82%, #e4e7d0); }
+.birdy__branch { position: absolute; right: -6%; top: 34%; width: 70vw; max-width: none; height: auto; translate: 0 calc((.5 - var(--p, .5)) * 90px); }
+.birdy__finch { position: absolute; right: 25%; top: calc(34% + 11.6vw); width: min(23vw, 400px); height: auto; translate: 0 calc(-87% + (.5 - var(--p, .5)) * 90px); }
+
+/* The garden, 1859 by 846, moved about by the script */
+.garden .scene__stage { background: #e9dfc8; }
+.garden__pan { position: absolute; left: 0; top: 0; width: 1859px; height: 846px; transform-origin: 0 0; }
+.garden__pan > img { display: block; width: 100%; height: 100%; }
+.garden__song { position: absolute; left: 288px; top: -5px; width: 200px; height: 200px; fill: none; stroke: #fff; stroke-width: 2.5; opacity: var(--song, 0); }
+.garden__song circle { transform-origin: 100px 100px; animation: ripple 2.6s linear infinite; }
+.garden__song circle:nth-child(2) { animation-delay: -.86s; }
+.garden__song circle:nth-child(3) { animation-delay: -1.72s; }
+@keyframes ripple { from { scale: .2; opacity: 1; } to { scale: 3; opacity: 0; } }
+.garden__screen { position: absolute; left: 1410px; top: 179px; width: 313px; height: 192px; overflow: hidden; background: #f2ede3; }
+.garden__painting { position: absolute; left: 28.5px; top: 0; width: 256px; height: 192px; background: url("/assets/projects/birdy/painting.webp") var(--fx, 80%) var(--fy, 100%) / 600% 600%; opacity: var(--shown, 1); }
+.garden__branch { position: absolute; inset: 0; opacity: var(--branch, 0); }
+.garden__branch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.garden__branch .garden__finch { inset: auto; left: 79%; top: 45.5%; width: 13%; height: auto; opacity: var(--lands, 1); translate: 0 calc((1 - var(--lands, 1)) * -30px); }
+.garden__copy { position: absolute; z-index: 2; inset: 0; }
+.has-story .garden__copy.steps > li { width: min(33vw, 450px); top: 50%; padding: clamp(24px, 2.6vw, 38px); background: var(--ground); }
+.has-story .garden__copy.steps > .is-right { left: auto; right: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); }
+.has-story .garden__copy.steps > .is-left { left: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); }
+.garden__copy h2 { font-size: clamp(36px, 3.4vw, 54px); line-height: .98; letter-spacing: -.022em; }
+.garden__copy p { margin-top: 16px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; }
+.spectrum { position: absolute; z-index: 1; right: max(var(--gutter), calc(50vw - var(--page-width) / 2 + var(--gutter))); top: calc(var(--bar) + 5vh); width: min(49vw, 720px); margin: 0; padding: 14px 20px 12px; background: var(--ground); opacity: var(--sheet, 1); }
+.has-story .spectrum { visibility: hidden; }
+.has-story .is-hearing .spectrum { visibility: visible; }
+.spectrum svg { display: block; width: 100%; height: auto; }
+.spectrum__song { fill: none; stroke: #29382a; stroke-linecap: round; clip-path: inset(0 calc(100% - var(--heard, 1) * 100%) 0 0); }
+.spectrum figcaption { display: flex; justify-content: space-between; gap: 16px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 14px; }
+
+/* Forty-five portraits on five branches that slide past each other */
+.flock { padding-block: clamp(110px, 20vh, 220px) clamp(60px, 10vh, 110px); }
+.flock__intro { max-width: 46ch; margin-top: 22px !important; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; }
+.flock__rows { overflow: clip; padding-bottom: 34px; margin-top: clamp(40px, 8vh, 90px); }
+.flock__row { display: flex; justify-content: center; gap: clamp(16px, 2.4vw, 40px); width: max-content; margin: 0 0 clamp(26px, 5vh, 54px) 50%; padding: 0; list-style: none; border-bottom: 3px solid #a18b6c; translate: calc(-50% + var(--slide, 0px) + var(--nudge, 0px)) 0; }
+.flock__row li { position: relative; width: clamp(108px, 12.4vw, 190px); }
+.flock__row img { display: block; width: 100%; height: clamp(86px, 9.8vw, 150px); object-fit: contain; object-position: 50% 100%; margin-bottom: -5px; }
+.flock__row button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.flock__row button::after { content: ""; position: absolute; inset: 0 0 -34px; }
+.flock__row button img { transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.flock__row button:hover img { transform: scale(1.06); }
+.flock__row button:hover span, .flock__row .is-singing span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.flock__row button:focus-visible { outline: none; }
+.flock__row button:focus-visible::after { outline: 3px solid var(--mark); outline-offset: 2px; border-radius: 6px; }
+.flock__row .is-singing img { animation: sing .42s ease-in-out infinite alternate; }
+@keyframes sing { from { transform: scale(1.06) rotate(-1.5deg); } to { transform: scale(1.13, 1.17) rotate(1.5deg); } }
+.flock__row span { position: absolute; top: calc(100% + 9px); left: 50%; translate: -50% 0; font: 400 clamp(15px, 1.2vw, 18px)/1 var(--display); white-space: nowrap; }
+
+.tree { padding-block: clamp(70px, 12vh, 140px) 30px; background: linear-gradient(var(--ground), #f7f3e8 160px calc(100% - 60px), var(--ground)); }
+.tree__head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 20px 60px; }
+.tree__head p { max-width: 42ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
+.tree figure { margin: clamp(20px, 4vh, 40px) 0 0; }
+.tree figure img { display: block; width: 100%; height: auto; }
+.tree figcaption { color: var(--quiet); font-size: 15px; }
+
+.marks { padding-top: clamp(100px, 18vh, 200px); }
+.marks ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(30px, 5vw, 80px); margin: clamp(36px, 7vh, 80px) 0 0; padding: 0; list-style: none; }
+.marks img, .marks svg { display: block; width: auto; height: 116px; }
+.marks svg { fill: none; stroke: #2c4a5a; stroke-width: 2; }
+.marks svg circle { fill: #1d2f3d; stroke: none; }
+.marks h3 { margin-top: 22px; font-size: clamp(30px, 2.7vw, 42px); line-height: 1; }
+.marks p { max-width: 36ch; margin-top: 10px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; }
+
+.diary { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 60px; padding-top: clamp(100px, 18vh, 200px); }
+.diary ul { margin: 0; padding: 0; list-style: none; }
+.diary li { max-width: 24ch; padding-block: clamp(18px, 3vh, 30px); border-top: 1px solid var(--line); font: 400 clamp(27px, 2.7vw, 42px)/1.08 var(--display); letter-spacing: -.012em; }
+
+.grow { margin-top: clamp(100px, 18vh, 200px); background: #2b3b2a; color: #f5efdc; }
+.grow > img { display: block; width: 100%; height: min(82vh, 56vw); object-fit: cover; object-position: 60% 40%; }
+.grow .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; padding-block: clamp(48px, 9vh, 100px); }
+.grow__text { display: grid; gap: 16px; max-width: 52ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; }
+.grow__note { font-size: 15px; opacity: .85; }
+
+.unwrap { display: block; padding-block: clamp(70px, 13vh, 150px); background: #b3331f; color: #fdf3e2; text-decoration: none; }
+.unwrap .wrap { display: grid; gap: 14px; }
+.unwrap .wrap > span { font-size: clamp(17px, 1.35vw, 20px); }
+.unwrap strong { font: 400 clamp(48px, 9vw, 150px)/.9 var(--display); letter-spacing: -.034em; }
+.unwrap b { display: inline-block; font-weight: 400; transition: translate .3s; }
+.unwrap:hover b { translate: 14px 0; }
+.next-project--tv { background: #34493a; color: #f5efdc; }
+
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .tree__head, .diary, .grow .wrap { grid-template-columns: 1fr; }
+  .birdy__branch { top: 24%; right: -34%; width: 150vw; }
+  .birdy__finch { top: calc(24% + 25vw); right: 14%; width: 46vw; }
+  .has-story .garden__copy.steps > li:is(.is-left, .is-right) { left: 12px; right: 12px; width: auto; padding: 18px; }
+  .has-story .garden__copy.steps > .is-high { top: calc(var(--bar) + 12px); }
+  .has-story .garden__copy.steps > .is-low { top: auto; bottom: 16px; }
+  .garden__copy h2 { font-size: 32px; }
+  .garden__copy p { margin-top: 8px; font-size: 16px; line-height: 1.45; }
+  .spectrum { top: calc(var(--bar) + 214px); right: 12px; left: 12px; width: auto; padding: 10px 14px; }
+  .spectrum figcaption { font-size: 12.5px; }
+  .tree figure { overflow-x: auto; }
+  .tree figure img { width: 170vw; max-width: none; }
+  .tree figcaption { position: sticky; left: 0; }
+  .marks ul { grid-template-columns: 1fr; }
+  .marks img, .marks svg { height: 86px; }
+  .grow > img { height: 70vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden__song circle { animation: none; }
+  .garden__song circle:nth-child(2) { scale: 1.8; }
+  .garden__song circle:nth-child(3) { scale: 2.6; }
+  .flock__row { flex-wrap: wrap; width: auto; margin-inline: var(--gutter); translate: none; row-gap: 44px; }
+}
+
+/* A phone on its side */
+@media (min-width: 741px) and (max-height: 480px) {
+  .story--birdy .opening__lede { max-width: 20ch; }
+  .garden__copy h2 { font-size: 24px; }
+  .has-story .garden__copy.steps > li { top: 46%; padding: 16px 20px 18px; }
+  .garden__copy li p { margin-top: 6px; font-size: 15px; line-height: 1.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flock__row button img { transition: none; }
+  .flock__row .is-singing img { animation: none; transform: scale(1.12); }
+}

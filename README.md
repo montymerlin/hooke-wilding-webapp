@@ -44,6 +44,9 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - A featured film and two editorial selections lead into a searchable archive. Films and articles share a newest-first publication order, with locally stored cover photographs.
   - YouTube videos play in a modal; blog links open in a new tab.
   - The “Beyond the farm gate” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
+- **Projects**: `projects/index.html`, served at `/projects/`
+  - A showcase of the ideas being explored, each with its stage (idea, exploring, making or living). Titles, stages and dates come from `data/projects-data.js`. See [Projects](#projects) below.
+  - Each project has its own scrolling story in `projects/`: `lost-species.html`, `butterflies.html`, `valley-map.html`, `wilding-agent.html`, `heard-a-birdy.html` and `tv-app.html`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
 - **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
@@ -120,7 +123,7 @@ After editing, run `node tools/check_nature_news.js` and change the `?v=` date o
 
 ## The TV page
 
-`tv/` is a full-screen page to leave on a television. It isn't linked from the site, and `robots.txt` and a `noindex` tag keep it out of search. Left alone, it shows a painted branch that follows the real sunrise and sunset at Hooke, and about every five minutes another bird is painted and lands on it. Any button opens a menu with the farm map, the field guide, some imagined camera views and an example day of birdsong. After three quiet minutes it goes back to the painting.
+`tv/` is a full-screen page to leave on a television. The only link to it is on its project page, `projects/tv-app.html`, and `robots.txt` and a `noindex` tag keep it out of search. Left alone, it shows a painted branch that follows the real sunrise and sunset at Hooke, and about every five minutes another bird is painted and lands on it. Any button opens a menu with the farm map, the field guide, some imagined camera views and an example day of birdsong. After three quiet minutes it goes back to the painting.
 
 - **Nothing is listening or watching yet.** The birds that arrive are examples and the camera views are photographs, and the page says so. When there is a real feed, call `arrive(id)` in `tv/tv.js` with what was heard, instead of `nextBird()`.
 - **Controls:** arrow keys, Enter and Back (or Escape), which is what a remote sends to an app, and a pointer, which is how the Fire Stick's own browser treats its remote. Every step in is a browser history entry, so Back always goes one step out.
@@ -203,9 +206,18 @@ export YOUTUBE_API_KEY="YOUR_KEY"
 python3 tools/build_content_youtube_dates.py --write
 ```
 
+## Projects
+
+- **Show a change**: set the project's `updated` date in `data/projects-data.js`. It appears on its card at `/projects/`.
+- **Move a project on**: change its `stage`. The plant beside its name changes with it, here and on the project's page. The stage words in the HTML are only what people see if scripts don't run.
+- **Add a project**: add it to `data/projects-data.js`, add a card to `projects/index.html` with a 960 × 720 picture in `assets/projects/cards/`, and give it a page in `projects/`. The carousel also needs a cover: an `article` and a name button in `projects/index.html`, its look in `index.css`, and how it paints itself in `plays` in `index.js`. Point the page before it at the new one, so that “The next project” still runs through them all. Use root-absolute links (`/projects/…`), because `/projects` can be served without its trailing slash.
+- **Scroll engine**: `projects/story.js` and `projects/story.css` are shared by every story. The comment at the top of `story.js` explains how a scene works. Each story then has a stylesheet and script of its own.
+- **Pictures**: the large animals, butterflies and owl are cut from out-of-copyright plates, and each page credits its own at the foot. The valley painting must keep its credit line wherever it's shown.
+- With reduced motion switched on, scenes follow the scroll directly and nothing moves by itself.
+
 ## Repo layout (high-level)
 
-- **Pages**: `index.html`, `field-guide.html`, `content.html`, `gallery.html`, `about.html`
+- **Pages**: `index.html`, `field-guide.html`, `content.html`, `gallery.html`, `about.html`, `projects/`
 - **Logic**: `app.js`, `field-guide.js`, `heard-today.js`
 - **TV page**: `tv/`
 - **Styles**: `styles.css` (shared), `arrival.css`, `feature-view.css`, `field-guide.css`
