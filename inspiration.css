@@ -1,5 +1,5 @@
 /* Reel on Discover */
-.reel { margin: 0 0 clamp(40px, 5.4vw, 80px); }
+.reel { margin: 0 0 clamp(40px, 5.4vw, 80px); padding-top: 16px; border-top: 2px solid var(--accent); }
 .reel__head { display: flex; align-items: end; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 22px; }
 .reel__head h2, .shelf h2 { margin: 0; font: 400 clamp(38px, 4.1vw, 62px)/1.02 var(--display); letter-spacing: -.025em; }
 .reel__arrows { display: flex; gap: 8px; }

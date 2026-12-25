@@ -41,16 +41,18 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - “Look closer” opens annotated views of a photograph. Each detail specifies a label, note and crop as percentages of the original image.
   - Feature sheets on the Explore map list the species to look for at that feature.
 - **Discover (videos + blogs)**: `content.html` + `content.js`
-  - A featured film and two editorial selections lead into a searchable archive. Films and articles share a newest-first publication order, with locally stored cover photographs.
+  - A featured film leads into three sections: “Inside the farm” (a reel of farm stories), “Beyond the farm” and “Local news”. `reel.js` runs the arrows on all three reels.
+  - Every farm film and article, with a few places from the Explore map, is on `farm-stories.html`, grouped by subject and searchable. Edit stories, groups, the reel and places in `data/content-data.js`; `content.js` draws both pages.
   - YouTube videos play in a modal; blog links open in a new tab.
-  - The “Beyond the farm gate” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
+  - The “Beyond the farm” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
 - **Projects**: `projects/index.html`, served at `/projects/`
   - A showcase of the ideas being explored, each with its stage (idea, exploring, making or living). Titles, stages and dates come from `data/projects-data.js`. See [Projects](#projects) below.
   - Each project has its own scrolling story in `projects/`: `lost-species.html`, `butterflies.html`, `valley-map.html`, `wilding-agent.html`, `heard-a-birdy.html`, `tv-app.html`, `greenhouse.html` and `lantern.html`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
-- **Nature news**: `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest three. See [Nature news](#nature-news) for how stories are chosen.
+- **Local news** (nature news in the code): `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest eight in a reel. See [Nature news](#nature-news) for how stories are chosen.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
+- **News by email**: `subscribe.js` + `subscribe.css`, a sign-up above the footer on Explore, Discover, Nature news, the guestbook and About. It isn't open yet. See [News by email](#news-by-email).
 - **On the TV**: `tv/` (`hooke.farm/tv`), for a television and its remote. See [The TV page](#the-tv-page) below.
 
 The five public pages share a continuous flowering meadow footer photographed at Hooke. The planting rises once as it comes into view, with a comma butterfly and bumblebee in front. Visitors come from Hooke Farm photographs in `assets/hookewildingmisc/`, `assets/features/wildflower-meadow/` and `assets/features/toad-pond/`. The cutout details are served locally from `assets/wildlife/` and `assets/arrival/`. Tapping a visitor or activating it with the keyboard reveals its name. Reduced motion keeps the animals still.
@@ -160,6 +162,13 @@ Until these are set, the page still loads but sending a note shows "The guestboo
 ### Trying it locally
 
 `npm install`, then `npm run guestbook:dev` and open `http://localhost:8000/guestbook.html`. Nothing leaves your machine: notes and photos are stored in `.guestbook-dev/`, and the approval email is saved to `.guestbook-dev/emails/` with its review link printed in the terminal.
+
+## News by email
+
+The sign-up looks ready to use, but **it isn't open yet**. When someone starts to type or presses Subscribe, the button turns grey and says "Coming soon", and the line below says so too. Nothing typed is saved or sent.
+
+- **Adding it to a page:** load `subscribe.css` and `subscribe.js`, then copy the `<section class="subscribe">` from another page to just before the footer. Each page has its own heading and sentence; the form itself comes from `subscribe.js`.
+- **Opening it:** choose the mailing list that will hold the addresses (one that juliahailes.com can share), send the form to it from the `submit` handler in `subscribe.js`, and take out `comingSoon()`. Ask people to confirm by email before adding them, and say what happens to their address.
 
 ## Admin mode (local-only curation)
 

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nature news — Hooke Farm Wilding</title>
+    <title>Local news — Hooke Farm Wilding</title>
     <meta
       name="description"
       content="Short news on rivers, wildlife and farming around Hooke and across Dorset, each linked to its source."
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="Hooke Farm Wilding" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:url" content="https://hooke.farm/nature-news.html" />
-    <meta property="og:title" content="Nature news — Hooke Farm Wilding" />
+    <meta property="og:title" content="Local news — Hooke Farm Wilding" />
     <meta property="og:description" content="Short news on rivers, wildlife and farming around Hooke and across Dorset, each linked to its source." />
     <meta property="og:image" content="https://hooke.farm/assets/og-image.jpg" />
     <meta property="og:image:secure_url" content="https://hooke.farm/assets/og-image.jpg" />
@@ -28,13 +28,15 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nature news — Hooke Farm Wilding" />
+    <meta name="twitter:title" content="Local news — Hooke Farm Wilding" />
     <meta name="twitter:description" content="Short news on rivers, wildlife and farming around Hooke and across Dorset, each linked to its source." />
     <meta name="twitter:image" content="https://hooke.farm/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Watercolour map of Hooke Farm, with its meadows, ponds and farm buildings." />
     <link rel="stylesheet" href="./styles.css?v=mobile-audit" />
+    <link rel="stylesheet" href="./subscribe.css?v=1" />
+    <script defer src="./subscribe.js?v=1"></script>
     <link rel="stylesheet" href="./wildlife.css?v=verge-2" />
-    <link rel="stylesheet" href="./nature-news.css?v=news-2" />
+    <link rel="stylesheet" href="./nature-news.css?v=news-3" />
     <script defer src="./wildlife.js?v=verge-2"></script>
   </head>
   <body class="page-content">
@@ -61,7 +63,7 @@
 
     <main id="page-content" class="collection-page">
       <header class="collection-head">
-        <div class="wild-heading"><h1>Nature <i>news</i></h1></div>
+        <div class="wild-heading"><h1>Local <i>news</i></h1></div>
         <p>Rivers, wildlife and farming around Hooke and across Dorset. <a href="./content.html">Back to Discover</a></p>
       </header>
 
@@ -72,6 +74,16 @@
         <p>An AI assistant finds these stories in public sources and writes the summaries. A person at Hooke approves each one before it appears. If something looks wrong, please <a href="mailto:julia@juliahailes.com">tell us</a>.</p>
       </aside>
     </main>
+
+    <section class="subscribe" id="subscribe" aria-labelledby="subscribeTitle">
+      <div class="subscribe__inner">
+        <div class="subscribe__words">
+          <h2 id="subscribeTitle">Local news by <i>email</i></h2>
+          <p>Rivers, wildlife and farming around Hooke, along with Julia’s new stories from the farm.</p>
+        </div>
+        <div data-subscribe></div>
+      </div>
+    </section>
 
     <footer class="farm-footer" id="meadow-verge">
       <div class="farm-footer__inner">
@@ -88,7 +100,7 @@
     </footer>
 
     <script src="./data/nature-news.js?v=2026-12-24b"></script>
-    <script src="./nature-news.js?v=news-2"></script>
+    <script src="./nature-news.js?v=news-3"></script>
     <script src="./nav.js?v=atlas-20261121"></script>
   </body>
 </html>

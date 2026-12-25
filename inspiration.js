@@ -117,24 +117,7 @@
     dialog.scrollTop = 0;
   }
 
-  if (reel) {
-    reel.append(...entries.filter(entry => entry.reel).map(pick));
-    const previous = document.getElementById("reelPrevious");
-    const next = document.getElementById("reelNext");
-    const move = direction => reel.scrollBy({
-      left: direction * reel.clientWidth * 0.7,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
-    const updateArrows = () => {
-      previous.disabled = reel.scrollLeft < 4;
-      next.disabled = reel.scrollLeft + reel.clientWidth > reel.scrollWidth - 4;
-    };
-    previous.addEventListener("click", () => move(-1));
-    next.addEventListener("click", () => move(1));
-    reel.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
-    updateArrows();
-  }
+  if (reel) reel.append(...entries.filter(entry => entry.reel).map(pick));
   if (films) films.append(...entries.filter(entry => entry.kind === "film").map(pick));
   if (books) books.append(...entries.filter(entry => entry.kind === "book").map(pick));
 })();

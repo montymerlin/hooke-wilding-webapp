@@ -1,6 +1,6 @@
 /* global window, document */
 
-// Draws the newest three stories on Discover and the full list on nature-news.html from data/nature-news.js.
+// Draws the newest eight stories on Discover and the full list on nature-news.html from data/nature-news.js.
 (() => {
   const entries = [...(window.__HOOKE_NEWS__ || [])].sort((a, b) => b.date.localeCompare(a.date));
   const latest = document.getElementById("newsLatest");
@@ -56,7 +56,7 @@
     return item;
   }
 
-  if (latest) latest.append(...entries.slice(0, 3).map(entry => story(entry, "h3")));
+  if (latest) latest.append(...entries.slice(0, 8).map(entry => story(entry, "h3")));
 
   if (archive) {
     const months = new Map();
