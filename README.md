@@ -41,7 +41,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
   - “Look closer” opens annotated views of a photograph. Each detail specifies a label, note and crop as percentages of the original image.
   - Feature sheets on the Explore map list the species to look for at that feature.
 - **Discover (videos + blogs)**: `content.html` + `content.js`
-  - A featured film leads into three sections: “Inside the farm” (a reel of farm stories), “Local news” and “Beyond the farm”. `reel.js` runs the arrows on both reels.
+  - A featured film leads into three sections: “Inside the farm” (a reel of farm stories), “Beyond the farm” and “Local news”. `reel.js` runs the arrows on both reels.
   - Every farm film and article, with a few places from the Explore map, is on `farm-stories.html`, grouped by subject and searchable. Edit stories, groups, the reel and places in `data/content-data.js`; `content.js` draws both pages.
   - YouTube videos play in a modal; blog links open in a new tab.
   - The “Beyond the farm” reel shows films and books from elsewhere, and links to the full library at `inspiration.html`. Edit both in `data/inspiration-data.js` and put each picture in `assets/inspiration/`.
