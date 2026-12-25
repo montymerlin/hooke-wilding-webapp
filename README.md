@@ -53,7 +53,7 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
 - **Local news** (nature news in the code): `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest eight in a reel. See [Nature news](#nature-news) for how stories are chosen.
 - **About the farm**: `about.html` and `about.css` tell the history of the wilding project using Julia Hailes’s published accounts, the original field boards and farm photographs.
-- **News by email**: `subscribe.js` + `subscribe.css`, a sign-up above the footer on Explore, Discover, Nature news, the guestbook and About. It isn't open yet. See [News by email](#news-by-email).
+- **News by email**: `subscribe.js` + `subscribe.css`, a sign-up above the footer on Explore, Discover, the farm stories, Local news, the guestbook and About. It isn't open yet. See [News by email](#news-by-email).
 - **On the TV**: `tv/` (`hooke.farm/tv`), for a television and its remote. See [The TV page](#the-tv-page) below.
 
 The five public pages share a continuous flowering meadow footer photographed at Hooke. The planting rises once as it comes into view, with a comma butterfly and bumblebee in front. Visitors come from Hooke Farm photographs in `assets/hookewildingmisc/`, `assets/features/wildflower-meadow/` and `assets/features/toad-pond/`. The cutout details are served locally from `assets/wildlife/` and `assets/arrival/`. Tapping a visitor or activating it with the keyboard reveals its name. Reduced motion keeps the animals still.
