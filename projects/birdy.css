@@ -13,6 +13,11 @@
 .birdy__branch { position: absolute; right: -6%; top: 34%; width: 70vw; max-width: none; height: auto; translate: 0 calc((.5 - var(--p, .5)) * 90px); }
 .birdy__finch { position: absolute; right: 25%; top: calc(34% + 11.6vw); width: min(23vw, 400px); height: auto; translate: 0 calc(-87% + (.5 - var(--p, .5)) * 90px); }
 
+.birdy__finch img { display: block; width: 100%; height: auto; }
+.birdy__finch { pointer-events: auto; }
+.story--birdy .opening > .wrap { pointer-events: none; }
+.story--birdy .opening > .wrap > * { pointer-events: auto; }
+
 /* The garden, 1859 by 846, moved about by the script */
 .garden .scene__stage { background: #e9dfc8; }
 .garden__pan { position: absolute; left: 0; top: 0; width: 1859px; height: 846px; transform-origin: 0 0; }
@@ -22,6 +27,10 @@
 .garden__song circle:nth-child(2) { animation-delay: -.86s; }
 .garden__song circle:nth-child(3) { animation-delay: -1.72s; }
 @keyframes ripple { from { scale: .2; opacity: 1; } to { scale: 3; opacity: 0; } }
+.garden__singer { position: absolute; left: 175px; top: 110px; width: 190px; height: 170px; }
+.garden__copy { pointer-events: none; }
+.garden__copy .song-button { margin-top: 18px; }
+.has-story .garden__copy li:not(.is-on) .song-button { visibility: hidden; }
 .garden__screen { position: absolute; left: 1410px; top: 179px; width: 313px; height: 192px; overflow: hidden; background: #f2ede3; }
 .garden__painting { position: absolute; left: 28.5px; top: 0; width: 256px; height: 192px; background: url("/assets/projects/birdy/painting.webp") var(--fx, 80%) var(--fy, 100%) / 600% 600%; opacity: var(--shown, 1); }
 .garden__branch { position: absolute; inset: 0; opacity: var(--branch, 0); }
@@ -47,21 +56,16 @@
 .flock__row { display: flex; justify-content: center; gap: clamp(16px, 2.4vw, 40px); width: max-content; margin: 0 0 clamp(26px, 5vh, 54px) 50%; padding: 0; list-style: none; border-bottom: 3px solid #a18b6c; translate: calc(-50% + var(--slide, 0px) + var(--nudge, 0px)) 0; }
 .flock__row li { position: relative; width: clamp(108px, 12.4vw, 190px); }
 .flock__row img { display: block; width: 100%; height: clamp(86px, 9.8vw, 150px); object-fit: contain; object-position: 50% 100%; margin-bottom: -5px; }
-.flock__row button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.flock__row button::after { content: ""; position: absolute; inset: 0 0 -34px; }
-.flock__row button img { transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
-.flock__row button:hover img { transform: scale(1.06); }
-.flock__row button:hover span, .flock__row .is-singing span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.flock__row button:focus-visible { outline: none; }
-.flock__row button:focus-visible::after { outline: 3px solid var(--mark); outline-offset: 2px; border-radius: 6px; }
-.flock__row .is-singing img { animation: sing .42s ease-in-out infinite alternate; }
-@keyframes sing { from { transform: scale(1.06) rotate(-1.5deg); } to { transform: scale(1.13, 1.17) rotate(1.5deg); } }
+.flock__row .song-press { inset: 0 0 -34px; }
+.flock__row [data-song]:hover img { transform: scale(1.06); }
+.flock__row [data-song]:hover span, .flock__row .is-singing span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .flock__row span { position: absolute; top: calc(100% + 9px); left: 50%; translate: -50% 0; font: 400 clamp(15px, 1.2vw, 18px)/1 var(--display); white-space: nowrap; }
 
 .tree { padding-block: clamp(70px, 12vh, 140px) 30px; background: linear-gradient(var(--ground), #f7f3e8 160px calc(100% - 60px), var(--ground)); }
 .tree__head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 20px 60px; }
 .tree__head p { max-width: 42ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
 .tree figure { margin: clamp(20px, 4vh, 40px) 0 0; }
+.tree .song-spots { width: 100%; }
 .tree figure img { display: block; width: 100%; height: auto; }
 .tree figcaption { color: var(--quiet); font-size: 15px; }
 
@@ -103,7 +107,7 @@
   .spectrum { top: calc(var(--bar) + 214px); right: 12px; left: 12px; width: auto; padding: 10px 14px; }
   .spectrum figcaption { font-size: 12.5px; }
   .tree figure { overflow-x: auto; }
-  .tree figure img { width: 170vw; max-width: none; }
+  .tree .song-spots { width: 170vw; }
   .tree figcaption { position: sticky; left: 0; }
   .marks ul { grid-template-columns: 1fr; }
   .marks img, .marks svg { height: 86px; }
@@ -122,9 +126,4 @@
   .garden__copy h2 { font-size: 24px; }
   .has-story .garden__copy.steps > li { top: 46%; padding: 16px 20px 18px; }
   .garden__copy li p { margin-top: 6px; font-size: 15px; line-height: 1.4; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flock__row button img { transition: none; }
-  .flock__row .is-singing img { animation: none; transform: scale(1.12); }
 }

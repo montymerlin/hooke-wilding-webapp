@@ -1,12 +1,18 @@
 /* The projects page: one card for each project, in the same style as the field guide's tiles. */
 .projects .collection-head p { max-width: 33ch; }
 .project-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: clamp(16px, 1.9vw, 28px); margin: clamp(26px, 3vw, 44px) 0 0; padding: 0; list-style: none; }
-.project-cards li { min-width: 0; }
+.project-cards li { position: relative; min-width: 0; }
 .project-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 9px; background: #fbfaf3; color: inherit; text-decoration: none; transition: border-color .2s; }
 .project-card:hover { border-color: #5e735a; }
 .project-card__picture { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sage); }
 .project-card__picture img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .project-card:hover .project-card__picture img { transform: scale(1.03); }
+/* Birds on a card can be pressed to hear them. The rest of the card is still a link. */
+.project-card__birds { position: absolute; inset: 1px 1px auto; aspect-ratio: 4 / 3; pointer-events: none; }
+.project-card__birds .song-spot { position: absolute; pointer-events: auto; }
+.can-sing .project-card__birds .song-spot::after { content: ""; position: absolute; top: -8px; right: -14px; width: 22px; height: 22px; background: #22372c; -webkit-mask: var(--song-mark) center / contain no-repeat; mask: var(--song-mark) center / contain no-repeat; pointer-events: none; }
+[data-card="wilding-agent"] + .project-card__birds { --ring: #f5efdc; }
+.can-sing [data-card="wilding-agent"] + .project-card__birds .song-spot::after { background: #f5efdc; }
 .project-card__text { display: grid; flex: 1; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 8px 16px; padding: 20px 22px 18px; }
 .project-card__title { grid-column: 1 / -1; font: 400 clamp(30px, 2.5vw, 38px)/1.04 var(--display); letter-spacing: -.015em; }
 .project-card:hover .project-card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
@@ -100,6 +106,12 @@
 .cover__film { position: absolute; top: 0; right: max(0px, calc(50% - 760px)); height: 100%; aspect-ratio: 4 / 3; -webkit-mask: linear-gradient(90deg, transparent, #000 14% 90%, transparent); mask: linear-gradient(90deg, transparent, #000 14% 90%, transparent); }
 .cover__film video, .cover__film img { inset: 0; width: 100%; height: 100%; }
 .cover__bird { opacity: var(--bird, 1); }
+.cover__singer { position: absolute !important; left: 22%; top: 12%; width: 62%; height: 74%; }
+/* The words lie over the picture, so let a press through to the bird. */
+.cover--heard-a-birdy .cover__text { pointer-events: none; }
+.cover--heard-a-birdy .cover__text > * { pointer-events: auto; }
+.cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.cover__actions .cover__go { margin-top: 0; }
 
 /* The farm on the TV */
 .cover--tv-app { --sheet: radial-gradient(70vw 110% at 66% 44%, #54704d, #42583f 60%, #37493a); }
@@ -127,7 +139,8 @@
   .cover__text { padding: 22px var(--gutter) 26px; }
   .cover h2 { margin-top: 6px; font-size: clamp(46px, 13.4vw, 64px); }
   .cover p { display: none; }
-  .cover__go { margin-top: 18px; }
+  .cover__go, .cover__actions { margin-top: 18px; }
+  .cover__actions .cover__go { margin-top: 0; }
   .cover__valley { bottom: auto; height: 66%; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
   .cover__crane { right: 4%; bottom: 2%; height: 94%; }
   .cover__beaver { right: auto; left: 3%; bottom: 0; width: 50%; }
