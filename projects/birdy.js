@@ -83,29 +83,10 @@
     }
   });
 
-  // Press a portrait to hear that bird. One sings at a time, and pressing it again stops it.
-  const song = new Audio();
-  song.preload = "none";
-  let singer = null;
-  const quiet = () => { if (singer) { singer.classList.remove("is-singing"); singer.setAttribute("aria-pressed", "false"); } singer = null; };
-  song.addEventListener("ended", quiet);
-  document.querySelectorAll("[data-song]").forEach(item => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-pressed", "false");
-    button.append(...item.childNodes);
-    item.append(button);
-    button.addEventListener("click", () => {
-      const again = singer === button;
-      song.pause();
-      quiet();
-      if (again) return;
-      singer = button;
-      button.classList.add("is-singing");
-      button.setAttribute("aria-pressed", "true");
-      song.src = `/assets/field-guide/sounds/${item.dataset.song}.mp3`;
-      song.play().catch(() => { if (singer === button) quiet(); });
-    });
+  // Portraits are pressed to hear them: see press-to-hear.js, which adds the buttons.
+  document.querySelectorAll(".flock__row [data-song]").forEach(item => {
+    const button = item.querySelector(".song-press");
+    if (!button) return;
     // The ends of each branch run off the window, so bring a bird back in when the keyboard reaches it.
     const row = item.parentElement;
     // Reaching it can scroll the page, which slides the branch too, so keep checking for a second.
@@ -119,4 +100,10 @@
     button.addEventListener("focus", () => reach(performance.now() + 1000));
     row.addEventListener("focusout", event => { if (!row.contains(event.relatedTarget)) row.style.setProperty("--nudge", "0px"); });
   });
+
+  // A link from another page to the credits opens them.
+  const credits = document.getElementById("song-credits");
+  const openCredits = () => { if (window.location.hash === "#song-credits") { credits.closest("details").open = true; credits.closest("details").scrollIntoView(); } };
+  window.addEventListener("hashchange", openCredits);
+  window.addEventListener("load", openCredits);
 })();

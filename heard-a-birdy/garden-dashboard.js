@@ -12,7 +12,7 @@
   const ranked = [...report.birds].sort((a, b) => b.observations - a.observations);
   document.querySelector('#survey-totals').textContent = report.species + ' species across ' + report.observations + ' detections';
   document.querySelector('#survey-ranks').innerHTML = ranked.map(bird =>
-    '<li data-species="' + bird.id + '"><span>' + bird.name + '</span><span class="rank-track"><i style="width:' +
+    '<li data-species="' + bird.id + '" data-song="' + bird.id + '"><span>' + bird.name + '</span><span class="rank-track"><i style="width:' +
     (100 * bird.observations / ranked[0].observations) + '%"></i></span><b>' + bird.observations + '</b></li>'
   ).join('');
 

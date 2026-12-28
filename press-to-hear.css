@@ -1,0 +1,50 @@
+/* Pictures of birds you can press to hear. See press-to-hear.js. */
+:root { --song-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 9.5q2.4 2.5 0 5M10 6.5q5.2 5.5 0 11M15 3.5q8 8.5 0 17'/%3E%3C/svg%3E"); }
+:where([data-song]:not(button)) { position: relative; }
+.song-press { position: absolute; inset: 0; z-index: 2; display: block; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.song-press:focus-visible { outline: 3px solid var(--mark, var(--rust, #b3331f)); outline-offset: 2px; }
+
+/* The bird bobs while it sings. */
+[data-song] > img { transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+[data-song]:hover > img { transform: scale(1.05); }
+[data-song].is-singing > img { animation: song-bob .42s ease-in-out infinite alternate; }
+@keyframes song-bob { from { transform: scale(1.04) rotate(-1.5deg); } to { transform: scale(1.09, 1.12) rotate(1.5deg); } }
+
+/* A small mark that says there's something to hear. */
+.song-cue > .song-press::before, .song-button::before {
+  content: ""; width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: var(--song-mark) center / contain no-repeat; mask: var(--song-mark) center / contain no-repeat;
+}
+.song-cue > .song-press::before { position: absolute; top: -10px; right: -6px; opacity: .6; }
+.song-cue:hover > .song-press::before, .song-cue.is-singing > .song-press::before { opacity: 1; }
+.is-singing > .song-press::before, .song-button.is-singing::before { animation: song-pulse .8s ease-in-out infinite alternate; }
+@keyframes song-pulse { from { opacity: .35; } to { opacity: 1; } }
+
+/* A bird inside a larger painting can't move, so rings spread from it. Place the spot with left, top, width and height. */
+.song-spots { position: relative; }
+.song-spots > img { display: block; }
+.song-spot { position: absolute; }
+.song-spot > .song-press { border-radius: 40%; }
+.song-spot > .song-press::before, .song-spot > .song-press::after { content: ""; position: absolute; left: 50%; top: 50%; width: 60%; aspect-ratio: 1; border: 2px solid var(--ring, #3d6b52); border-radius: 50%; translate: -50% -50%; opacity: 0; pointer-events: none; }
+.song-spot:hover > .song-press::before { opacity: .45; scale: 1.7; }
+.song-spot.is-singing > .song-press::before, .song-spot.is-singing > .song-press::after { animation: song-ring 1.8s linear infinite; }
+.song-spot.is-singing > .song-press::after { animation-delay: -.9s; }
+@keyframes song-ring { from { scale: .7; opacity: .9; } to { scale: 2.6; opacity: 0; } }
+
+/* A worded button. */
+.song-button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 18px 8px 14px; border: 1px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; line-height: 1.2; cursor: pointer; }
+.song-button[hidden] { display: none; }
+.song-button:hover { background: rgb(0 0 0 / .06); }
+.song-button:focus-visible { outline: 3px solid var(--mark, var(--rust, #b5522b)); outline-offset: 3px; }
+html:not(.can-sing) .song-hint { display: none; }
+
+.song-note { position: fixed; z-index: 200; left: 50%; bottom: 24px; max-width: calc(100vw - 32px); margin: 0; padding: 12px 20px; border-radius: 8px; background: #203e31; color: #fbfaf3; font-size: 15px; line-height: 1.4; translate: -50% 0; }
+.song-note:empty { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-song] > img { transition: none; }
+  [data-song].is-singing > img { animation: none; transform: scale(1.09); }
+  .is-singing > .song-press::before, .song-button.is-singing::before { animation: none; opacity: 1; }
+  .song-spot.is-singing > .song-press::before { animation: none; opacity: .9; scale: 1.7; }
+  .song-spot.is-singing > .song-press::after { animation: none; }
+}

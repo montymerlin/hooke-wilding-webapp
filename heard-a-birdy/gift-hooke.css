@@ -18,7 +18,7 @@
 /* Kat's existing parcel sits inside the farm rather than replacing it. */
 .gift-wrap{inset:calc(var(--header) + 34px) max(28px,calc((100vw - 830px)/2)) 34px;max-height:740px;margin:auto;box-shadow:0 20px 80px #0f241c66,0 1px 4px #13251e88;border-radius:3px;--bow-size:min(420px,75vw,65svh)}.gift-wrap .paper{background-size:cover}.gift-wrap .tag{font-family:Instrument,Georgia,serif;font-size:29px;width:220px;padding:25px 20px 20px}.gift-wrap .tag small{font:12px/1.5 DM,system-ui,sans-serif}.gift-wrap .parcel-button{top:48%}.gift-wrap::before{content:'For Julia';position:absolute;z-index:2;left:32px;top:24px;font:italic 28px Instrument,Georgia,serif;transform:rotate(-5deg);color:#3d5140}.gift-wrap.unwrapping::before{opacity:0;transition:opacity .3s}body:has(.gift-wrap:not([hidden])) .invitation-copy,body:has(.gift-wrap:not([hidden])) .photo-caption{visibility:hidden}
 .farm-portrait{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-bottom:10px}.farm-portrait>img:first-child{width:100%;height:min(60vh,620px);object-fit:cover;object-position:48% 50%;border-radius:50% 50% 2px 2px}.farm-portrait figcaption{font-size:11px;line-height:1.5;color:var(--muted);margin-top:15px;padding-right:100px}.farm-portrait .portrait-bird{position:absolute;width:clamp(110px,14vw,205px);right:-26px;bottom:0;filter:drop-shadow(0 8px 6px #31442c22);transform:rotate(-9deg)}
-.bird-study{min-height:480px;height:min(65vh,650px);position:relative;isolation:isolate;background:radial-gradient(ellipse at 53% 48%,#e3e9d6 0%,#ebeedf 30%,transparent 65%)}.study-label{position:absolute;top:20px;left:0;font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.study-perch{position:absolute;left:0;top:12%;width:95%;height:70%;object-fit:contain;z-index:-1}.study-bird{position:absolute;left:24%;top:6%;width:48%;height:65%;object-fit:contain;transform:rotate(-5deg)}.song-lines{position:absolute;left:67%;top:17%;width:70px;height:60px;fill:none;stroke:#688158;stroke-width:2;stroke-linecap:round;animation:song-breathe 3s ease-in-out both}.bird-study figcaption{position:absolute;right:12%;bottom:22%;display:flex;flex-direction:column}.bird-study figcaption span{font:34px/1.1 Instrument,Georgia,serif}.bird-study figcaption i{font-size:12px;color:var(--muted);margin-top:5px}.listening-path{position:absolute;bottom:3%;left:0;right:0;display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:20px;font-size:12px}.listening-path span{flex:1;text-align:center}.listening-path span+span{border-left:1px solid var(--line)}
+.bird-study{min-height:480px;height:min(65vh,650px);position:relative;isolation:isolate;background:radial-gradient(ellipse at 53% 48%,#e3e9d6 0%,#ebeedf 30%,transparent 65%)}.study-label{position:absolute;top:20px;left:0;font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.study-perch{position:absolute;left:0;top:12%;width:95%;height:70%;object-fit:contain;z-index:-1}.study-bird{position:absolute;left:24%;top:6%;width:48%;height:65%;object-fit:contain;transform:rotate(-5deg)}.study-bird img{width:100%;height:100%;object-fit:contain}.song-lines{position:absolute;left:67%;top:17%;width:70px;height:60px;fill:none;stroke:#688158;stroke-width:2;stroke-linecap:round;animation:song-breathe 3s ease-in-out both}.bird-study figcaption{position:absolute;right:12%;bottom:22%;display:flex;flex-direction:column}.bird-study figcaption span{font:34px/1.1 Instrument,Georgia,serif}.bird-study figcaption i{font-size:12px;color:var(--muted);margin-top:5px}.listening-path{position:absolute;bottom:3%;left:0;right:0;display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:20px;font-size:12px}.listening-path span{flex:1;text-align:center}.listening-path span+span{border-left:1px solid var(--line)}
 .art-credit{font-size:13px;color:var(--muted)}.art-credit strong{display:inline-block;margin-top:6px;font-weight:500;color:var(--ink)}.art-study{width:100%;padding:30px 0}.art-mount{background:#eee9dd;border:1px solid #c6bea9;padding:clamp(10px,2vw,25px);box-shadow:0 4px 0 #e3dccb,0 14px 32px #243b2620;position:relative}.art-study .art-mount{aspect-ratio:4/3}.art-mount video,.art-mount>img{width:100%;height:100%;object-fit:contain;background:#f5f0e6;display:block}.art-study figcaption,.wide-art figcaption{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:24px;font-size:12px;color:var(--muted)}.media-controls{display:flex;gap:4px;flex-wrap:wrap}.media-controls button{padding:10px;font-size:12px;min-height:44px;text-decoration:underline;text-underline-offset:4px}.media-controls button:hover{background:var(--sage)}#video-error{position:absolute;inset:25% 12%;padding:25px;background:var(--paper);font-size:15px}#gift-painting{border:1px solid #d9d3c4}
 .chapter.layout-story{display:flex;flex-direction:column;gap:24px;justify-content:center;padding-block:28px}.layout-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;width:100%;max-width:1180px}.layout-heading .eyebrow{margin-bottom:12px}.layout-heading h2{font-size:clamp(36px,4.1vw,64px)}.layout-heading>p{font-size:14px;max-width:32ch}.wide-art{width:min(100%,1070px)}.wide-art .art-mount{width:100%;height:min(48vh,522px)}.wide-art figcaption{margin-top:15px}.layout-choice{display:flex;gap:5px;border:1px solid var(--line);padding:4px;border-radius:5px;font-size:13px}.layout-choice button{padding:10px 18px;min-height:44px;border-radius:2px}.layout-choice .selected{background:var(--ink);color:var(--paper)}.layout-choice button:not(.selected):hover{background:var(--sage)}
 .garden-diary{background:#fffef8;border:1px solid #deded0;padding:36px clamp(22px,3vw,50px);box-shadow:8px 9px 0 #e9ecdf;transform:rotate(1deg)}.garden-diary header{padding-bottom:22px;border-bottom:1px solid var(--line)}.garden-diary .eyebrow{font-size:11px;margin-bottom:12px}.garden-diary h3{font-size:42px;line-height:1.1}.diary-date{font-size:12px;color:var(--muted);display:block;margin-top:10px}.diary-birds{list-style:none;padding:0;margin:0}.diary-birds li{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:20px 0}.diary-birds img{height:82px;width:75px;object-fit:contain}.diary-birds strong{font:29px/1.1 Instrument,Georgia,serif;display:block}.diary-birds small{display:block;font-size:11px;color:var(--muted);margin-top:7px}.heard-time{font-size:13px;margin-left:auto;font-variant-numeric:tabular-nums}.diary-foot{font:italic 24px/1.3 Instrument,Georgia,serif;margin-top:26px}
@@ -37,22 +37,26 @@ body:has(.gift-wrap[hidden]) .invitation-shade {
 }
 
 /* A portrait stamp belongs to the paper and lifts away with its fold. */
-.gift-wrap .paper.right::before {
-  content: "";
+.gift-wrap .paper-stamp {
   position: absolute;
   right: 4%;
   bottom: 24%;
+  z-index: 1;
   width: clamp(52px, 8vw, 98px);
   aspect-ratio: 4 / 5;
-  background: #f7f3dc url('assets/kat/robin.webp') center / 80% auto no-repeat;
+  display: grid;
+  place-items: center;
+  background: #f7f3dc;
   border: 3px dotted #aa9674;
   outline: 1px solid #b59e7c;
   transform: rotate(8deg);
 }
+.paper-stamp img { width: 80%; }
 
-.reveal-portraits { position: absolute; inset: 0; pointer-events: none; }
+.reveal-portraits { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .reveal-portraits figure {
   position: absolute;
+  pointer-events: auto;
   width: clamp(76px, 13vw, 200px);
   text-align: center;
   line-height: 1;
@@ -216,7 +220,8 @@ body:has(.gift-wrap:not([hidden])) .reveal-portraits { visibility: hidden; }
 .survey-head .eyebrow { margin: 0 0 12px; }
 .survey-head h2 { font-size: clamp(48px, 5.2vw, 78px); }
 .survey-head p:last-child { max-width: 76ch; margin-top: 16px; }
-.survey-head img { flex: 0 0 auto; width: clamp(90px, 11vw, 152px); height: 122px; object-fit: contain; }
+.survey-robin { flex: 0 0 auto; width: clamp(90px, 11vw, 152px); }
+.survey-robin img { width: 100%; height: 122px; object-fit: contain; }
 .survey { margin-top: 28px; background: #fffef7; border: 1px solid #c7cebd; box-shadow: 4px 5px 0 #e4e8db; }
 .survey-bar { display: flex; justify-content: space-between; align-items: center; gap: 18px; background: var(--ink); color: var(--paper); padding: 18px clamp(16px, 2.5vw, 34px); }
 .survey-label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #e1e9d8; }
@@ -263,7 +268,7 @@ body:has(.gift-wrap:not([hidden])) .reveal-portraits { visibility: hidden; }
   .survey-context { gap: 26px; }
   .survey-plot + .survey-plot { border-left: 0; }
   .survey-head { position: relative; }
-  .survey-head img { display: none; }
+  .survey-robin { display: none; }
 }
 @media (max-width: 500px) {
   .survey-bar { flex-wrap: wrap; }
@@ -290,8 +295,9 @@ body:has(.gift-wrap:not([hidden])) .reveal-portraits { visibility: hidden; }
 .visitor-notes h4 { font: 32px/1.1 Instrument, Georgia, serif; margin: 0 0 8px; }
 .visitor-notes p, .visitor-key dd, .visitor-key a { font-size: 14px; }
 .visitor-portrait { display: flex; align-items: flex-start; gap: 26px; margin: 18px 0 10px; }
-.visitor-portrait img:first-child { width: 140px; height: 112px; object-fit: contain; }
-.visitor-portrait img:last-child { width: 48px; height: auto; }
+.visitor-bird { width: 140px; }
+.visitor-bird img { width: 100%; height: 112px; object-fit: contain; }
+.visitor-portrait > img { width: 48px; height: auto; }
 .visitor-key dl { margin: 12px 0 16px; }
 .visitor-key dl > div { position: relative; padding: 10px 0 10px 66px; border-bottom: 1px solid var(--line); }
 .visitor-key dt { font: 24px/1.2 Instrument, Georgia, serif; }
@@ -301,4 +307,32 @@ body:has(.gift-wrap:not([hidden])) .reveal-portraits { visibility: hidden; }
   .visitor-notes { grid-template-columns: 1fr; }
   .visitor-key dl > div { padding-left: 52px; }
   .visitor-key dt img { width: 40px; }
+}
+
+/* Pressing a bird to hear it. The rest is in /press-to-hear.css. */
+.birdsong-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; padding: 0 4px; font-size: 14px; color: var(--muted); }
+.birdsong-toggle:hover { color: var(--ink); }
+.birdsong-toggle { position: relative; }
+.birdsong-toggle::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--song-mark) center / contain no-repeat; mask: var(--song-mark) center / contain no-repeat; }
+.birdsong-toggle[aria-pressed=false]::before { opacity: .45; }
+.birdsong-toggle[aria-pressed=false]::after { content: ""; position: absolute; left: 3px; top: 50%; width: 22px; height: 1.5px; background: currentColor; rotate: -45deg; }
+.birdsong-toggle:not([hidden]) + .farm-return { margin-left: 0; }
+.gift-location + .birdsong-toggle { margin-left: auto; }
+.invitation-copy > .song-hint { margin-top: 14px !important; font-size: 15px !important; }
+.gallery-songs { margin-top: 18px; color: var(--muted); font-size: 15px; }
+.gallery-songs a { color: inherit; }
+.wide-art .art-mount { container-type: size; display: grid; place-items: center; }
+.wide-art .song-spots { width: min(100cqw, 177.78cqh); aspect-ratio: 16 / 9; }
+.wide-art .song-spots > img { width: 100%; height: 100%; }
+.survey-ranks li:hover > span:first-child, .survey-ranks .is-singing > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.survey-ranks .is-singing .rank-track i { background: #b5522b; }
+@media (max-width: 650px) {
+  .birdsong-toggle { flex: none; justify-content: center; width: 40px; padding: 0; }
+  .birdsong-toggle span { display: none; }
+  .birdsong-toggle[aria-pressed=false]::after { left: 9px; }
+  .birdsong-toggle:not([hidden]) + .farm-return { flex: none; }
+}
+@media (max-width: 360px) {
+  .farm-header { gap: 6px; }
+  .birdsong-toggle { width: 34px; }
 }

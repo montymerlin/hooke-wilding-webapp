@@ -35,12 +35,14 @@
     <link rel="stylesheet" href="/styles.css?v=mobile-audit" />
     <link rel="stylesheet" href="/wildlife.css?v=verge-3" />
     <link rel="stylesheet" href="/projects/story.css?v=4" />
-    <link rel="stylesheet" href="/projects/birdy.css?v=4" />
+    <link rel="stylesheet" href="/press-to-hear.css?v=1" />
+    <link rel="stylesheet" href="/projects/birdy.css?v=5" />
     <noscript><link rel="stylesheet" href="/projects/plain.css?v=6" /></noscript>
     <script defer src="/wildlife.js?v=verge-2"></script>
     <script defer src="/data/projects-data.js?v=6"></script>
     <script defer src="/projects/story.js?v=4"></script>
-    <script defer src="/projects/birdy.js?v=4"></script>
+    <script defer src="/press-to-hear.js?v=1"></script>
+    <script defer src="/projects/birdy.js?v=5"></script>
     <script defer src="/nav.js?v=atlas-20261121"></script>
   </head>
   <body class="story story--birdy" data-project="heard-a-birdy">
@@ -67,9 +69,9 @@
 
     <main id="story">
       <section class="opening" data-scene="opening" data-measure="pass">
-        <div class="opening__art" aria-hidden="true">
+        <div class="opening__art">
           <img class="birdy__branch" src="/assets/projects/birdy/hawthorn.webp" width="1600" height="533" alt="" />
-          <img class="birdy__finch" src="/assets/projects/birdy/goldfinch.webp" width="720" height="601" alt="" />
+          <span class="birdy__finch song-cue" data-song="goldfinch"><img src="/assets/projects/birdy/goldfinch.webp" width="720" height="601" alt="" /></span>
         </div>
         <div class="wrap">
           <p class="crumb"><a href="/projects">Projects</a><span class="stage-mark" data-stage-mark>Making</span></p>
@@ -83,6 +85,7 @@
           <div class="garden__pan" aria-hidden="true">
             <img src="/heard-a-birdy/assets/field-guide/garden-to-farmhouse.webp" width="1859" height="846" alt="" loading="lazy" />
             <svg class="garden__song" viewBox="0 0 200 200"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="30"/></svg>
+            <span class="garden__singer" data-song="goldfinch"></span>
             <div class="garden__screen"><i class="garden__painting"></i><span class="garden__branch"><img src="/heard-a-birdy/assets/gift-view-branch-2880.webp" width="2880" height="1620" alt="" loading="lazy" /><img class="garden__finch" src="/heard-a-birdy/assets/kat/goldfinch.webp" width="480" height="401" alt="" loading="lazy" /></span></div>
           </div>
           <figure class="spectrum">
@@ -93,6 +96,7 @@
             <li class="is-right is-low" data-at="0 .17">
               <h2>A goldfinch sings</h2>
               <p>It’s over in a few seconds. If you were indoors with the kettle on, you’d never know.</p>
+              <button class="song-button" type="button" data-song="goldfinch" hidden>Hear a goldfinch</button>
             </li>
             <li class="is-right is-low" data-at=".21 .36">
               <h2>A microphone hears it</h2>
@@ -181,10 +185,20 @@
       <section class="tree" aria-labelledby="treeHeading">
         <div class="wrap tree__head">
           <h2 class="story-h2" id="treeHeading">Everyone who’s <i>been by</i></h2>
-          <p>As more voices are heard, they gather in a tree. You can see at a glance how many kinds of bird share a garden.</p>
+          <p>As more voices are heard, they gather in a tree. You can see at a glance how many kinds of bird share a garden. <span class="song-hint">Press one to pick out its voice.</span></p>
         </div>
         <figure>
-          <img src="/heard-a-birdy/assets/gift-view-tree-2880.webp" width="2880" height="1620" loading="lazy" alt="Eight birds in a watercolour tree: a blackbird, robin, chaffinch, blue tit, treecreeper, mallard, barn owl and rook." />
+          <div class="song-spots">
+            <img src="/heard-a-birdy/assets/gift-view-tree-2880.webp" width="2880" height="1620" loading="lazy" alt="Eight birds in a watercolour tree: a blackbird, robin, chaffinch, blue tit, treecreeper, mallard, barn owl and rook." />
+            <span class="song-spot" data-song="chaffinch" style="left:4.3%;top:38.3%;width:9.4%;height:22.8%"></span>
+            <span class="song-spot" data-song="blue-tit" style="left:14.0%;top:43.0%;width:13.2%;height:19.8%"></span>
+            <span class="song-spot" data-song="blackbird" style="left:39.9%;top:7.7%;width:10.8%;height:20.2%"></span>
+            <span class="song-spot" data-song="treecreeper" style="left:50.0%;top:38.5%;width:7.6%;height:17.9%"></span>
+            <span class="song-spot" data-song="robin" style="left:61.4%;top:12.8%;width:10.3%;height:19.3%"></span>
+            <span class="song-spot" data-song="mallard" style="left:74.7%;top:34.6%;width:12.6%;height:19.5%"></span>
+            <span class="song-spot" data-song="barn-owl" style="left:61.5%;top:59.8%;width:9.9%;height:18.8%"></span>
+            <span class="song-spot" data-song="rook" style="left:72.9%;top:58.0%;width:10.8%;height:20.7%"></span>
+          </div>
           <figcaption class="wrap">An example. These birds haven’t been picked up by the microphone yet.</figcaption>
         </figure>
       </section>
@@ -245,7 +259,7 @@
         </details>
         <details>
           <summary>Who recorded the songs</summary>
-          <ul>
+          <ul id="song-credits">
             <li>Some of the clips are shortened.</li>
             <li>Barn owl: <a href="https://commons.wikimedia.org/wiki/File:Barn_Owl_(Tyto_alba)_(W_TYTO_ALBA_R1_C16).ogg">Victor C. Lewis / The British Library Board</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
             <li>Blackbird: <a href="https://commons.wikimedia.org/wiki/File:Common_Blackbird_(Turdus_merula)_(W1CDR0001425_BD22).ogg">Lawrence Shove / The British Library Board</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>

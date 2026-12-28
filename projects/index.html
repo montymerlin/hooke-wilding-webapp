@@ -34,12 +34,14 @@
     <meta name="twitter:image:alt" content="Six project cards from Hooke Farm, among them a crane and a beaver, butterflies, a painted valley and a barn owl." />
     <link rel="stylesheet" href="/styles.css?v=mobile-audit" />
     <link rel="stylesheet" href="/wildlife.css?v=verge-3" />
-    <link rel="stylesheet" href="/projects/index.css?v=5" />
+    <link rel="stylesheet" href="/press-to-hear.css?v=1" />
+    <link rel="stylesheet" href="/projects/index.css?v=6" />
     <script defer src="/wildlife.js?v=verge-2"></script>
     <script defer src="/data/projects-data.js?v=6"></script>
     <script defer src="/projects/story.js?v=4"></script>
     <script defer src="/projects/papers.js?v=1"></script>
-    <script defer src="/projects/index.js?v=5"></script>
+    <script defer src="/press-to-hear.js?v=1"></script>
+    <script defer src="/projects/index.js?v=6"></script>
     <script defer src="/nav.js?v=atlas-20261121"></script>
   </head>
   <body class="page-projects">
@@ -148,13 +150,17 @@
               <div class="cover__film">
                 <video muted playsinline preload="auto" data-poster="/assets/projects/birdy/cover-poster.webp" data-src="/assets/projects/birdy/cover.mp4" width="800" height="600" tabindex="-1"></video>
                 <img class="cover__bird" data-src="/heard-a-birdy/assets/birds/goldfinch.webp" width="1448" height="1086" alt="" />
+                <span class="cover__singer" data-song="goldfinch"></span>
               </div>
             </div>
             <div class="cover__text">
               <span class="stage-mark" data-stage-of="heard-a-birdy">Making</span>
               <h2>Heard <i>a Birdy</i></h2>
               <p>A microphone in the garden, a small computer, and a painted portrait that takes shape indoors when a bird sings outside.</p>
-              <a class="cover__go" href="/projects/heard-a-birdy">Read the story<span class="visually-hidden">: Heard a Birdy</span></a>
+              <div class="cover__actions">
+                <a class="cover__go" href="/projects/heard-a-birdy">Read the story<span class="visually-hidden">: Heard a Birdy</span></a>
+                <button class="song-button" type="button" data-song="goldfinch" hidden>Hear a goldfinch</button>
+              </div>
             </div>
           </article>
           <article class="cover cover--tv-app" data-cover="tv-app">
@@ -237,6 +243,7 @@
               <span class="project-card__date" data-date-of="wilding-agent"></span>
             </span>
           </a>
+          <div class="project-card__birds"><span class="song-spot" data-song="barn-owl" style="left:20.8%;top:8.3%;width:27.1%;height:34.7%"></span></div>
         </li>
         <li>
           <a class="project-card" href="/projects/heard-a-birdy" data-card="heard-a-birdy">
@@ -248,6 +255,7 @@
               <span class="project-card__date" data-date-of="heard-a-birdy"></span>
             </span>
           </a>
+          <div class="project-card__birds"><span class="song-spot" data-song="robin" style="left:16.2%;top:43.1%;width:36.5%;height:40.3%"></span><span class="song-spot" data-song="blue-tit" style="left:56.7%;top:46.7%;width:31.2%;height:27.8%"></span></div>
         </li>
         <li>
           <a class="project-card" href="/projects/tv-app" data-card="tv-app">
@@ -295,7 +303,7 @@
         <p class="stages__ask">What would you look into? Leave us a question in the <a href="/guestbook">guestbook</a>.</p>
       </section>
 
-      <p class="projects__credit">The valley is painted from open data. Ground: © Environment Agency copyright and/or database right, Open Government Licence v3.0, via Mapterhorn. Trees: Meta and World Resources Institute, CC BY 4.0. Fields: contains modified Copernicus Sentinel data 2026; ESA WorldCover 2021, CC BY 4.0. Rivers, roads and buildings: © OpenStreetMap contributors, ODbL, via Overture Maps. The other pictures are credited on each project’s page.</p>
+      <p class="projects__credit">The valley is painted from open data. Ground: © Environment Agency copyright and/or database right, Open Government Licence v3.0, via Mapterhorn. Trees: Meta and World Resources Institute, CC BY 4.0. Fields: contains modified Copernicus Sentinel data 2026; ESA WorldCover 2021, CC BY 4.0. Rivers, roads and buildings: © OpenStreetMap contributors, ODbL, via Overture Maps. The other pictures are credited on each project’s page, and the birds’ songs on <a href="/projects/heard-a-birdy#song-credits">Heard a Birdy</a>.</p>
       </div>
     </main>
 

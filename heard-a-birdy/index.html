@@ -8,14 +8,17 @@
   <link rel="icon" href="/assets/sunflower.webp">
   <link rel="preload" as="font" type="font/woff2" href="/assets/type/instrument-serif.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/about/mill-pond.webp">
-  <link rel="stylesheet" href="/heard-a-birdy/gift-wrap.css?v=cf03c017f0"><link rel="stylesheet" href="/heard-a-birdy/gift-hooke.css?v=657359f18d">
-  <script defer src="/heard-a-birdy/example-data.js?v=958a6581cc"></script><script defer src="/heard-a-birdy/garden-dashboard.js?v=1e2eae0f36"></script>
-  <script defer src="/heard-a-birdy/gift-hooke.js?v=16201a45a0"></script><script defer src="/heard-a-birdy/gift-wrap.js?v=ab455f0cce"></script>
+  <link rel="stylesheet" href="/press-to-hear.css?v=1"><link rel="stylesheet" href="/heard-a-birdy/gift-wrap.css?v=birdsong-1"><link rel="stylesheet" href="/heard-a-birdy/gift-hooke.css?v=birdsong-1">
+  <script defer src="/heard-a-birdy/example-data.js?v=958a6581cc"></script><script defer src="/heard-a-birdy/garden-dashboard.js?v=birdsong-1"></script>
+  <script defer src="/heard-a-birdy/gift-hooke.js?v=birdsong-1"></script><script defer src="/heard-a-birdy/gift-wrap.js?v=birdsong-1"></script>
+  <!-- After the scripts that draw the parcel and the dashboard, so it finds the birds in them. -->
+  <script defer src="/press-to-hear.js?v=1"></script>
 </head>
 <body>
 <header class="farm-header">
   <a class="farm-brand" href="/" aria-label="Return to Hooke Farm"><img src="/assets/sunflower.webp" width="36" height="36" alt=""><span>Hooke Farm <i>Wilding</i></span></a>
   <span class="gift-location">A little gift from the garden</span>
+  <button class="birdsong-toggle" id="birdsong-toggle" type="button" hidden><span>Birdsong on</span></button>
   <a class="farm-return" href="/about">Back to the farm</a>
 </header>
 <main id="intro" inert>
@@ -23,16 +26,17 @@
     <img class="invitation-photo" src="/assets/about/mill-pond.webp" width="1600" height="1200" alt="The mill pond at Hooke, with reeds along the banks and the farm buildings beyond." fetchpriority="high">
     <div class="invitation-shade"></div>
     <div class="reveal-portraits" role="group" aria-label="Bird portraits">
-      <figure><img src="/heard-a-birdy/assets/kat/goldfinch.webp" alt="" decoding="async"><figcaption>Goldfinch</figcaption></figure>
-      <figure><img src="/heard-a-birdy/assets/kat/jay.webp" alt="" decoding="async"><figcaption>Jay</figcaption></figure>
-      <figure><img src="/heard-a-birdy/assets/kat/wren.webp" alt="" decoding="async"><figcaption>Wren</figcaption></figure>
-      <figure><img src="/heard-a-birdy/assets/kat/barn-owl.webp" alt="" decoding="async"><figcaption>Barn owl</figcaption></figure>
+      <figure class="song-cue" data-song="goldfinch"><img src="/heard-a-birdy/assets/kat/goldfinch.webp" alt="" decoding="async"><figcaption>Goldfinch</figcaption></figure>
+      <figure class="song-cue" data-song="jay"><img src="/heard-a-birdy/assets/kat/jay.webp" alt="" decoding="async"><figcaption>Jay</figcaption></figure>
+      <figure class="song-cue" data-song="wren"><img src="/heard-a-birdy/assets/kat/wren.webp" alt="" decoding="async"><figcaption>Wren</figcaption></figure>
+      <figure class="song-cue" data-song="barn-owl"><img src="/heard-a-birdy/assets/kat/barn-owl.webp" alt="" decoding="async"><figcaption>Barn owl</figcaption></figure>
     </div>
     <div class="invitation-copy">
       <p class="eyebrow">For Julia · with love, from Monty &amp; Kat</p>
       <h1 id="welcome-title" tabindex="-1">Heard a <i>Birdy</i></h1>
       <p>A listening garden for you, Mum.<br>When a bird sings outside, its portrait takes shape indoors.</p>
       <button class="button light" id="entrance">Step into the garden</button>
+      <p class="song-hint">Press a bird to hear it.</p>
     </div>
     <p class="photo-caption">The mill pond, Hooke Farm <span>West Dorset</span></p>
   </section>
@@ -49,7 +53,7 @@
     <figure class="farm-portrait">
       <img src="/assets/about/farm-summer.webp" width="1400" height="1050" alt="A mown path curves through long grass and yellow flowers beside the farmhouse at Hooke.">
       <figcaption>The meadow path beside the farmhouse · Hooke Farm</figcaption>
-      <img class="portrait-bird" src="/heard-a-birdy/assets/birds/goldfinch.webp" alt="An illustrated goldfinch">
+      <span class="portrait-bird song-cue" data-song="goldfinch"><img src="/heard-a-birdy/assets/birds/goldfinch.webp" alt="An illustrated goldfinch"></span>
     </figure>
   </section>
 
@@ -59,21 +63,22 @@
       <h2 id="listen-title" tabindex="-1">Who’s that<br><i>in the garden?</i></h2>
       <p>A small microphone will listen from a sheltered spot in your garden. When a bird calls, it picks up the sound and passes it to a little computer called a Raspberry Pi.</p>
       <p>BirdNET listens for patterns in the call and suggests which bird sang. On your screen indoors, a portrait of the bird takes shape.</p>
-      <p class="example-note">Imagine a goldfinch calling. This is an example of what your garden could hear.</p>
+      <p class="example-note">Imagine a goldfinch calling. <span class="song-hint">Press the painting to hear one.</span> This is an example of what your garden could hear.</p>
       <a class="source-link gallery-link" href="#gallery-title">Browse all 45 bird portraits ↓</a>
     </div>
     <figure class="bird-study">
       <span class="study-label">A possible voice in the garden</span>
       <img class="study-perch" src="/heard-a-birdy/assets/hawthorn-perch.webp" alt="">
-      <img class="study-bird" src="/heard-a-birdy/assets/birds/goldfinch.webp" alt="A watercolour goldfinch, with a red face and bright yellow wing markings">
+      <span class="study-bird" data-song="goldfinch"><img src="/heard-a-birdy/assets/birds/goldfinch.webp" alt="A watercolour goldfinch, with a red face and bright yellow wing markings"></span>
       <svg class="song-lines" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 38q18 12 0 24M45 22q40 28 0 56M75 9q55 41 0 82"/></svg>
       <figcaption><span>Goldfinch</span><i>Carduelis carduelis</i></figcaption>
       <div class="listening-path" aria-label="How the gift works"><span><img src="/heard-a-birdy/assets/field-guide/kit-mic.svg" alt="">Garden microphone</span><span><img src="/heard-a-birdy/assets/field-guide/garden-pi.svg" alt="">BirdNET on the Pi</span><span><img src="/heard-a-birdy/assets/field-guide/painting-page.svg" alt="">A portrait indoors</span></div>
     </figure>
     <section class="bird-gallery" aria-labelledby="gallery-title">
       <h3 id="gallery-title" tabindex="-1">The bird portraits</h3>
+      <p class="gallery-songs"><span class="song-hint">Press a bird to hear it. A few are still waiting for a recording.</span> <a href="/projects/heard-a-birdy#song-credits">Who recorded the songs</a></p>
       <div class="portrait-grid">
-        <figure>
+        <figure class="song-cue" data-song="barn-owl">
           <img src="/heard-a-birdy/assets/kat/barn-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Barn owl<i>Tyto alba</i></figcaption>
         </figure>
@@ -81,39 +86,39 @@
           <img src="/heard-a-birdy/assets/kat/black-headed-gull.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Black-headed gull<i>Chroicocephalus ridibundus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="blackbird">
           <img src="/heard-a-birdy/assets/kat/blackbird.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Blackbird<i>Turdus merula</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="blackcap">
           <img src="/heard-a-birdy/assets/kat/blackcap.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Blackcap<i>Sylvia atricapilla</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="blue-tit">
           <img src="/heard-a-birdy/assets/kat/blue-tit.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Blue tit<i>Cyanistes caeruleus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="bullfinch">
           <img src="/heard-a-birdy/assets/kat/bullfinch.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Bullfinch<i>Pyrrhula pyrrhula</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="buzzard">
           <img src="/heard-a-birdy/assets/kat/buzzard.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Buzzard<i>Buteo buteo</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="carrion-crow">
           <img src="/heard-a-birdy/assets/kat/carrion-crow.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Carrion crow<i>Corvus corone</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="chaffinch">
           <img src="/heard-a-birdy/assets/kat/chaffinch.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Chaffinch<i>Fringilla coelebs</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="coal-tit">
           <img src="/heard-a-birdy/assets/kat/coal-tit.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Coal tit<i>Periparus ater</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="collared-dove">
           <img src="/heard-a-birdy/assets/kat/collared-dove.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Collared dove<i>Streptopelia decaocto</i></figcaption>
         </figure>
@@ -121,7 +126,7 @@
           <img src="/heard-a-birdy/assets/kat/common-gull.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Common gull<i>Larus canus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="dunnock">
           <img src="/heard-a-birdy/assets/kat/dunnock.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Dunnock<i>Prunella modularis</i></figcaption>
         </figure>
@@ -129,31 +134,31 @@
           <img src="/heard-a-birdy/assets/kat/feral-pigeon.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Feral pigeon<i>Columba livia</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="fieldfare">
           <img src="/heard-a-birdy/assets/kat/fieldfare.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Fieldfare<i>Turdus pilaris</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="goldcrest">
           <img src="/heard-a-birdy/assets/kat/goldcrest.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Goldcrest<i>Regulus regulus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="goldfinch">
           <img src="/heard-a-birdy/assets/kat/goldfinch.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Goldfinch<i>Carduelis carduelis</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="great-spotted-woodpecker">
           <img src="/heard-a-birdy/assets/kat/great-spotted-woodpecker.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Great spotted woodpecker<i>Dendrocopos major</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="great-tit">
           <img src="/heard-a-birdy/assets/kat/great-tit.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Great tit<i>Parus major</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="green-woodpecker">
           <img src="/heard-a-birdy/assets/kat/green-woodpecker.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Green woodpecker<i>Picus viridis</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="greenfinch">
           <img src="/heard-a-birdy/assets/kat/greenfinch.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Greenfinch<i>Chloris chloris</i></figcaption>
         </figure>
@@ -161,19 +166,19 @@
           <img src="/heard-a-birdy/assets/kat/herring-gull.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Herring gull<i>Larus argentatus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="house-sparrow">
           <img src="/heard-a-birdy/assets/kat/house-sparrow.webp" alt="" loading="lazy" decoding="async">
           <figcaption>House sparrow<i>Passer domesticus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="jackdaw">
           <img src="/heard-a-birdy/assets/kat/jackdaw.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Jackdaw<i>Corvus monedula</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="jay">
           <img src="/heard-a-birdy/assets/kat/jay.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Jay<i>Garrulus glandarius</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="little-owl">
           <img src="/heard-a-birdy/assets/kat/little-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Little owl<i>Athene noctua</i></figcaption>
         </figure>
@@ -181,39 +186,39 @@
           <img src="/heard-a-birdy/assets/kat/long-eared-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Long-eared owl<i>Asio otus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="long-tailed-tit">
           <img src="/heard-a-birdy/assets/kat/long-tailed-tit.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Long-tailed tit<i>Aegithalos caudatus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="magpie">
           <img src="/heard-a-birdy/assets/kat/magpie.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Magpie<i>Pica pica</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="mallard">
           <img src="/heard-a-birdy/assets/kat/mallard.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Mallard<i>Anas platyrhynchos</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="nuthatch">
           <img src="/heard-a-birdy/assets/kat/nuthatch.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Nuthatch<i>Sitta europaea</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="pheasant">
           <img src="/heard-a-birdy/assets/kat/pheasant.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Pheasant<i>Phasianus colchicus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="pied-wagtail">
           <img src="/heard-a-birdy/assets/kat/pied-wagtail.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Pied wagtail<i>Motacilla alba</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="redwing">
           <img src="/heard-a-birdy/assets/kat/redwing.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Redwing<i>Turdus iliacus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="robin">
           <img src="/heard-a-birdy/assets/kat/robin.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Robin<i>Erithacus rubecula</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="rook">
           <img src="/heard-a-birdy/assets/kat/rook.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Rook<i>Corvus frugilegus</i></figcaption>
         </figure>
@@ -221,35 +226,35 @@
           <img src="/heard-a-birdy/assets/kat/short-eared-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Short-eared owl<i>Asio flammeus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="siskin">
           <img src="/heard-a-birdy/assets/kat/siskin.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Siskin<i>Spinus spinus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="song-thrush">
           <img src="/heard-a-birdy/assets/kat/song-thrush.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Song thrush<i>Turdus philomelos</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="sparrowhawk">
           <img src="/heard-a-birdy/assets/kat/sparrowhawk.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Sparrowhawk<i>Accipiter nisus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="starling">
           <img src="/heard-a-birdy/assets/kat/starling.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Starling<i>Sturnus vulgaris</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="tawny-owl">
           <img src="/heard-a-birdy/assets/kat/tawny-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Tawny owl<i>Strix aluco</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="treecreeper">
           <img src="/heard-a-birdy/assets/kat/treecreeper.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Treecreeper<i>Certhia familiaris</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="woodpigeon">
           <img src="/heard-a-birdy/assets/kat/woodpigeon.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Woodpigeon<i>Columba palumbus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="wren">
           <img src="/heard-a-birdy/assets/kat/wren.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Wren<i>Troglodytes troglodytes</i></figcaption>
         </figure>
@@ -266,7 +271,7 @@
       <p class="art-credit">Kat painted the birds and designed your listening garden.</p>
     </div>
     <figure class="art-study">
-      <div class="art-mount">
+      <div class="art-mount" data-song="goldfinch">
         <video id="gift-painting" preload="auto" muted playsinline poster="/heard-a-birdy/assets/birds/goldfinch.webp" aria-label="A goldfinch painting appears from sketch to watercolour"><source src="/heard-a-birdy/assets/video/wall-portrait.mp4" type="video/mp4"></video>
         <p id="video-error" hidden>The film couldn’t load. You can still explore the finished paintings on the next pages.</p>
       </div>
@@ -275,14 +280,14 @@
   </section>
 
   <section class="chapter layout-story" data-chapter="4" hidden aria-labelledby="branch-title">
-    <div class="layout-heading"><div><p class="eyebrow">A picture that grows with the day</p><h2 id="branch-title" tabindex="-1">A gathering <i>on the branch.</i></h2></div><p>Birds appear in the order they’re heard.<br>The sky colours follow the time of day.</p></div>
-    <figure class="wide-art"><div class="art-mount"><img src="/heard-a-birdy/assets/gift-view-branch-2880.webp" width="2880" height="1620" loading="lazy" alt="A robin and a blue tit perch side by side, with a blackbird on a higher branch."></div><figcaption><span>Along the branch</span><span>Example composition · not Hooke listening data</span></figcaption></figure>
+    <div class="layout-heading"><div><p class="eyebrow">A picture that grows with the day</p><h2 id="branch-title" tabindex="-1">A gathering <i>on the branch.</i></h2></div><p>Birds appear in the order they’re heard.<br>The sky colours follow the time of day.<br class="song-hint"><span class="song-hint">Press one to hear it.</span></p></div>
+    <figure class="wide-art"><div class="art-mount"><div class="song-spots"><img src="/heard-a-birdy/assets/gift-view-branch-2880.webp" width="2880" height="1620" loading="lazy" alt="A robin and a blue tit perch side by side, with a blackbird on a higher branch."><span class="song-spot" data-song="robin" style="left:16.1%;top:33.6%;width:13.3%;height:26.9%"></span><span class="song-spot" data-song="blue-tit" style="left:35.4%;top:34.6%;width:13.5%;height:24.2%"></span><span class="song-spot" data-song="blackbird" style="left:63.1%;top:21.0%;width:13.2%;height:25.9%"></span></div></div><figcaption><span>Along the branch</span><span>Example composition · not Hooke listening data</span></figcaption></figure>
     <div class="layout-choice" aria-label="Painting layouts"><button class="selected" aria-pressed="true" data-go="4">Along the branch</button><button aria-pressed="false" data-go="5">In the painted tree</button></div>
   </section>
 
   <section class="chapter layout-story" data-chapter="5" hidden aria-labelledby="tree-title">
-    <div class="layout-heading"><div><p class="eyebrow">Another way to see who’s been by</p><h2 id="tree-title" tabindex="-1">A tree full <i>of familiar faces.</i></h2></div><p>Different voices find a place together.<br>A growing picture of the garden’s variety.</p></div>
-    <figure class="wide-art"><div class="art-mount"><img src="/heard-a-birdy/assets/gift-view-tree-2880.webp" width="2880" height="1620" loading="lazy" alt="Eight birds share a watercolour tree. A blackbird perches near the top and a barn owl sits low in the fork."></div><figcaption><span>In the painted tree</span><span>Example composition · not Hooke listening data</span></figcaption></figure>
+    <div class="layout-heading"><div><p class="eyebrow">Another way to see who’s been by</p><h2 id="tree-title" tabindex="-1">A tree full <i>of familiar faces.</i></h2></div><p>Different voices find a place together.<br>A growing picture of the garden’s variety.<br class="song-hint"><span class="song-hint">Press a bird to pick out its voice.</span></p></div>
+    <figure class="wide-art"><div class="art-mount"><div class="song-spots"><img src="/heard-a-birdy/assets/gift-view-tree-2880.webp" width="2880" height="1620" loading="lazy" alt="Eight birds share a watercolour tree. A blackbird perches near the top and a barn owl sits low in the fork."><span class="song-spot" data-song="chaffinch" style="left:4.3%;top:38.3%;width:9.4%;height:22.8%"></span><span class="song-spot" data-song="blue-tit" style="left:14.0%;top:43.0%;width:13.2%;height:19.8%"></span><span class="song-spot" data-song="blackbird" style="left:39.9%;top:7.7%;width:10.8%;height:20.2%"></span><span class="song-spot" data-song="treecreeper" style="left:50.0%;top:38.5%;width:7.6%;height:17.9%"></span><span class="song-spot" data-song="robin" style="left:61.4%;top:12.8%;width:10.3%;height:19.3%"></span><span class="song-spot" data-song="mallard" style="left:74.7%;top:34.6%;width:12.6%;height:19.5%"></span><span class="song-spot" data-song="barn-owl" style="left:61.5%;top:59.8%;width:9.9%;height:18.8%"></span><span class="song-spot" data-song="rook" style="left:72.9%;top:58.0%;width:10.8%;height:20.7%"></span></div></div><figcaption><span>In the painted tree</span><span>Example composition · not Hooke listening data</span></figcaption></figure>
     <div class="layout-choice" aria-label="Painting layouts"><button aria-pressed="false" data-go="4">Along the branch</button><button class="selected" aria-pressed="true" data-go="5">In the painted tree</button></div>
   </section>
 
@@ -292,7 +297,7 @@
         <h2 id="record-title" tabindex="-1">Your garden, <i>in numbers.</i></h2>
         <p>Mum, when the listener recognises a call, it adds the bird’s name and the time to your diary. Look across those entries and you can see when the chorus starts, which voices return and how the garden changes through the seasons.</p>
       </div>
-      <img src="/heard-a-birdy/assets/kat/robin.webp" width="160" height="140" alt="A painted robin">
+      <span class="survey-robin song-cue" data-song="robin"><img src="/heard-a-birdy/assets/kat/robin.webp" width="160" height="140" alt="A painted robin"></span>
     </header>
     <section class="survey" aria-labelledby="survey-title">
       <header class="survey-bar">
@@ -322,7 +327,7 @@
       <div class="visitor-example">
         <h3 id="visitor-title">A less familiar voice</h3>
         <div class="visitor-portrait">
-          <img src="/heard-a-birdy/assets/kat/jay.webp" alt="A painted jay, with a pink breast and a flash of blue on its wing." loading="lazy">
+          <span class="visitor-bird song-cue" data-song="jay"><img src="/heard-a-birdy/assets/kat/jay.webp" alt="A painted jay, with a pink breast and a flash of blue on its wing." loading="lazy"></span>
           <img src="/heard-a-birdy/assets/bird-marks/unusual-visitor-v2.webp" alt="Iridescent feather for an unusual visitor" loading="lazy">
         </div>
         <h4>Jay</h4>
@@ -350,9 +355,11 @@
       <p>I’ll set this up for you at Hooke, Mum. From the farmhouse you’ll be able to see which bird is singing out in the garden.</p>
     </header>
     <figure class="farmhouse-scene">
-      <div class="farmhouse-illustration">
+      <div class="farmhouse-illustration song-spots">
         <img src="/heard-a-birdy/assets/field-guide/garden-to-farmhouse.webp" width="1859" height="846" loading="lazy" alt="A goldfinch calls above a sheltered garden microphone. Its cable leads to a Raspberry Pi beside the farmhouse. Inside, a portrait of the goldfinch appears on a framed screen.">
         <img class="farmhouse-screen-bird" src="/heard-a-birdy/assets/kat/goldfinch.webp" alt="" loading="lazy">
+        <span class="song-spot" data-song="goldfinch" style="left:9%;top:14%;width:11%;height:20%"></span>
+        <span class="song-spot" data-song="goldfinch" style="left:77.2%;top:23.2%;width:14.2%;height:19.3%"></span>
       </div>
       <figcaption>When the microphone picks up a call, the sound converter passes it to the Pi. BirdNET suggests the species, the server adds it to your diary, and the bird’s portrait appears indoors.</figcaption>
     </figure>

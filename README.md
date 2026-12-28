@@ -132,6 +132,14 @@ After editing, run `node tools/check_nature_news.js` and change the `?v=` date o
 - **Heard today** is `heard-today.js` and `heard-today.css` at the top of the repository. Any page can use it by loading both and adding `<div data-heard-today></div>`.
 - **Checks:** serve the repository, then run `node tools/test_tv.cjs` (needs Playwright).
 
+## Press a bird to hear it
+
+`press-to-hear.js` and `press-to-hear.css` turn any picture of a bird into something you can press to hear it sing. Load both, then add `data-song="wren"` to the element around the picture, using a file name from `assets/field-guide/sounds/`. For a bird inside a larger painting, place a `<span class="song-spot" data-song="wren">` over it. The notes at the top of the script have the details.
+
+- **Where it's used**: the present at `/heard-a-birdy`, the projects page, and the Heard a Birdy project page.
+- **The present sings by itself** as it's unwrapped and while the goldfinch is painted. The Birdsong switch in its header turns that off, and the browser remembers it. Pressing a bird always works.
+- **Adding a recording**: put the clip in `assets/field-guide/sounds/`, give it a level in `LEVEL` in `press-to-hear.js`, and credit it under "Who recorded the songs" in `projects/heard-a-birdy.html`.
+
 ## Guestbook
 
 The page opens on the approved notes; a **Leave a note** button opens the form (link straight to it with `hooke.farm/guestbook#leave-a-note`, e.g. from a QR code on the farm). A post is saved as pending, and an email goes to the moderators with the note, its photos and a **Review and approve** button. That button opens a page (`/api/guestbook-review`) where they approve or decline it; once a note is live, the same link lets them take it down. Opening the link changes nothing by itself, so email link scanners can't approve posts.
@@ -225,7 +233,7 @@ python3 tools/build_content_youtube_dates.py --write
 ## Repo layout (high-level)
 
 - **Pages**: `index.html`, `field-guide.html`, `discover.html`, `gallery.html`, `about.html`, `projects/`
-- **Logic**: `app.js`, `field-guide.js`, `heard-today.js`
+- **Logic**: `app.js`, `field-guide.js`, `heard-today.js`, `press-to-hear.js`
 - **TV page**: `tv/`
 - **Styles**: `styles.css` (shared), `arrival.css`, `feature-view.css`, `field-guide.css`
 - **Data**: `data/`
