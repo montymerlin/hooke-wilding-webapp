@@ -7,27 +7,19 @@
  * singing bird gets the class is-singing. A picture inside aria-hidden can be pressed with a mouse or a finger
  * only, so give the page another way to hear that bird.
  *
- * Every recording is credited at /projects/heard-a-birdy#song-credits.
+ * The recordings are cleaned and brought to a gentle level by tools/clean_birdsong.py, so they play as they are.
+ * Every one is credited at /projects/heard-a-birdy#song-credits.
  *
  * window.HookeSongs:
  *   press(id)       sings, or stops if it's already singing
- *   chorus(parts)   several birds together. Each part is { id, at, from, length, gain, pan }, with times in seconds
+ *   chorus(parts)   several birds together. Each part is { id, at, from, length, gain, pan }, with times in seconds.
+ *                   An id can also be the path of another sound, such as music for them to sing over
  *   fetch(ids)      gets recordings ready early
  *   stop()          fades everything out
  */
 (function () {
   "use strict";
   const SOUNDS = "/assets/field-guide/sounds/";
-  // Brings each recording to about the same loudness. Measured with ffmpeg's ebur128; the quietest are held back so their hiss isn't raised too.
-  const LEVEL = {
-    "barn-owl": 1, "blackbird": 1.5, "blackcap": 1.1, "blue-tit": 2.8, "bullfinch": 1.4, "buzzard": 1.3, "carrion-crow": 1.8, "chaffinch": 1.3,
-    "coal-tit": 2.8, "collared-dove": 1.5, "dunnock": 1.6, "fieldfare": 2.2, "goldcrest": 1.2, "goldfinch": 1.8, "great-spotted-woodpecker": 1.1,
-    "great-tit": 2.4, "green-woodpecker": 1.8, "greenfinch": 1.9, "house-sparrow": 1.9, "jackdaw": 1.6, "jay": 1.5, "little-owl": 1.3,
-    "long-tailed-tit": 1.8, "magpie": 1.6, "mallard": 2.2, "nuthatch": 1.2, "pheasant": 2, "pied-wagtail": 1.9, "redwing": 1.5, "robin": 1,
-    "rook": 2, "siskin": 1.6, "song-thrush": 1.3, "sparrowhawk": 1.7, "starling": 1.5, "tawny-owl": 1.7, "treecreeper": 1.2, "woodpigeon": 1.7, "wren": 2.4,
-    "black-headed-gull": 1.2, "common-gull": 1.6, "feral-pigeon": 1.2, "herring-gull": 1.2, "long-eared-owl": 1.4, "short-eared-owl": 1.6
-  };
-
   let audio, out, turn = 0, pressed = null;
   const files = new Map(), songs = new Map(); // id -> a promise of the file, and of the decoded recording
   const live = new Set(); // everything that is sounding, or about to
@@ -48,7 +40,7 @@
   }
   function file(id) {
     if (!files.has(id)) {
-      const got = fetch(`${SOUNDS}${id}.mp3`).then(answer => { if (!answer.ok) throw new Error(answer.status); return answer.arrayBuffer(); });
+      const got = fetch(id[0] === "/" ? id : `${SOUNDS}${id}.mp3`).then(answer => { if (!answer.ok) throw new Error(answer.status); return answer.arrayBuffer(); });
       got.catch(() => files.delete(id)); // so that the next press tries again
       files.set(id, got);
     }
@@ -76,11 +68,11 @@
 
   function start(id, buffer, { from = 0, length = buffer.duration, gain = 1, pan = 0, when = audio.currentTime + .02 } = {}) {
     const source = audio.createBufferSource(), level = audio.createGain();
-    const lasts = Math.min(length, buffer.duration - from), loud = gain * (LEVEL[id] || 1.5), fade = Math.min(.8, lasts / 4);
+    const lasts = Math.min(length, buffer.duration - from), fade = Math.min(.8, lasts / 4);
     source.buffer = buffer;
     level.gain.setValueAtTime(0, when);
-    level.gain.linearRampToValueAtTime(loud, when + .06);
-    level.gain.setValueAtTime(loud, when + lasts - fade);
+    level.gain.linearRampToValueAtTime(gain, when + .06);
+    level.gain.setValueAtTime(gain, when + lasts - fade);
     level.gain.linearRampToValueAtTime(0, when + lasts);
     source.connect(level);
     if (pan && audio.createStereoPanner) { const side = audio.createStereoPanner(); side.pan.value = pan; level.connect(side).connect(out); }

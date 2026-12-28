@@ -137,8 +137,9 @@ After editing, run `node tools/check_nature_news.js` and change the `?v=` date o
 `press-to-hear.js` and `press-to-hear.css` turn any picture of a bird into something you can press to hear it sing. Load both, then add `data-song="wren"` to the element around the picture, using a file name from `assets/field-guide/sounds/`. For a bird inside a larger painting, place a `<span class="song-spot" data-song="wren">` over it. The notes at the top of the script have the details.
 
 - **Where it's used**: the present at `/heard-a-birdy`, the projects page, and the Heard a Birdy project page.
-- **The present sings by itself** as it's unwrapped and while the goldfinch is painted. The Birdsong switch in its header turns that off, and the browser remembers it. Pressing a bird always works.
-- **Adding a recording**: find one whose licence allows reuse and changes (CC0, CC BY or CC BY-SA), put the clip in `assets/field-guide/sounds/`, give it a level in `LEVEL` in `press-to-hear.js`, and credit it under "Who recorded the songs" in `projects/heard-a-birdy.html`.
+- **The present plays by itself**: a slow piece for harp as it's unwrapped, with a robin, a blackbird, a song thrush and a wren singing over it one at a time, then the goldfinch as it's painted. `tools/compose_opening.py` writes the music and `heard-a-birdy/gift-wrap.js` says when each bird comes in. The Birdsong switch in its header turns that off, and the browser remembers it. Pressing a bird always works.
+- **How the recordings are cleaned**: `tools/clean_birdsong.py` keeps the best few seconds of each original, takes out wind, traffic and hiss, softens the harsh edges, adds a quiet echo and brings them all to a gentle level. Songs and rasping calls have their own levels, `SONG` and `CALL`. The field guide, the TV page and Heard today play the same clips.
+- **Adding a recording**: find one whose licence allows reuse and changes (CC0, CC BY or CC BY-SA), add the seconds to keep to `BIRDS` in `tools/clean_birdsong.py`, run it on the original, and credit it under "Who recorded the songs" in `projects/heard-a-birdy.html`.
 
 ## Guestbook
 
@@ -192,7 +193,7 @@ The gallery grid and the Explore feature cards show small WebP copies from `asse
 ### Field guide photos, paintings and links
 
 - `tools/fetch_field_guide_photos.py` downloads the Commons photos listed in `tools/field_guide_photos.json`, saves resized copies to `assets/field-guide/photos/` and writes `data/field-guide/photos.js` with each author and licence. Name species ids to fetch only those. Choose photos by hand: open-licensed, of the right species, ideally wild and in Britain.
-- `tools/import_heard_a_bird.py /path/to/heard-a-bird` copies bird paintings, song clips and facts from a Heard a Bird checkout and writes `data/field-guide/birdsong.js`.
+- `tools/import_heard_a_bird.py /path/to/heard-a-bird` copies bird paintings, song clips and facts from a Heard a Bird checkout and writes `data/field-guide/birdsong.js`. The clips it copies aren't cleaned, so run `tools/clean_birdsong.py` on them afterwards.
 - Species without a Heard a Bird painting can have their own illustration: add a `painting` (`src`, `alt`, `artist` for the credit line) to the species record, as in `data/field-guide/lost-returning.js`.
 - `node tools/build_field_guide_links.cjs` rebuilds `data/field-guide/by-feature.js` after species, features or photos change.
 

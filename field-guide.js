@@ -586,7 +586,7 @@
     if (!sound) { audio.removeAttribute("src"); return; }
     audio.src = sound.src;
     const credit = get("fgSoundCredit");
-    credit.replaceChildren("Recording: " + (sound.author || "unknown") + " · ", sourceLink(sound.license || "Licence", sound.licenseUrl), " · ", sourceLink("Source", sound.sourceUrl));
+    credit.replaceChildren("Recording: " + (sound.author || "unknown") + ", shortened and cleaned · ", sourceLink(sound.license || "Licence", sound.licenseUrl), " · ", sourceLink("Source", sound.sourceUrl));
   }
 
   function renderWhere() {

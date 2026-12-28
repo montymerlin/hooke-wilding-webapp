@@ -13,7 +13,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_-_European_Robin_XC441752.mp3",
-   "seconds": 6.1
+   "seconds": 3.4
   },
   "fact": {
    "text": "Young robins start out speckled gold and brown; the red breast comes later.",
@@ -34,7 +34,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_-_European_Goldfinch_XC101463.mp3",
-   "seconds": 12.0
+   "seconds": 6.5
   },
   "fact": {
    "text": "That slender bill can reach seeds tucked inside thistle heads and teasels.",
@@ -55,7 +55,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CyanistesCaeruleusSongSlovakiaOlympusDM550.ogg",
-   "seconds": 3.7
+   "seconds": 4.1
   },
   "fact": {
    "text": "In winter, family groups join other tits to search for food together.",
@@ -76,7 +76,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Blackbird_(Turdus_merula)_(W1CDR0001425_BD22).ogg",
-   "seconds": 12
+   "seconds": 6.1
   },
   "fact": {
    "text": "The name fits the male. Female blackbirds are brown, often with a streaked breast.",
@@ -97,7 +97,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Wren_(Troglodytes_troglodytes)_(W1CDR0001461_BD5).ogg",
-   "seconds": 12
+   "seconds": 7.0
   },
   "fact": {
    "text": "A tiny bird with a remarkably loud voice.",
@@ -118,7 +118,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "Public domain",
    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Passer_domesticus.ogg",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Passer_domesticus.ogg",
-   "seconds": 10.8
+   "seconds": 7.0
   },
   "fact": {
    "text": "A sociable neighbour that nests in building holes, hedges and nest boxes.",
@@ -139,7 +139,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BA%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%B2_%D0%9B%D0%B0%D0%B7%D0%B4%D0%B8%D0%BD%D0%B0%D0%B5.ogg",
-   "seconds": 4.0
+   "seconds": 5.1
   },
   "fact": {
    "text": "A versatile mimic: its repertoire includes whistles, clicks and borrowed sounds.",
@@ -160,7 +160,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_-_Common_Wood_Pigeon_XC108354.mp3",
-   "seconds": 12
+   "seconds": 7.2
   },
   "fact": {
    "text": "White wing stripes flash into view when it takes flight.",
@@ -181,7 +181,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parus_major_-_Great_Tit_XC165665.mp3",
-   "seconds": 2.0
+   "seconds": 3.3
   },
   "fact": {
    "text": "Listen for a repeated two-note phrase: its familiar song has two syllables.",
@@ -202,7 +202,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_-_Long-tailed_Tit_-_XC114614.ogg",
-   "seconds": 12.0
+   "seconds": 6.6
   },
   "fact": {
    "text": "The tail alone is longer than the rest of this little bird.",
@@ -223,7 +223,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elsterrevierschrei.ogg",
-   "seconds": 7.2
+   "seconds": 4.3
   },
   "fact": {
    "text": "Look again at the black: its wings shine blue-purple and its tail gleams green.",
@@ -244,7 +244,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaffinch_(Fringilla_coelebs)_(W1CDR0001527_BD14).ogg",
-   "seconds": 12
+   "seconds": 6.6
   },
   "fact": {
    "text": "Often feeds on the ground beneath a feeder rather than on the feeder itself.",
@@ -265,7 +265,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunnock_(Prunella_modularis)_(W1CDR0001422_BD6).ogg",
-   "seconds": 12
+   "seconds": 8.0
   },
   "fact": {
    "text": "Competing males can advertise their presence with conspicuous wing-flicking.",
@@ -286,7 +286,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Periparus_ater_-_Coal_Tit_XC108345.mp3",
-   "seconds": 12
+   "seconds": 7.1
   },
   "fact": {
    "text": "Takes food away to hide it for later.",
@@ -307,7 +307,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coloeus_monedula_-_Western_Jackdaw_XC436939.mp3",
-   "seconds": 12
+   "seconds": 7.3
   },
   "fact": {
    "text": "Makes a home in cavities, including tree holes, rock crevices and chimneys.",
@@ -328,7 +328,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carrion_Crow_(Corvus_corone)_(W1CDR0001425_BD18).ogg",
-   "seconds": 12
+   "seconds": 2.6
   },
   "fact": {
    "text": "Quick to learn when it is safe to approach a new source of food.",
@@ -349,7 +349,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Streptopelia_decaocto_-_Eurasian_Collared_Dove_XC82758.mp3",
-   "seconds": 12
+   "seconds": 8.5
   },
   "fact": {
    "text": "Its pale plumage hides a small surprise: deep red eyes.",
@@ -370,7 +370,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chloris_chloris_-_European_Greenfinch_XC183761.mp3",
-   "seconds": 12
+   "seconds": 9.2
   },
   "fact": {
    "text": "Look for a bright yellow flash along the wing as it flies.",
@@ -391,7 +391,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rooks_in_rookery_and_nests_sounds.wav",
-   "seconds": 12
+   "seconds": 6.0
   },
   "fact": {
    "text": "Often feeds and roosts in flocks alongside Jackdaws.",
@@ -412,7 +412,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Nuthatch_(Sitta_europaea)_(W1CDR0001520_BD24).ogg",
-   "seconds": 12
+   "seconds": 7.3
   },
   "fact": {
    "text": "Can climb down a tree trunk head first.",
@@ -433,7 +433,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Siskin_(Carduelis_spinus)_(W1CDR0001494_BD4).ogg",
-   "seconds": 12
+   "seconds": 8.2
   },
   "fact": {
    "text": "Britain’s resident birds are joined by winter arrivals from Europe.",
@@ -454,7 +454,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Spotted_Woodpecker_(Picoides_major)_(W1CDR0001405_BD15).ogg",
-   "seconds": 12
+   "seconds": 4.5
   },
   "fact": {
    "text": "Spring drumming is a sound made with its bill, not its voice.",
@@ -475,7 +475,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blackcap_(Sylvia_atricapilla)_(W1CDR0001539_BD11).ogg",
-   "seconds": 12
+   "seconds": 8.3
   },
   "fact": {
    "text": "The male wears a black cap; the female’s is chestnut.",
@@ -496,7 +496,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turdus_philomelos_-_Song_Thrush_XC464493.mp3",
-   "seconds": 12
+   "seconds": 5.7
   },
   "fact": {
    "text": "Uses a stone as an anvil to break open snail shells.",
@@ -517,7 +517,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PhasianusColchicusSlovakia.ogg",
-   "seconds": 12
+   "seconds": 4.3
   },
   "fact": {
    "text": "Introduced to Britain long ago; the female’s mottling helps her blend into cover.",
@@ -538,7 +538,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goldcrest_(Regulus_regulus)_(W1CDR0001500_BD19).ogg",
-   "seconds": 12
+   "seconds": 9.4
   },
   "fact": {
    "text": "Its fine bill picks tiny insects from between pine needles.",
@@ -559,7 +559,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Motacilla_alba_-_White_Wagtail_XC466458.mp3",
-   "seconds": 12
+   "seconds": 7.2
   },
   "fact": {
    "text": "May gather with others at a communal town-centre roost at dusk.",
@@ -580,7 +580,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_-_Eurasian_Jay_XC493584.mp3",
-   "seconds": 12
+   "seconds": 5.7
   },
   "fact": {
    "text": "Buries acorns in autumn and returns to these food stores in winter.",
@@ -601,7 +601,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turdus_iliacus_-_Redwing_XC538936.mp3",
-   "seconds": 12
+   "seconds": 7.6
   },
   "fact": {
    "text": "Usually a winter visitor; cold weather can bring it into gardens.",
@@ -622,7 +622,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bullfinch_(Pyrrhula_pyrrhula)_(W1CDR0001509_BD14).ogg",
-   "seconds": 12
+   "seconds": 9.6
   },
   "fact": {
    "text": "Flower buds become part of its menu in spring.",
@@ -643,7 +643,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Accipiter_nisus_-_Eurasian_Sparrowhawk_XC467097.mp3",
-   "seconds": 10.1
+   "seconds": 4.8
   },
   "fact": {
    "text": "Females are larger than males; short wings help it hunt through woodland.",
@@ -664,7 +664,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_-_Fieldfare_XC403028.mp3",
-   "seconds": 12
+   "seconds": 6.4
   },
   "fact": {
    "text": "A winter visitor that often travels in flocks of tens or hundreds.",
@@ -685,7 +685,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buteo_buteo_-_Common_Buzzard_XC538277.mp3",
-   "seconds": 12
+   "seconds": 6.9
   },
   "fact": {
    "text": "Its high, mewing call can sound surprisingly cat-like.",
@@ -706,7 +706,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mallard_(Anas_platyrhynchos)_(W1CDR0001518_BD17).ogg",
-   "seconds": 12
+   "seconds": 4.3
   },
   "fact": {
    "text": "Resident birds are joined in winter by arrivals from Iceland and northern Europe.",
@@ -727,7 +727,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Treecreeper_(Certhia_familiaris)_(W1CDR0001463_BD5).ogg",
-   "seconds": 12
+   "seconds": 7.9
   },
   "fact": {
    "text": "Searches beneath bark with a slender, curved bill.",
@@ -748,7 +748,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Woodpecker_(Picus_viridis)_(W1CDR0001497_BD6).ogg",
-   "seconds": 12
+   "seconds": 5.9
   },
   "fact": {
    "text": "Its loud, laughing call can announce it before you see it.",
@@ -769,7 +769,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC404476.mp3",
-   "seconds": 11.8
+   "seconds": 5.1
   },
   "fact": {
    "text": "Established pairs usually stay in their territory throughout the year.",
@@ -790,7 +790,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barn_Owl_(Tyto_alba)_(W_TYTO_ALBA_R1_C16).ogg",
-   "seconds": 11.9
+   "seconds": 3.1
   },
   "fact": {
    "text": "Its ear openings sit at different heights, helping it pinpoint sounds.",
@@ -811,7 +811,7 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
    "license": "Public domain",
    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Steinkauz.OGG",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steinkauz.OGG",
-   "seconds": 12
+   "seconds": 7.0
   },
   "fact": {
    "text": "When alarmed, it may bob its head up and down.",
