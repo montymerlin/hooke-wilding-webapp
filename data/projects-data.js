@@ -33,7 +33,7 @@ window.HOOKE_PROJECTS = [
     slug: "heard-a-birdy",
     title: "Heard a Birdy",
     stage: "making",
-    updated: "2026-11-23"
+    updated: "2026-12-28"
   },
   {
     slug: "tv-app",

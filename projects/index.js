@@ -182,6 +182,7 @@
   function begin(i) {
     const old = slides[now], next = slides[i];
     clearTimeout(leaving);
+    if (old !== next && old.querySelector(".is-singing")) window.HookeSongs.stop(1);
     slides.forEach(slide => slide.classList.remove("is-leaving", "is-arriving", "is-on"));
     next.classList.add("is-on");
     now = i;
@@ -226,6 +227,8 @@
     go.addEventListener("focus", () => { held = true; });
     go.addEventListener("blur", () => { held = false; });
   });
+  // Someone listening to a bird would like it to stay.
+  covers.querySelectorAll("[data-song]").forEach(bird => bird.addEventListener("click", () => { turns = false; }));
   document.addEventListener("visibilitychange", update);
   reduced.addEventListener("change", () => begin(now));
   new IntersectionObserver(entries => { seen = entries[0].isIntersecting; update(); }, { threshold: .35 }).observe(track);
