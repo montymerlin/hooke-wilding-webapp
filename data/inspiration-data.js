@@ -5,6 +5,9 @@
 // - `reel: true` puts an entry in the reel on Discover. The library shows everything.
 // - `image` lives in assets/inspiration/. Films use wide 16:9 stills, books use their front covers.
 //   Set `coverRatio` (width ÷ height) for a book that is wider than a normal paperback.
+// - `focusLeft: true` is for a picture whose subject is on the left. Narrow screens keep that side in view,
+//   and the play button moves to the right so it doesn't cover it.
+// - `imageCredit` credits artwork used as the picture, shown at the foot of the detail view.
 // - `takeaway` is the one idea to leave with, shown large in the detail view.
 // - `video` is a YouTube id that plays in the detail view, and `url` is where to watch or find the whole thing.
 // - `note` is Julia's own words, quoted from `noteSource`. Leave both out if she hasn't written about it.
@@ -43,6 +46,8 @@ window.__HOOKE_INSPIRATION__ = [
     credit: "Robert Macfarlane · BBC Reith Lectures, 2026",
     summary: "Four lectures, on earth, air, fire and water, about how we came to think we’re above nature and what could change if we stopped.",
     takeaway: "We picture ourselves at the top of a ladder. Really we’re part of a web, and the living world does better when we act like it.",
+    focusLeft: true,
+    imageCredit: "Picture: HOPE © Stanley Donwood, commissioned for BBC Radio 4’s Reith Lectures.",
     video: "iiAX2CiL5FQ",
     playLabel: "Play the first lecture",
     linkLabel: "Watch all four lectures",
