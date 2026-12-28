@@ -34,7 +34,7 @@
   }
 
   function picture(entry, lazy) {
-    const image = node("img");
+    const image = node("img", entry.focusLeft ? "focus-left" : "");
     image.alt = "";
     image.decoding = "async";
     if (lazy) image.loading = "lazy";
@@ -109,6 +109,7 @@
       text.append(note);
     }
     text.append(link("detail__link", entry.url, (entry.linkLabel || (entry.kind === "film" ? "Find the film" : "Find the book")) + " ↗"));
+    if (entry.imageCredit) text.append(node("p", "detail__imageCredit", entry.imageCredit));
     const close = button("detail__close", "Close", () => dialog.close());
     close.textContent = "×";
     dialog.className = "detail detail--" + entry.kind;
