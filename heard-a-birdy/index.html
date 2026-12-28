@@ -12,7 +12,7 @@
   <script defer src="/heard-a-birdy/example-data.js?v=958a6581cc"></script><script defer src="/heard-a-birdy/garden-dashboard.js?v=birdsong-1"></script>
   <script defer src="/heard-a-birdy/gift-hooke.js?v=birdsong-1"></script><script defer src="/heard-a-birdy/gift-wrap.js?v=birdsong-1"></script>
   <!-- After the scripts that draw the parcel and the dashboard, so it finds the birds in them. -->
-  <script defer src="/press-to-hear.js?v=1"></script>
+  <script defer src="/press-to-hear.js?v=2"></script>
 </head>
 <body>
 <header class="farm-header">
@@ -76,13 +76,13 @@
     </figure>
     <section class="bird-gallery" aria-labelledby="gallery-title">
       <h3 id="gallery-title" tabindex="-1">The bird portraits</h3>
-      <p class="gallery-songs"><span class="song-hint">Press a bird to hear it. A few are still waiting for a recording.</span> <a href="/projects/heard-a-birdy#song-credits">Who recorded the songs</a></p>
+      <p class="gallery-songs"><span class="song-hint">Press a bird to hear it.</span> <a href="/projects/heard-a-birdy#song-credits">Who recorded the songs</a></p>
       <div class="portrait-grid">
         <figure class="song-cue" data-song="barn-owl">
           <img src="/heard-a-birdy/assets/kat/barn-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Barn owl<i>Tyto alba</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="black-headed-gull">
           <img src="/heard-a-birdy/assets/kat/black-headed-gull.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Black-headed gull<i>Chroicocephalus ridibundus</i></figcaption>
         </figure>
@@ -122,7 +122,7 @@
           <img src="/heard-a-birdy/assets/kat/collared-dove.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Collared dove<i>Streptopelia decaocto</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="common-gull">
           <img src="/heard-a-birdy/assets/kat/common-gull.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Common gull<i>Larus canus</i></figcaption>
         </figure>
@@ -130,7 +130,7 @@
           <img src="/heard-a-birdy/assets/kat/dunnock.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Dunnock<i>Prunella modularis</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="feral-pigeon">
           <img src="/heard-a-birdy/assets/kat/feral-pigeon.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Feral pigeon<i>Columba livia</i></figcaption>
         </figure>
@@ -162,7 +162,7 @@
           <img src="/heard-a-birdy/assets/kat/greenfinch.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Greenfinch<i>Chloris chloris</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="herring-gull">
           <img src="/heard-a-birdy/assets/kat/herring-gull.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Herring gull<i>Larus argentatus</i></figcaption>
         </figure>
@@ -182,7 +182,7 @@
           <img src="/heard-a-birdy/assets/kat/little-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Little owl<i>Athene noctua</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="long-eared-owl">
           <img src="/heard-a-birdy/assets/kat/long-eared-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Long-eared owl<i>Asio otus</i></figcaption>
         </figure>
@@ -222,7 +222,7 @@
           <img src="/heard-a-birdy/assets/kat/rook.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Rook<i>Corvus frugilegus</i></figcaption>
         </figure>
-        <figure>
+        <figure class="song-cue" data-song="short-eared-owl">
           <img src="/heard-a-birdy/assets/kat/short-eared-owl.webp" alt="" loading="lazy" decoding="async">
           <figcaption>Short-eared owl<i>Asio flammeus</i></figcaption>
         </figure>

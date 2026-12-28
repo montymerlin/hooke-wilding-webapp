@@ -138,7 +138,7 @@ After editing, run `node tools/check_nature_news.js` and change the `?v=` date o
 
 - **Where it's used**: the present at `/heard-a-birdy`, the projects page, and the Heard a Birdy project page.
 - **The present sings by itself** as it's unwrapped and while the goldfinch is painted. The Birdsong switch in its header turns that off, and the browser remembers it. Pressing a bird always works.
-- **Adding a recording**: put the clip in `assets/field-guide/sounds/`, give it a level in `LEVEL` in `press-to-hear.js`, and credit it under "Who recorded the songs" in `projects/heard-a-birdy.html`.
+- **Adding a recording**: find one whose licence allows reuse and changes (CC0, CC BY or CC BY-SA), put the clip in `assets/field-guide/sounds/`, give it a level in `LEVEL` in `press-to-hear.js`, and credit it under "Who recorded the songs" in `projects/heard-a-birdy.html`.
 
 ## Guestbook
 
