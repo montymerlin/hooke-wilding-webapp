@@ -30,11 +30,11 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
   },
   "sound": {
    "src": "assets/field-guide/sounds/goldfinch.mp3",
-   "author": "Sander Pieterse",
+   "author": "Aubrey John Williams / The British Library Board",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_-_European_Goldfinch_XC101463.mp3",
-   "seconds": 6.5
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_Goldfinch_(Carduelis_carduelis)_(W1CDR0001491_BD15).ogg",
+   "seconds": 9.2
   },
   "fact": {
    "text": "That slender bill can reach seeds tucked inside thistle heads and teasels.",
@@ -114,11 +114,11 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
   },
   "sound": {
    "src": "assets/field-guide/sounds/house-sparrow.mp3",
-   "author": "Oona Räisänen (Mysid)",
-   "license": "Public domain",
-   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Passer_domesticus.ogg",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Passer_domesticus.ogg",
-   "seconds": 7.0
+   "author": "Aubrey John Williams / The British Library Board",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:House_Sparrows_(Passer_domesticus)_(W1CDR0001537_BD13).ogg",
+   "seconds": 6.9
   },
   "fact": {
    "text": "A sociable neighbour that nests in building holes, hedges and nest boxes.",
@@ -177,11 +177,11 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
   },
   "sound": {
    "src": "assets/field-guide/sounds/great-tit.mp3",
-   "author": "José Carlos Sires",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parus_major_-_Great_Tit_XC165665.mp3",
-   "seconds": 3.3
+   "author": "Lawrence Shove / The British Library Board",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Tit_(Parus_major)_(W1CDR0001393_BD1).ogg",
+   "seconds": 8.8
   },
   "fact": {
    "text": "Listen for a repeated two-note phrase: its familiar song has two syllables.",
@@ -765,11 +765,11 @@ window.__FIELD_GUIDE_BIRDSONG__ = {
   },
   "sound": {
    "src": "assets/field-guide/sounds/tawny-owl.mp3",
-   "author": "Jacek Szczepanek",
+   "author": "Aubrey John Williams / The British Library Board",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC404476.mp3",
-   "seconds": 5.1
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tawny_Owl_(Strix_aluco)_(W1CDR0001519_BD8).ogg",
+   "seconds": 7.0
   },
   "fact": {
    "text": "Established pairs usually stay in their territory throughout the year.",
