@@ -1,0 +1,73 @@
+/* The events page. Films and articles use the cards in inspiration.css and farm-stories.css. */
+.events { position: relative; }
+.bunting { position: absolute; z-index: 0; top: 0; left: calc(50% - 50vw); width: 100vw; height: clamp(120px, 14vw, 200px); overflow: hidden; pointer-events: none; }
+.bunting svg { display: block; }
+.bunting__flag { transform-origin: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bunting__flag { animation: bunting-sway 4s ease-in-out infinite alternate; }
+  @keyframes bunting-sway { from { transform: skewX(-5deg) scaleY(1); } to { transform: skewX(6deg) scaleY(.96); } }
+}
+.events .collection-head { position: relative; padding-top: clamp(130px, 15.5vw, 226px); border-bottom: 0; }
+
+.event-index {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 clamp(14px, 2vw, 28px); margin: 0; padding: 0; list-style: none;
+}
+.event-index a { display: block; height: 100%; padding: 14px 0 16px; border-top: 2px solid var(--ink); text-decoration: none; }
+.event-index a:hover { border-color: var(--accent); color: var(--accent); }
+.event-index span { display: block; font: 400 clamp(21px, 1.9vw, 27px)/1.1 var(--display); }
+.event-index small { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; }
+
+.event { padding-top: clamp(56px, 7.4vw, 112px); scroll-margin-top: 20px; }
+.event :where(h2, h3, p, figure, blockquote, dl, dd) { margin: 0; }
+.event__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 76px); align-items: start; }
+.event__date { color: var(--accent); font-weight: 600; }
+.event h2 { margin-top: 8px; font: 400 clamp(46px, 5.6vw, 82px)/.95 var(--display); letter-spacing: -.035em; }
+.event h2 i { display: block; }
+.event__story > p:not(.event__date) { max-width: 54ch; margin-top: 14px; line-height: 1.6; }
+.event__story > p.event__lead:not(.event__date) { max-width: 30em; margin-top: 22px; font: 400 clamp(22px, 1.95vw, 27px)/1.28 var(--display); text-wrap: pretty; }
+.event__facts { margin-top: 24px; font-size: 15px; line-height: 1.5; }
+.event__facts dt { font-weight: 600; }
+.event__facts dd { max-width: 48ch; color: var(--muted); }
+.event__facts dd + dt { margin-top: 12px; }
+.event__photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.event__photo figcaption, .event__strip figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.event__quote { max-width: 34ch; margin: clamp(22px, 2.6vw, 38px) 0 0 auto; font-size: clamp(25px, 2.5vw, 36px); }
+.event__quote blockquote { color: #415b42; font: 400 1em/1.12 var(--display); text-wrap: balance; }
+.event__quote figcaption { margin-top: 10px; font-size: 14px; }
+.event__quote a { text-underline-offset: .2em; }
+
+/* The photographs keep their own shapes at one height, and run to the edges of the window. */
+.event__strip {
+  --edge: max(var(--gutter), (100vw - var(--page-width)) / 2 + var(--gutter));
+  display: flex; gap: clamp(10px, 1.2vw, 18px); overflow-x: auto; scrollbar-width: none;
+  margin: clamp(26px, 3.4vw, 52px) calc(50% - 50vw) 0; padding: 0 var(--edge); scroll-padding-inline: var(--edge); scroll-snap-type: x proximity; list-style: none;
+}
+.event__strip::-webkit-scrollbar { display: none; }
+.event__strip:focus-visible { outline-offset: -3px; }
+.event__strip li { flex: none; width: calc(clamp(210px, 23vw, 330px) * var(--shape)); max-width: 86vw; scroll-snap-align: start; }
+.event__strip img { display: block; width: 100%; height: clamp(210px, 23vw, 330px); object-fit: cover; border-radius: 8px; }
+
+.event__programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px clamp(24px, 4vw, 60px); margin-top: clamp(32px, 4vw, 60px); }
+.event__programme h3 { font: 400 clamp(26px, 2.3vw, 32px)/1.1 var(--display); }
+.event__programme ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.event__programme li { padding: 9px 0; border-top: 1px solid var(--border); line-height: 1.4; }
+/* A single list runs across the page instead. */
+@media (min-width: 761px) {
+  .event__programme > :only-child ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 4vw, 60px); }
+}
+.event__programme span { font-weight: 550; }
+.event__programme small { display: block; color: var(--muted); font-size: 14px; }
+
+.event__films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(18px, 2.4vw, 36px); margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; list-style: none; }
+.event__films .story-card { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; }
+.event__films .pick__cover { aspect-ratio: 16 / 10; }
+.event__films .pick__title { margin: 0; font-size: 23px; }
+.event__films .pick__play { left: 8px; bottom: 8px; width: 34px; height: 34px; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .event-index { grid-template-columns: 1fr 1fr; }
+  .event__top { grid-template-columns: minmax(0, 1fr); }
+  .event__quote { margin-left: 0; }
+  .event__films { grid-template-columns: minmax(0, 1fr); }
+  .event__films .story-card { grid-template-columns: 38% 1fr; gap: 14px; }
+}
