@@ -2,8 +2,9 @@
  *
  * Put <div data-heard-today></div> on a page with heard-today.css and this file, and it starts itself.
  * The day is made up: nothing at the farm is listening yet. The songs are real recordings, kept in
- * assets/field-guide/sounds/ and credited in data/field-guide/birdsong.js. Each one is shortened, and
- * levelled so that no bird drowns out the others. No sound is fetched or played until someone presses something.
+ * assets/field-guide/sounds/ and credited in data/field-guide/birdsong.js. They are
+ * already levelled so that no bird drowns out the others, and only the start of each one is played. No sound is
+ * fetched or played until someone presses something.
  *
  * HeardToday.mount(element) returns { key(name), stop(), focus() } for pages that pass on a TV remote's buttons.
  */
@@ -15,26 +16,25 @@
   const SOUNDS = "/assets/field-guide/sounds/", BIRDS = "/heard-a-birdy/assets/kat/";
   const CLIP = 3.8; // seconds of each song
 
-  // from: where the singing starts in the recording. gain: brings each recording to the same loudness.
   // times: hours after midnight, in the order the birds start.
   const ROWS = [
-    { id: "tawny-owl", name: "Tawny owl", colour: "#b98a55", from: 0.05, gain: 1.1, times: [0.6, 1.9, 3.35, 3.9, 21.7, 22.4, 23.4],
+    { id: "tawny-owl", name: "Tawny owl", colour: "#b98a55", times: [0.6, 1.9, 3.35, 3.9, 21.7, 22.4, 23.4],
       fact: "The famous \"twit-twoo\" is two birds: a female's \"ke-wick\" and a male's hoot." },
-    { id: "robin", name: "Robin", colour: "#e4552a", from: 2.1, gain: 0.55, times: [4.4, 4.7, 5, 5.35, 6, 7.1, 10.3, 13.2, 17.5, 19.9, 20.5, 20.95, 21.2],
+    { id: "robin", name: "Robin", colour: "#e4552a", times: [4.4, 4.7, 5, 5.35, 6, 7.1, 10.3, 13.2, 17.5, 19.9, 20.5, 20.95, 21.2],
       fact: "Robins hold territories all year, and sing right through the winter." },
-    { id: "blackbird", name: "Blackbird", colour: "#33363f", from: 1.15, gain: 1.6, times: [4.55, 4.85, 5.1, 5.45, 5.95, 6.6, 9.2, 14.1, 18.8, 19.6, 20.2, 20.7, 21],
+    { id: "blackbird", name: "Blackbird", colour: "#33363f", times: [4.55, 4.85, 5.1, 5.45, 5.95, 6.6, 9.2, 14.1, 18.8, 19.6, 20.2, 20.7, 21],
       fact: "The name fits the male. Female blackbirds are brown, often with a streaked breast." },
-    { id: "song-thrush", name: "Song thrush", colour: "#a56b34", from: 1.15, gain: 1.6, times: [4.65, 4.95, 5.25, 5.65, 6.25, 8.3, 18.2, 19.3, 20.05, 20.6],
+    { id: "song-thrush", name: "Song thrush", colour: "#a56b34", times: [4.65, 4.95, 5.25, 5.65, 6.25, 8.3, 18.2, 19.3, 20.05, 20.6],
       fact: "Song thrushes repeat each phrase two or three times." },
-    { id: "wren", name: "Wren", colour: "#96481f", from: 3.05, gain: 2.1, times: [5.05, 5.4, 5.75, 6.3, 7.4, 9.8, 12.6, 15.3, 18, 19.5],
+    { id: "wren", name: "Wren", colour: "#96481f", times: [5.05, 5.4, 5.75, 6.3, 7.4, 9.8, 12.6, 15.3, 18, 19.5],
       fact: "A tiny bird with a remarkably loud voice." },
-    { id: "chaffinch", name: "Chaffinch", colour: "#cf6f58", from: 0.6, gain: 1.5, times: [5.6, 5.9, 6.4, 7, 8.1, 9.5, 11.1, 13.6, 16.2, 17.9],
+    { id: "chaffinch", name: "Chaffinch", colour: "#cf6f58", times: [5.6, 5.9, 6.4, 7, 8.1, 9.5, 11.1, 13.6, 16.2, 17.9],
       fact: "Often feeds on the ground beneath a feeder rather than on the feeder itself." },
-    { id: "blue-tit", name: "Blue tit", colour: "#2673ad", from: 0, gain: 2.8, times: [5.8, 6.15, 6.8, 7.9, 10.6, 12.2, 15.8, 17.1],
+    { id: "blue-tit", name: "Blue tit", colour: "#2673ad", times: [5.8, 6.15, 6.8, 7.9, 10.6, 12.2, 15.8, 17.1],
       fact: "In winter, family groups join other tits to search for food together." },
-    { id: "goldfinch", name: "Goldfinch", colour: "#c78a0c", from: 8.1, gain: 1.6, times: [6.9, 8.6, 9.9, 11.6, 12.9, 14.6, 16.8],
+    { id: "goldfinch", name: "Goldfinch", colour: "#c78a0c", times: [6.9, 8.6, 9.9, 11.6, 12.9, 14.6, 16.8],
       fact: "That slender bill can reach seeds tucked inside thistle heads and teasels." },
-    { id: "jay", name: "Jay", colour: "#3f7fae", from: 2.75, gain: 1.1, times: [7.6, 11.9, 16.5],
+    { id: "jay", name: "Jay", colour: "#3f7fae", times: [7.6, 11.9, 16.5],
       fact: "Buries acorns in autumn and returns to these food stores in winter." },
   ];
   // How fast "Play the day" goes, in seconds of real time per hour. Slow for the dawn chorus, quick through quiet hours.
@@ -67,18 +67,18 @@
       const song = fetch(`${SOUNDS}${row.id}.mp3`)
         .then((answer) => { if (!answer.ok) throw new Error(answer.status); return answer.arrayBuffer(); })
         .then((data) => new Promise((done, fail) => { const p = audio.decodeAudioData(data, done, fail); if (p) p.catch(fail); }))
-        .then((buffer) => ({ buffer, shape: shapeOf(buffer, row) }));
+        .then((buffer) => ({ buffer, shape: shapeOf(buffer) }));
       song.catch(() => songs.delete(row.id)); // so that the next press tries again
       songs.set(row.id, song);
     }
     return songs.get(row.id);
   }
   // The loudness of the clip in 38 steps, for drawing.
-  function shapeOf(buffer, row) {
-    const data = buffer.getChannelData(0), start = Math.floor(row.from * buffer.sampleRate), step = Math.floor(CLIP * buffer.sampleRate / 38);
+  function shapeOf(buffer) {
+    const data = buffer.getChannelData(0), step = Math.floor(CLIP * buffer.sampleRate / 38);
     const shape = Array.from({ length: 38 }, (_, i) => {
       let sum = 0;
-      for (let j = 0; j < step; j += 4) sum += (data[start + i * step + j] || 0) ** 2;
+      for (let j = 0; j < step; j += 4) sum += (data[i * step + j] || 0) ** 2;
       return Math.sqrt(sum / (step / 4));
     });
     const top = Math.max(...shape) || 1;
@@ -160,11 +160,11 @@
       const source = audio.createBufferSource(), gain = audio.createGain(), start = audio.currentTime + 0.02;
       source.buffer = song.buffer;
       gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(row.gain * (alone ? 1 : 0.7), start + 0.06);
-      gain.gain.setValueAtTime(row.gain * (alone ? 1 : 0.7), start + CLIP - 0.9);
+      gain.gain.linearRampToValueAtTime((alone ? 1 : 0.7), start + 0.06);
+      gain.gain.setValueAtTime((alone ? 1 : 0.7), start + CLIP - 0.9);
       gain.gain.linearRampToValueAtTime(0, start + CLIP);
       source.connect(gain).connect(out);
-      source.start(start, row.from, CLIP);
+      source.start(start, 0, CLIP);
       const clip = {
         start, row, at, shape: song.shape,
         fade(seconds) { const now = audio.currentTime; gain.gain.cancelScheduledValues(now); gain.gain.setTargetAtTime(0, now, seconds / 3); source.stop(now + seconds); },

@@ -112,14 +112,12 @@
     callingTimer = setTimeout(() => { calling = null; drawPerches(); }, 9000);
   }
 
-  /* ---- Birdsong. Each recording is levelled to the loudness of the quietest. ---- */
-  const LEVEL = { "tawny-owl": 0.4, robin: 0.2, blackbird: 0.57, "song-thrush": 0.57, wren: 0.75, chaffinch: 0.54, "blue-tit": 1, goldfinch: 0.57, jay: 0.4 };
+  /* ---- Birdsong. The recordings are already levelled. ---- */
   const player = new Audio();
   let songOn = true;
   try { songOn = localStorage.getItem("hooke-tv-song") !== "off"; } catch (_) { /* private browsing */ }
   function sing(id) {
     player.src = `/assets/field-guide/sounds/${id}.mp3`;
-    player.volume = LEVEL[id] || 0.6;
     player.play().catch(() => {}); // browsers stay silent until someone has pressed a button
   }
   const hush = () => player.pause();

@@ -10,14 +10,15 @@
   // The Hooke controller focuses the new heading; preserve its top-of-page view.
   if(typeof reviewChapter!=='function')document.getElementById('continue').focus({preventScroll:true});
  };
- // The robin on the stamp starts as the bow is pulled. Each fold lets out another bird, from the side it opens on.
+ // A slow waltz for harp starts as the bow is pulled, and the robin on the stamp joins in. The others come and go
+ // in the gaps, one at a time, and a blackbird has the last word. tools/compose_opening.py has the music.
  const chorus=[
-  {id:'robin',at:.15,from:2.1,length:4,gain:.8,pan:.35},
-  {id:'wren',at:1,from:3.05,length:6,gain:.55,pan:-.15},
-  {id:'blackbird',at:1.5,from:1.15,length:8,gain:.75,pan:-.65},
-  {id:'song-thrush',at:2.2,from:1.15,length:7.5,gain:.6,pan:.65},
-  {id:'goldfinch',at:3.2,from:8.1,length:3.9,gain:.6,pan:-.4},
-  {id:'chaffinch',at:4.6,from:.6,length:4,gain:.55,pan:.2}
+  {id:'/heard-a-birdy/assets/opening.mp3',at:.05},
+  {id:'robin',at:1.3,gain:.7,pan:.35},
+  {id:'blackbird',at:6.8,gain:.7,pan:-.6},
+  {id:'song-thrush',at:13,gain:.6,pan:.6},
+  {id:'wren',at:18,gain:.5,pan:-.35},
+  {id:'blackbird',at:25.6,length:2.9,gain:.55,pan:-.6}
  ];
  // Have the songs ready, once the page itself has loaded.
  const ready=()=>{if(birdsongOn&&!wrapper.hidden)HookeSongs.fetch(chorus.map(part=>part.id));};
