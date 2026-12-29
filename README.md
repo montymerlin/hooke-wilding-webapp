@@ -128,14 +128,15 @@ After editing the file, run `node tools/check_nature_news.js` and change the `?v
 
 ### The weekly email
 
-The email offers up to five stories and suggests up to three things the family could do. Its button opens a page (`/api/news-review`) with a tick box beside each story. Ticked stories go on the site, and the same link takes them off again. Opening the link changes nothing by itself. The suggested actions appear only in the email: they are never stored or published.
+The email offers up to five stories and suggests up to three things the family could do. The approver's copy has a button that opens a page (`/api/news-review`) with a tick box beside each story. Ticked stories go on the site, and the same link takes them off again. Opening the link changes nothing by itself. The suggested actions appear only in the email: they are never stored or published.
 
 - **Sending one:** write the content as JSON and run `python3 tools/send_weekly_email.py brief.json`; the top of that file explains the format. Keep the JSON out of this repository, which is public. A second email for the same week is refused unless you add `--again`.
 - **Functions:** `api/news.js` (list approved stories; send the email) and `api/news-review.js` (the tick-box page). They share the guestbook's storage, sender and `GUESTBOOK_SECRET`.
 - **Storage:** `news/briefs/<id>.json` holds the stories offered each week, `news/approved.json` the ones on the site, and `news/photos/` any photos sent with them.
 - **Environment variables** (Production), on top of the guestbook's:
   - `NEWS_BRIEF_KEY`: a long random string that lets its holder send the email.
-  - `NEWS_NOTIFY_EMAIL`: who receives it. Separate several addresses with commas.
+  - `NEWS_APPROVE_EMAIL`: who receives it with the button that puts stories on the site. Anyone holding that link can use it, so forwarding the email passes it on.
+  - `NEWS_NOTIFY_EMAIL` (optional): who else receives it, without the button. Separate several addresses with commas in either list.
   - `NEWS_REPLY_TO` (optional): where replies go.
   - `NEWS_FROM_EMAIL` (optional): the sender, such as `Hooke Wilding Agent <news@hooke.farm>`.
 - **Testing:** `node tools/test_nature_news.mjs` runs the whole flow in memory. To see the email and page, start `npm run guestbook:dev`, then send a brief with `NEWS_BRIEF_KEY=local-dev-key` and `--site http://localhost:8000`.

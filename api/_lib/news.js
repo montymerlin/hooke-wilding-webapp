@@ -67,10 +67,16 @@ export function briefProblems({ week, intro, stories, actions, dates }) {
   return problems;
 }
 
+const addresses = (value) => (value || "").split(",").map((address) => address.trim()).filter(Boolean);
+
+// Approvers get the button that puts stories on the site. Readers get the same email without it.
 export function newsConfig() {
+  const approvers = addresses(process.env.NEWS_APPROVE_EMAIL);
+  const approving = new Set(approvers.map((address) => address.toLowerCase()));
   return {
     key: (process.env.NEWS_BRIEF_KEY || "").trim(),
-    to: (process.env.NEWS_NOTIFY_EMAIL || "").split(",").map((address) => address.trim()).filter(Boolean),
+    approvers,
+    readers: addresses(process.env.NEWS_NOTIFY_EMAIL).filter((address) => !approving.has(address.toLowerCase())),
     from: process.env.NEWS_FROM_EMAIL || config().from,
     replyTo: process.env.NEWS_REPLY_TO || undefined,
   };
@@ -93,6 +99,7 @@ export const formatDay = (day) => new Date(day + "T00:00:00Z").toLocaleDateStrin
 
 const count = (n, one, many) => (n ? `${n} ${n === 1 ? one : many}` : "");
 
+// Leave out `review` for the readers' version, which has no button.
 export function weeklyEmail({ week, intro, stories, actions, dates }, { origin, review }) {
   const e = escapeHtml;
   const sans = "Arial,sans-serif";
@@ -121,9 +128,18 @@ ${action.url ? link(action.url, "Read more") : ""}
 
   const dateHtml = (date) => `<p style="margin:10px 0 0;font:15px/1.5 ${sans}"><b>${e(date.when)}:</b> ${date.url ? `<a href="${e(date.url)}" style="color:#203e31">${e(date.what)}</a>` : e(date.what)}</p>`;
 
-  const summary = [count(stories.length, "story", "stories"), count(actions.length, "thing you could do", "things you could do")].filter(Boolean).join(" and ");
-  const approve = "Nothing goes on the site until one of you picks it. One person's choice is enough.";
-  const reply = "Reply to this email with the number, such as “yes to 1”, and you'll get a draft to check. Nothing is sent in your name without your yes.";
+  const words = review ? {
+    actions: ["thing you could do", "things you could do"],
+    actionsHeading: "What you could do",
+    stories: "Nothing goes on the site until you pick it.",
+    reply: "Reply to this email with the number, such as “yes to 1”, and you'll get a draft to check. Nothing is sent in your name without your yes.",
+  } : {
+    actions: ["suggested action", "suggested actions"],
+    actionsHeading: "Suggested actions",
+    stories: "These have been suggested for the site. Whoever approves the news picks which ones go on it.",
+    reply: "These are written to whoever approves the news, so “you” means them. Reply to this email if you'd like to help with one.",
+  };
+  const summary = [count(stories.length, "story", "stories"), count(actions.length, ...words.actions)].filter(Boolean).join(" and ");
   const footer = "This email is written by Hooke's wilding agent, an AI assistant. It checks each story against the page it links to, but please read that page before quoting it.";
 
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>@media (max-width:560px){.photo{width:100%!important;margin-right:0!important}}</style></head><body style="margin:0;background:#f7f6ee;padding:20px 12px;color:#203e31">
@@ -131,10 +147,10 @@ ${action.url ? link(action.url, "Read more") : ""}
 <p style="margin:0 0 4px;font:13px ${sans};${muted}">Hooke weekly · ${formatDay(week)}</p>
 <h1 style="margin:0;font:400 31px/1.15 Georgia,serif">${summary}</h1>
 ${intro ? `<p style="margin:12px 0 0;font:16px/1.55 ${sans}">${e(intro)}</p>` : ""}
-${stories.length ? `${heading("News for the site")}<p style="margin:0;font:14px/1.5 ${sans};${muted}">${approve}</p>
+${stories.length ? `${heading("News for the site")}<p style="margin:0;font:14px/1.5 ${sans};${muted}">${words.stories}</p>
 ${stories.map(storyHtml).join("\n")}
-<p style="margin:24px 0 0"><a href="${e(review)}" style="display:inline-block;padding:14px 22px;border-radius:8px;background:#496446;color:#ffffff;font:600 15px/1 ${sans};text-decoration:none">Choose what goes on the site</a></p>` : ""}
-${actions.length ? `${heading("What you could do")}<p style="margin:0;font:14px/1.5 ${sans};${muted}">${reply}</p>
+${review ? `<p style="margin:24px 0 0"><a href="${e(review)}" style="display:inline-block;padding:14px 22px;border-radius:8px;background:#496446;color:#ffffff;font:600 15px/1 ${sans};text-decoration:none">Choose what goes on the site</a></p>` : ""}` : ""}
+${actions.length ? `${heading(words.actionsHeading)}<p style="margin:0;font:14px/1.5 ${sans};${muted}">${words.reply}</p>
 ${actions.map(actionHtml).join("\n")}` : ""}
 ${dates.length ? `${heading("Coming up")}${dates.map(dateHtml).join("\n")}` : ""}
 <p style="margin:32px 0 0;padding-top:16px;border-top:1px solid #d1d5c7;font:12px/1.5 ${sans};${muted}">${footer}</p>
@@ -143,8 +159,8 @@ ${dates.length ? `${heading("Coming up")}${dates.map(dateHtml).join("\n")}` : ""
   const text = [
     `Hooke weekly, ${formatDay(week)}: ${summary}`,
     intro,
-    stories.length && ["NEWS FOR THE SITE", approve, ...stories.map((s) => `${s.title}\n${s.topic}, ${formatDay(s.date)}\n${s.summary}\n${s.source}: ${s.url}`), `Choose what goes on the site: ${review}`].join("\n\n"),
-    actions.length && ["WHAT YOU COULD DO", reply, ...actions.map((a, n) => `${n + 1}. ${a.title}\n${a.why}\n${a.deadline ? a.deadline + ". " : ""}${a.effort}. ${a.offer}${a.url ? "\n" + a.url : ""}`)].join("\n\n"),
+    stories.length && ["NEWS FOR THE SITE", words.stories, ...stories.map((s) => `${s.title}\n${s.topic}, ${formatDay(s.date)}\n${s.summary}\n${s.source}: ${s.url}`), review && `Choose what goes on the site: ${review}`].filter(Boolean).join("\n\n"),
+    actions.length && [words.actionsHeading.toUpperCase(), words.reply, ...actions.map((a, n) => `${n + 1}. ${a.title}\n${a.why}\n${a.deadline ? a.deadline + ". " : ""}${a.effort}. ${a.offer}${a.url ? "\n" + a.url : ""}`)].join("\n\n"),
     dates.length && ["COMING UP", ...dates.map((d) => `${d.when}: ${d.what}${d.url ? " " + d.url : ""}`)].join("\n"),
     footer,
   ].filter(Boolean).join("\n\n");
