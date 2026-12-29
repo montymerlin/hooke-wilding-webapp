@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 
 const files = new Map();
 const sent = [];
-Object.assign(process.env, { GUESTBOOK_SECRET: "test-secret", NEWS_BRIEF_KEY: "test-key", NEWS_NOTIFY_EMAIL: "a@example.com, b@example.com", NEWS_REPLY_TO: "a@example.com" });
+Object.assign(process.env, { GUESTBOOK_SECRET: "test-secret", NEWS_BRIEF_KEY: "test-key", NEWS_APPROVE_EMAIL: "a@example.com", NEWS_NOTIFY_EMAIL: "A@example.com, b@example.com, c@example.com", NEWS_REPLY_TO: "a@example.com" });
 globalThis.__GUESTBOOK_MAILER__ = async (email) => { sent.push(email); };
 globalThis.__GUESTBOOK_STORE__ = {
   configured: () => true,
@@ -47,11 +47,16 @@ assert.equal(sent.length, 0);
 // A good one goes to everyone, once, and publishes nothing by itself.
 assert.equal((await send(brief())).status, 202);
 assert.equal((await send(brief())).status, 409);
-assert.equal(sent.length, 1);
-assert.deepEqual(sent[0].to, ["a@example.com", "b@example.com"]);
+assert.equal(sent.length, 2);
+assert.deepEqual(sent.map((email) => email.to), [["a@example.com"], ["b@example.com", "c@example.com"]]);
 assert.equal(sent[0].replyTo, "a@example.com");
 assert.equal(sent[0].subject, "Hooke weekly: 2 stories and 1 thing you could do");
 assert.ok(sent[0].html.includes("Private reasoning.") && !sent[0].html.includes("<b>one</b>"));
+// Only approvers get the link that puts stories on the site.
+assert.ok(sent[0].html.includes("news-review") && sent[0].text.includes("news-review"));
+assert.ok(!/news-review|Choose what goes/.test(sent[1].html + sent[1].text));
+assert.ok(sent[1].html.includes("Private reasoning.") && sent[1].text.includes("What happened."));
+assert.equal(sent[1].subject, "Hooke weekly: 2 stories and 1 suggested action");
 assert.deepEqual(await live(), []);
 assert.ok(![...files.values()].some((text) => text.includes("Private reasoning.")), "suggested actions must not be stored");
 

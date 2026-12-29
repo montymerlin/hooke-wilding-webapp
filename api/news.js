@@ -18,7 +18,7 @@ export async function GET() {
 export async function POST(request) {
   if (!hasKey(request)) return json({ error: "Not allowed." }, 401);
   const settings = newsConfig();
-  if (!store().configured() || !config().secret || !settings.to.length) return json({ error: "The weekly email isn't set up yet." }, 503);
+  if (!store().configured() || !config().secret || !settings.approvers.length) return json({ error: "The weekly email isn't set up yet." }, 503);
 
   let body;
   try {
@@ -57,7 +57,9 @@ export async function POST(request) {
     // Only the stories are kept. The suggested actions are for the family, so they exist only in the email.
     await store().writeJson(briefPath(id), { id, week, stories, createdAt: new Date().toISOString() });
     const review = `${origin}/api/news-review?id=${id}&sig=${sign(id, "news")}`;
-    await sendEmail({ from: settings.from, to: settings.to, replyTo: settings.replyTo, ...weeklyEmail({ week, intro, stories, actions, dates }, { origin, review }) });
+    const send = (to, link) => sendEmail({ from: settings.from, to, replyTo: settings.replyTo, ...weeklyEmail({ week, intro, stories, actions, dates }, { origin, review: link }) });
+    await send(settings.approvers, review);
+    if (settings.readers.length) await send(settings.readers);
   } catch (err) {
     console.error("weekly email failed", err);
     return json({ error: "The weekly email couldn't be sent. Try again with \"again\": true." }, 502);

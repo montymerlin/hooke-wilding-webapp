@@ -16,7 +16,8 @@ const port = Number(process.env.PORT || 8000);
 process.env.GUESTBOOK_SECRET ||= "local-dev-secret";
 process.env.GUESTBOOK_NOTIFY_EMAIL ||= "moderator@example.com";
 process.env.NEWS_BRIEF_KEY ||= "local-dev-key";
-process.env.NEWS_NOTIFY_EMAIL ||= "moderator@example.com";
+process.env.NEWS_APPROVE_EMAIL ||= "moderator@example.com";
+process.env.NEWS_NOTIFY_EMAIL ||= "reader@example.com";
 
 const filePath = (pathname) => path.join(dataDir, "files", pathname);
 
@@ -48,9 +49,9 @@ globalThis.__GUESTBOOK_STORE__ = {
 globalThis.__GUESTBOOK_MAILER__ = async ({ to, subject, html, text }) => {
   const dir = path.join(dataDir, "emails");
   await fs.mkdir(dir, { recursive: true });
-  const file = path.join(dir, `${Date.now()}.html`);
+  const file = path.join(dir, `${Date.now()}-${randomBytes(2).toString("hex")}.html`);
   await fs.writeFile(file, html);
-  console.log(`\n✉  "${subject}" to ${to.join(", ")}\n   saved: ${path.relative(root, file)}\n   ${text.match(/https?:\S+-review\S+/)?.[0]}\n`);
+  console.log(`\n✉  "${subject}" to ${to.join(", ")}\n   saved: ${path.relative(root, file)}\n   ${text.match(/https?:\S+-review\S+/)?.[0] || "no approval link"}\n`);
 };
 
 const routes = {
