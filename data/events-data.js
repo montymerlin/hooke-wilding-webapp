@@ -36,8 +36,14 @@ window.HOOKE_EVENTS = [
       by: "Julia Hailes, June 2025",
       url: "https://www.youtube.com/watch?v=5vOnRAyNWIw",
     },
-    photo: { src: "./assets/events/2024-hen-house-tour.webp", width: 840, height: 560, alt: "A line of visitors on a tour through the long grass, with bunting and the thatched hen house behind them." },
-    photos: [],
+    photo: { src: "./assets/events/2024-hen-house-tour.webp", width: 1200, height: 800, alt: "A line of visitors on a tour through the long grass, with bunting and the thatched hen house behind them." },
+    photos: [
+      { src: "./assets/events/2024-kate-rawles.webp", width: 1050, height: 700, alt: "A speaker with a microphone raises an arm in front of a row of listeners and a dog.", caption: "Kate Rawles on cycling through South America" },
+      { src: "./assets/events/2024-garden-path.webp", width: 933, height: 700, alt: "Visitors follow a path through tall grasses, daisies and foxgloves.", caption: "Through the garden" },
+      { src: "./assets/events/2024-bumblebee-stand.webp", width: 1050, height: 700, alt: "A woman in a straw hat holds a net behind a stall with a sign for a bumblebee safari.", caption: "Ruby Cole on the Bumblebee Conservation Trust stand" },
+      { src: "./assets/events/2024-globe.webp", width: 1050, height: 700, alt: "Performers with a bearded puppet and a large globe in front of the turquoise Clipper Teas caravan, with children watching.", caption: "The puppet show, beside the tea caravan" },
+      { src: "./assets/events/2024-elsa-kent.webp", width: 1200, height: 424, alt: "A speaker in an orange jumper talks to a crowd standing in the yard.", caption: "Elsa Kent on her osprey project in Devon" },
+    ],
     programme: [
       {
         title: "Talks",
@@ -85,8 +91,14 @@ window.HOOKE_EVENTS = [
       by: "Julia Hailes, October 2023",
       url: "https://juliahailes.com/why-do-scything-wilding-go-hand-in-hand-oct23/",
     },
-    photo: { src: "./assets/discover/blog-scything-oct23.webp", width: 840, height: 595, alt: "A collage of people scything long grass across the farm’s sunny slopes." },
-    photos: [],
+    photo: { src: "./assets/events/2023-scything-start.webp", width: 1400, height: 1050, alt: "Scythers gather on the terrace in the sun, some already holding their scythes.", caption: "Getting ready on the terrace" },
+    photos: [
+      { src: "./assets/events/2023-scything-two.webp", width: 720, height: 290, alt: "Two people scythe side by side in tall brown knapweed.", caption: "Into the knapweed" },
+      { src: "./assets/events/2023-scything-blade-low.webp", width: 402, height: 512, alt: "A scyther in a sun hat bends low to sweep the blade through long grass." },
+      { src: "./assets/events/2023-scything-knapweed.webp", width: 424, height: 520, alt: "A man in a yellow T-shirt and flat cap stands waist deep in seed heads, holding a scythe." },
+      { src: "./assets/events/2023-scything-bank.webp", width: 592, height: 330, alt: "A man scythes a grassy bank, leaving a neat curve of cut grass." },
+      { src: "./assets/events/2023-scything-gloves.webp", width: 280, height: 570, alt: "A woman in green gloves holds a long wooden handle among the cut stems." },
+    ],
     stories: ["ww-7NclmBEJoOk", "blog-scything-oct23"],
   },
   {
@@ -109,8 +121,16 @@ window.HOOKE_EVENTS = [
       by: "Julia Hailes, August 2023",
       url: "https://www.youtube.com/watch?v=cYCYuGORszg",
     },
-    photo: { src: "./assets/discover/our-wilding-weekend-was-wonderful-jun23.webp", width: 900, height: 506, alt: "Rows of colourful bunting strung across the brick yard between the farm buildings." },
-    photos: [],
+    photo: { src: "./assets/events/2023-yard.webp", width: 1080, height: 483, alt: "Visitors walk between green and blue stalls in the farmyard, with bunting above and a tea caravan to one side." },
+    photos: [
+      { src: "./assets/events/2023-jamie.webp", width: 1050, height: 700, alt: "Jamie rides a bicycle through long meadow grass in an orange kilt.", caption: "Jamie Macdonald, dressed for leading tours" },
+      { src: "./assets/events/2023-bat-egg.webp", width: 706, height: 570, alt: "Visitors stand beside the Bat Egg, a dry stone egg more than twice their height.", caption: "The Bat Egg, when it was whole" },
+      { src: "./assets/events/2023-bee-happy.webp", width: 1050, height: 700, alt: "A woman in a green Bee Happy T-shirt holds a potted plant in front of a stall full of them.", caption: "Sarah Holdsworth of Bee Happy Plants & Seeds" },
+      { src: "./assets/events/2023-kate-and-lesley.webp", width: 640, height: 700, alt: "Two women smile over an open book at a stall.", caption: "Kate Rawles and Lesley Malpas" },
+      { src: "./assets/events/2023-cakes.webp", width: 1050, height: 700, alt: "Hattie and Monty lean together behind trays of doughnuts and brownies.", caption: "Hattie Lockwood and Monty Bryant on cakes" },
+      { src: "./assets/events/2023-books.webp", width: 936, height: 661, alt: "Two women sit behind a table piled with books about nature.", caption: "Di Gallagher and Tricia Walsh on books" },
+      { src: "./assets/events/2023-adam-and-rachael.webp", width: 989, height: 700, alt: "Two photographs side by side: Adam in the meadow with a butterfly net, and Rachael among foxgloves.", caption: "Adam Gale, Head of Wilding, and gardener Rachael Moss" },
+    ],
     programme: [
       {
         title: "Tours",
@@ -159,7 +179,10 @@ window.HOOKE_EVENTS = [
     photos: [
       { src: "./assets/events/2022-bee-happy.webp", width: 885, height: 700, alt: "A woman in a sun hat speaks in front of a yellow Bee Happy Plants and Seeds banner.", caption: "Which flowers feed bees, with Bee Happy Plants & Seeds" },
       { src: "./assets/events/2022-speaker.webp", width: 1050, height: 700, alt: "A man in a white hat talks into a microphone in the farmyard.", caption: "Talks in the yard" },
+      { src: "./assets/events/2022-pink-moth.webp", width: 454, height: 377, alt: "A bright pink and gold moth sits on a fingertip.", caption: "A visitor from the moth trap" },
+      { src: "./assets/events/2022-lunch.webp", width: 933, height: 700, alt: "Visitors eat and talk at long tables in the courtyard, under bunting.", caption: "Lunch in the courtyard" },
       { src: "./assets/events/2022-hen-house.webp", width: 1050, height: 700, alt: "Two visitors walk through the flowers below the thatched hen house.", caption: "Past the hen house" },
+      { src: "./assets/events/2022-hawk-moth.webp", width: 678, height: 687, alt: "A large moth with a pink and black striped body rests on a piece of bark.", caption: "A hawk-moth on show" },
       { src: "./assets/events/2022-julia-and-jamie.webp", width: 1050, height: 700, alt: "Julia and Jamie stand in the meadow, surrounded by tall grasses and purple flowers.", caption: "Julia Hailes and Jamie Macdonald in the meadow" },
       { src: "./assets/events/2022-plant-buyer.webp", width: 1050, height: 700, alt: "A smiling visitor holds a potted plant and a book about gardening for bumblebees.", caption: "Something for the bumblebees at home" },
     ],
