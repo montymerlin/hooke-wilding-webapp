@@ -1,8 +1,16 @@
 /* global window, document */
 
-// Draws the newest eight stories on Discover and the full list on nature-news.html from data/nature-news.js.
-(() => {
-  const entries = [...(window.__HOOKE_NEWS__ || [])].sort((a, b) => b.date.localeCompare(a.date));
+// Draws the newest eight stories on Discover and the full list on nature-news.html. Stories come from
+// data/nature-news.js and from those approved through the weekly email (/api/news).
+(async () => {
+  const written = window.__HOOKE_NEWS__ || [];
+  // If the approved stories are slow or can't be reached, show the ones in the file.
+  const approved = await fetch("./api/news", { signal: AbortSignal.timeout(3000) })
+    .then(response => (response.ok ? response.json() : { entries: [] }))
+    .then(data => data.entries)
+    .catch(() => []);
+  const seen = new Set(written.map(entry => entry.id));
+  const entries = [...written, ...approved.filter(entry => !seen.has(entry.id))].sort((a, b) => b.date.localeCompare(a.date));
   const latest = document.getElementById("newsLatest");
   const archive = document.getElementById("newsArchive");
 
@@ -30,7 +38,7 @@
   function picture(photo) {
     const figure = node("figure", "news-item__photo");
     const image = node("img");
-    image.src = "./" + photo.src;
+    image.src = photo.src;
     image.alt = photo.alt;
     image.loading = "lazy";
     image.decoding = "async";

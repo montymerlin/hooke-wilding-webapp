@@ -120,7 +120,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .gb-note { transition: none; } }
 
-/* ---- Approval page (served by /api/guestbook-review) ----------------------- */
+/* ---- Approval pages (served by /api/guestbook-review and /api/news-review) -- */
 .page-review { background: var(--paper); }
 .review { max-width: 640px; margin: auto; padding: 28px 20px 60px; }
 .review .farm-brand { font-size: 24px; margin-bottom: 28px; }
@@ -139,3 +139,10 @@
 .review .btn--go { background: var(--accent2); border-color: var(--accent2); color: #fff; }
 .review .btn--go:hover { background: #3a5238; }
 .review .btn--ghost { background: transparent; }
+.review .news-choices { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.review .news-choice label { display: grid; grid-template-columns: 26px 1fr; gap: 14px; cursor: pointer; }
+.review .news-choice input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent2); }
+.review .news-choice img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.review .news-choice .where { display: block; }
+.review .news-choice strong { display: block; margin: 4px 0 6px; font: 400 24px/1.2 var(--display); }
+.review .news-choice a { display: inline-block; margin-left: 40px; padding: 10px 0; font-size: 14px; }

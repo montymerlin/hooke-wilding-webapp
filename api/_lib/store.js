@@ -1,14 +1,19 @@
-// Guestbook storage. Production uses Vercel Blob; the local dev server swaps in
+// Guestbook and nature news storage. Production uses Vercel Blob; the local dev server swaps in
 // a folder on disk by setting globalThis.__GUESTBOOK_STORE__.
 //
 // Layout in the store:
 //   guestbook/entries/<id>.json   one file per post, with its status
 //   guestbook/approved.json       the public list, newest first
 //   guestbook/photos/<id>-<n>-<random>.jpg
+//   news/briefs/<id>.json         the stories offered in one weekly email
+//   news/approved.json            the stories on the site, newest first
+//   news/photos/<story>-<random>.jpg
 import { put, head, del, BlobNotFoundError } from "@vercel/blob";
 
 export const APPROVED_PATH = "guestbook/approved.json";
 export const entryPath = (id) => `guestbook/entries/${id}.json`;
+export const NEWS_PATH = "news/approved.json";
+export const briefPath = (id) => `news/briefs/${id}.json`;
 
 const blobStore = {
   configured: () => Boolean(process.env.BLOB_READ_WRITE_TOKEN),
@@ -64,18 +69,18 @@ export function store() {
   return globalThis.__GUESTBOOK_STORE__ || blobStore;
 }
 
-export async function readApproved() {
-  const found = await store().readJson(APPROVED_PATH);
+export async function readApproved(path = APPROVED_PATH) {
+  const found = await store().readJson(path);
   return found ? found : { data: { entries: [] }, etag: undefined };
 }
 
-// Rewrites the public list. Retries if two approvals land at the same moment.
-export async function updateApproved(change) {
+// Rewrites a public list. Retries if two approvals land at the same moment.
+export async function updateApproved(change, path = APPROVED_PATH) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const { data, etag } = await readApproved();
+    const { data, etag } = await readApproved(path);
     const next = { entries: change(data.entries || []), updatedAt: new Date().toISOString() };
     try {
-      await store().writeJson(APPROVED_PATH, next, { ifMatch: etag });
+      await store().writeJson(path, next, { ifMatch: etag });
       return next;
     } catch (err) {
       if (err && err.name === "BlobPreconditionFailedError" && attempt < 3) continue;
