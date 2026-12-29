@@ -69,7 +69,7 @@ export function briefProblems({ week, intro, stories, actions, dates }) {
 
 export function newsConfig() {
   return {
-    key: process.env.NEWS_BRIEF_KEY || "",
+    key: (process.env.NEWS_BRIEF_KEY || "").trim(),
     to: (process.env.NEWS_NOTIFY_EMAIL || "").split(",").map((address) => address.trim()).filter(Boolean),
     from: process.env.NEWS_FROM_EMAIL || config().from,
     replyTo: process.env.NEWS_REPLY_TO || undefined,
