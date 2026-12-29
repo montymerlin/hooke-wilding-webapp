@@ -37,10 +37,18 @@
 .event__quote a { text-underline-offset: .2em; }
 
 /* The photographs keep their own shapes at one height, and run to the edges of the window. */
+.event__photos { position: relative; margin: clamp(26px, 3.4vw, 52px) calc(50% - 50vw) 0; }
+.event__arrow {
+  position: absolute; top: calc(clamp(210px, 23vw, 330px) / 2 - 24px); right: 18px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  color: var(--ink); background: var(--paper2); box-shadow: 0 2px 12px #17342340; font-size: 19px; cursor: pointer;
+}
+.event__arrow:first-of-type { right: auto; left: 18px; }
+.event__arrow:hover { background: var(--sage); }
+@media (hover: none) { .event__arrow { display: none; } }
 .event__strip {
   --edge: max(var(--gutter), (100vw - var(--page-width)) / 2 + var(--gutter));
   display: flex; gap: clamp(10px, 1.2vw, 18px); overflow-x: auto; scrollbar-width: none;
-  margin: clamp(26px, 3.4vw, 52px) calc(50% - 50vw) 0; padding: 0 var(--edge); scroll-padding-inline: var(--edge); scroll-snap-type: x proximity; list-style: none;
+  margin: 0; padding: 0 var(--edge); scroll-padding-inline: var(--edge); scroll-snap-type: x proximity; list-style: none;
 }
 .event__strip::-webkit-scrollbar { display: none; }
 .event__strip:focus-visible { outline-offset: -3px; }

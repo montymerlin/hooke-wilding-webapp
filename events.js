@@ -1,4 +1,4 @@
-/* global window, document */
+/* global window, document, ResizeObserver */
 
 // Draws the events page from data/events-data.js. Films and articles come from data/content-data.js, through content.js.
 (() => {
@@ -64,7 +64,26 @@
       item.append(picture(photo, "", true));
       list.append(item);
     }
-    return list;
+    // Arrows for people using a mouse. Everyone else can swipe, or use the arrow keys.
+    const wrap = node("div", "event__photos");
+    const arrows = [[-1, "←", "Back through the photographs"], [1, "→", "More photographs"]].map(([direction, sign, label]) => {
+      const button = node("button", "event__arrow", sign);
+      button.type = "button";
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", () => list.scrollBy({
+        left: direction * list.clientWidth * .7,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      }));
+      return button;
+    });
+    const update = () => {
+      arrows[0].hidden = list.scrollLeft < 4;
+      arrows[1].hidden = list.scrollLeft + list.clientWidth > list.scrollWidth - 4;
+    };
+    list.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(list);
+    wrap.append(list, ...arrows);
+    return wrap;
   }
 
   function section(event, index) {
