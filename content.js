@@ -1,7 +1,7 @@
 /* global window, document, URL, Intl */
 
 // Draws the farm stories from data/content-data.js: the featured film and the first reel on Discover,
-// and the grouped, searchable page at farm-stories.html. Films play in a dialog and articles open on their own site.
+// and the grouped, searchable page at farm-stories.html. It also makes the film and article cards for events.html. Films play in a dialog and articles open on their own site.
 (() => {
   const data = window.__HOOKE_CONTENT__;
   const stories = [data.featured, ...data.items];
@@ -87,6 +87,9 @@
   modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
   // Clearing the frame stops the film. A film opened straight after closing another must keep playing.
   modal.addEventListener("close", () => { if (!modal.open) frame.src = "about:blank"; });
+
+  // The events page puts films and articles beside the event they belong to.
+  window.hookeStoryCard = id => storyCard(stories.find(story => story.id === id));
 
   // Discover
   const featured = document.getElementById("featuredCard");

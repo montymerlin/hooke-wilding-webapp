@@ -49,6 +49,8 @@ Domain HTTPS, the `www` redirect and automatic deployment from `main` were verif
 - **Projects**: `projects/index.html`, served at `/projects`
   - A showcase of the ideas being explored, each with its stage (idea, exploring, making or living). Titles, stages and dates come from `data/projects-data.js`. See [Projects](#projects) below.
   - Each project has its own scrolling story in `projects/`: `lost-species.html`, `butterflies.html`, `valley-map.html`, `wilding-agent.html`, `heard-a-birdy.html`, `tv-app.html`, `greenhouse.html` and `helper-robot.html`.
+- **Events**: `events.html` + `events.js`
+  - Days when the farm has opened its gate, newest first, each with its photographs, programme, films and articles. To add or change one, edit `data/events-data.js`, where the comment at the top explains each field, and put its photographs in `assets/events/`. Films and articles come from `data/content-data.js`.
 - **Farm gallery**: `gallery.html` + `gallery.js`, with before-wilding photographs, artwork, search and a keyboard-operated viewer.
 - **Guestbook**: `guestbook.html` + `guestbook.js`, with its serverless functions in `api/`. Visitors leave a note and up to four photos; each one is emailed to a moderator and appears only after they approve it. See [Guestbook](#guestbook) below.
 - **Local news** (nature news in the code): `nature-news.html` + `nature-news.js`, from `data/nature-news.js`. Discover shows the newest eight in a reel. See [Nature news](#nature-news) for how stories are chosen.
@@ -233,7 +235,7 @@ python3 tools/build_content_youtube_dates.py --write
 
 ## Repo layout (high-level)
 
-- **Pages**: `index.html`, `field-guide.html`, `discover.html`, `gallery.html`, `about.html`, `projects/`
+- **Pages**: `index.html`, `field-guide.html`, `discover.html`, `gallery.html`, `events.html`, `about.html`, `projects/`
 - **Logic**: `app.js`, `field-guide.js`, `heard-today.js`, `press-to-hear.js`
 - **TV page**: `tv/`
 - **Styles**: `styles.css` (shared), `arrival.css`, `feature-view.css`, `field-guide.css`
